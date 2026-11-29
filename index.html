@@ -2018,24 +2018,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             </div>
 
             <div id="ajm-desktop-marquee" aria-live="polite"><span id="ajm-desktop-marquee-text"></span></div>
-            <div id="app-topbar-actions" class="ajm-topbar-actions">
-                <!-- Indikator koneksi internet dan jam digital -->
-                <div id="header-network-status" class="flex items-center gap-1.5 bg-white/15 border border-white/25 px-2.5 py-1 rounded-full text-[11px] font-semibold" title="Status koneksi internet">
-                    <span id="header-network-dot" class="w-2 h-2 rounded-full bg-rose-300"></span>
-                    <span id="header-network-text">Offline</span>
-                </div>
-                <div class="flex items-center gap-1 bg-white/10 border border-white/20 px-2 py-1 rounded-full text-[11px] sm:text-xs tabular-nums" style="font-family:inherit" title="Waktu Indonesia Barat">
-                    <i data-lucide="clock-3" class="w-3.5 h-3.5"></i>
-                    <span id="header-clock">00:00:00</span>
-                </div>
-                <!-- Tombol cepat koneksi printer Bluetooth dan USB -->
-                <button type="button" id="header-bluetooth-status" onclick="connectBluetoothPrinter()" aria-label="Hubungkan printer Bluetooth" title="Hubungkan printer Bluetooth" class="ajm-device-status-indicator inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-400 text-white shadow-md hover:bg-amber-500 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-white/70">
-                    <i data-lucide="bluetooth" class="w-5 h-5 stroke-[2.5]"></i>
-                </button>
-                <button type="button" id="header-usb-status" onclick="connectUsbPrinter()" aria-label="Hubungkan printer USB" title="Hubungkan printer USB" class="ajm-device-status-indicator inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-400 text-white shadow-md hover:bg-amber-500 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-white/70">
-                    <i data-lucide="usb" class="w-5 h-5 stroke-[2.5]"></i>
-                </button>
-            </div>
+            <div id="app-topbar-actions" class="ajm-topbar-actions" aria-hidden="true" style="display:none!important"></div>
         </div>
     </header>
 
