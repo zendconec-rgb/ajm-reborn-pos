@@ -12824,5 +12824,61 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   padding:6px 10px!important;flex:0 0 34px!important;border-radius:9px!important;
 }
 </style>
+<style id="ajm-mechanic-picker-grid-position-fix">
+/* Tempatkan pemilih mekanik di kolom kanan sejajar dengan Plat & Motor. */
+#cart-panel #cart-mechanic-picker-row{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  align-self:stretch!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:6px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#cart-panel #cart-mechanic-picker-row > .relative{
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+}
+#cart-panel #cart-mechanic-picker-input{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  box-sizing:border-box!important;
+  padding:6px 8px 6px 32px!important;
+  border:1px solid #e2e8f0!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  font-size:12px!important;
+}
+#cart-panel #cart-mechanic-picker-row > button{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:6px 10px!important;
+  border-radius:9px!important;
+}
+#cart-panel #cart-mechanic-select{
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  height:0!important;
+  min-width:0!important;
+  min-height:0!important;
+  position:absolute!important;
+  left:-10000px!important;
+  top:auto!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+</style>
 </body>
 </html>
