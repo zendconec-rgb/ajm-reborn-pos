@@ -12674,5 +12674,67 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   #cart-panel .pay-method-btn span{font-size:11px!important}
 }
 </style>
+
+<style id="ajm-cart-motor-mechanic-two-column">
+/* Data motor dan mekanik dalam dua kolom sejajar. */
+#cart-panel .bg-blue-50\/70:has(#cart-plate-motor){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:10px!important;
+  row-gap:7px!important;
+  padding:10px 12px!important;
+}
+#cart-panel .bg-blue-50\/70:has(#cart-plate-motor) > .flex.gap-1\.5{
+  min-width:0!important;
+  width:100%!important;
+}
+#cart-panel .bg-blue-50\/70:has(#cart-plate-motor) > .flex.items-center.gap-2{
+  min-width:0!important;
+  width:100%!important;
+  gap:5px!important;
+}
+#cart-panel #cart-mechanic-select{
+  min-width:0!important;
+  width:100%!important;
+  flex:1 1 0!important;
+}
+#cart-panel #cart-service-history-hint{
+  grid-column:1/-1!important;
+  min-width:0!important;
+}
+#cart-panel #cart-plate-motor{
+  min-width:0!important;
+  font-size:11px!important;
+}
+#cart-panel .bg-blue-50\/70:has(#cart-plate-motor) > .flex.items-center.gap-2 > span{
+  font-size:10px!important;
+}
+@media(max-width:390px){
+  #cart-panel .bg-blue-50\/70:has(#cart-plate-motor){
+    column-gap:6px!important;padding:9px 8px!important;
+  }
+  #cart-panel .bg-blue-50\/70:has(#cart-plate-motor) > .flex.items-center.gap-2{gap:3px!important}
+  #cart-panel .bg-blue-50\/70:has(#cart-plate-motor) > .flex.items-center.gap-2 > span{font-size:9px!important}
+  #cart-panel #cart-mechanic-select{font-size:10px!important;padding-left:5px!important;padding-right:5px!important}
+  #cart-panel #cart-plate-motor{font-size:10px!important}
+}
+/* Luaskan area keranjang/transaksi agar daftar item lebih lega sebelum panel proses. */
+@media(min-width:1024px){
+  #cart-panel{width:560px!important}
+  #cart-panel > div{width:100%!important}
+}
+@media(min-width:1280px){
+  #cart-panel{width:650px!important}
+}
+#cart-panel #cart-items-container{
+  flex:1 1 auto!important;
+  min-height:180px!important;
+  padding:12px!important;
+}
+@media(max-width:1023px){
+  #cart-panel #cart-items-container{min-height:160px!important}
+}
+</style>
 </body>
 </html>
