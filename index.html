@@ -6590,12 +6590,6 @@ window.addEventListener('afterprint', function () {
   setTimeout(function(){ window.close(); }, 300);
 });
 <\/script>
-
-
-
-
-
-
 </body>
 </html>`);
                     printWindow.document.close();
@@ -6991,13 +6985,13 @@ window.addEventListener('afterprint', function () {
 
             if (!username || !password) return;
             if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                showToast('Username kasir sudah terdaftar!', 'error');                return;
+                showToast('Username kasir sudah terdaftar!', 'error');
+                return;
             }
 
             users.push({
                 id: 'u_kasir_' + Date.now(),
-                name: name || username,
-                username,
+                name: name || username,                username,
                 password,
                 role: 'Kasir',
                 active: true
@@ -7990,13 +7984,13 @@ window.addEventListener('afterprint', function () {
                 }
                 item.qty = newQty;
             }
+
             renderCart();
             renderPosProducts();
         }
 
         function clearCart() {
-            if (cart.length === 0) return;
-            cart = [];
+            if (cart.length === 0) return;            cart = [];
             activeWorkOrderId = null;
             paymentInputTouched = false;
             document.getElementById('cart-discount').value = 0;
@@ -8989,13 +8983,13 @@ window.addEventListener('afterprint', function () {
                         const product = products.find(p => String(p.id) === String(item.id));
                         if (product && product.category !== 'Jasa Servis') product.stock = Number(product.stock || 0) + Number(item.qty || 0);
                     });
-                }                transactions = transactions.filter(t => t.invoice !== invoice);
+                }
+                transactions = transactions.filter(t => t.invoice !== invoice);
                 saveAllData();
                 renderTransactionHistory();
                 renderPosProducts();
                 updateBadges();
-                showToast(`Riwayat ${invoice} berhasil dihapus dan stok disesuaikan.`);
-            } catch (err) {
+                showToast(`Riwayat ${invoice} berhasil dihapus dan stok disesuaikan.`);            } catch (err) {
                 transactions = oldTransactions;
                 stockBefore.forEach(snapshot => { const product = products.find(p => p.id === snapshot.id); if (product) product.stock = snapshot.stock; });
                 showToast(err.message || 'Gagal menghapus riwayat. Data dipulihkan.', 'error');
@@ -9988,13 +9982,13 @@ window.addEventListener('afterprint', function () {
                         ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">${r.reason}</span>`
                         : `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">Valid</span>`;
 
-                return `                    <tr class="${r.status === 'error' ? 'bg-rose-50/50' : ''}">
+                return `
+                    <tr class="${r.status === 'error' ? 'bg-rose-50/50' : ''}">
                         <td class="p-2 font-mono text-slate-500">#${r.rowNumber}</td>
                         <td class="p-2">${badge}</td>
                         <td class="p-2 font-mono text-slate-700">${r.code}</td>
                         <td class="p-2 font-bold text-slate-800">${r.name || '-'}</td>
-                        <td class="p-2 text-slate-600">${r.category}</td>
-                        <td class="p-2 text-right font-bold text-royal-600">${formatRupiah(r.price)}</td>
+                        <td class="p-2 text-slate-600">${r.category}</td>                        <td class="p-2 text-right font-bold text-royal-600">${formatRupiah(r.price)}</td>
                         <td class="p-2 text-right font-semibold">${r.isService ? 'Jasa' : r.stock}</td>
                     </tr>
                 `;
@@ -10987,12 +10981,12 @@ window.addEventListener('afterprint', function () {
             document.getElementById('rep-commission-note').textContent = `Komisi sesuai persentase tiap mekanik: ${formatRupiah(estCommission)} • Biaya: ${formatRupiah(expense)}`;
             document.getElementById('rep-comm-rate-badge').textContent = 'Komisi Jasa: Per Mekanik';
 
-            document.getElementById('rep-payment-breakdown').innerHTML = Object.entries(byMethod).map(([method, value]) => `                <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-b-0">
+            document.getElementById('rep-payment-breakdown').innerHTML = Object.entries(byMethod).map(([method, value]) => `
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-b-0">
                     <span class="font-semibold ${method === 'Piutang' ? 'text-amber-700' : 'text-slate-600'}">${method === 'Piutang' ? 'Sisa Piutang (Belum Dibayar)' : 'Penerimaan ' + method}</span>
                     <span class="font-bold ${method === 'Piutang' ? 'text-amber-700' : 'text-slate-800'}">${formatRupiah(value)}</span>
                 </div>
             `).join('');
-
             const mechEntries = Object.entries(byMechanic);
             document.getElementById('rep-mechanic-breakdown').innerHTML = mechEntries.length === 0
                 ? `<p class="text-slate-400">Belum ada data servis pada periode ini.</p>`
@@ -11986,13 +11980,13 @@ window.addEventListener('afterprint', function () {
             const pill = document.getElementById('header-network-status');
             if (dot) dot.className = online ? 'w-2 h-2 rounded-full bg-emerald-300 animate-pulse' : 'w-2 h-2 rounded-full opacity-0';
             if (label) label.textContent = online ? 'Online' : 'Offline';
-            if (pill) pill.title = online ? 'Perangkat terhubung ke jaringan internet' : 'Perangkat tidak terhubung ke jaringan internet';        }
+            if (pill) pill.title = online ? 'Perangkat terhubung ke jaringan internet' : 'Perangkat tidak terhubung ke jaringan internet';
+        }
         function updateHeaderClock() {
             const el = document.getElementById('header-clock');
             if (el) el.textContent = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date());
         }
-        window.addEventListener('online', updateHeaderNetworkStatus);
-        window.addEventListener('offline', updateHeaderNetworkStatus);
+        window.addEventListener('online', updateHeaderNetworkStatus);        window.addEventListener('offline', updateHeaderNetworkStatus);
         updateHeaderNetworkStatus();
         updateHeaderClock();
         setInterval(updateHeaderClock, 1000);
@@ -12299,6 +12293,250 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }catch(e){}
 })();
 </script>
+
+
+<style id="ajm-payment-buttons-reference-layout-v2">
+/* Match the supplied right-hand reference at phone CSS widths and desktop widths. */
+#cart-panel .pay-method-btn {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(5px, 1.5vw, 18px) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: clamp(42px, 9.7vw, 118px) !important;
+    min-height: clamp(42px, 9.7vw, 118px) !important;
+    max-height: none !important;
+    padding: 6px clamp(4px, 1.5vw, 18px) !important;
+    border-radius: clamp(14px, 2.1vw, 26px) !important;
+    font-size: clamp(12px, 2.15vw, 28px) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+}
+#cart-panel .pay-method-btn svg,
+#cart-panel .pay-method-btn i {
+    display: block !important;
+    width: clamp(14px, 2.9vw, 36px) !important;
+    height: clamp(14px, 2.9vw, 36px) !important;
+    min-width: clamp(14px, 2.9vw, 36px) !important;
+    min-height: clamp(14px, 2.9vw, 36px) !important;
+    flex: 0 0 auto !important;
+}
+#cart-panel .pay-method-btn span {
+    display: inline-block !important;
+    flex: 0 1 auto !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+}
+
+/* Process button and helper text stay side by side, including on Android phones. */
+#cart-panel .cart-action-row {
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) !important;
+    align-items: center !important;
+    gap: clamp(8px, 2vw, 24px) !important;
+    width: 100% !important;
+    min-height: clamp(54px, 14vw, 172px) !important;
+    padding: clamp(8px, 2vw, 24px) clamp(12px, 2.8vw, 34px) !important;
+}
+#cart-panel #process-transaction-btn {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(5px, 1.2vw, 14px) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: clamp(44px, 10.1vw, 124px) !important;
+    min-height: clamp(44px, 10.1vw, 124px) !important;
+    padding: 6px clamp(5px, 1.5vw, 20px) !important;
+    border-radius: clamp(14px, 2vw, 24px) !important;
+    font-size: clamp(11px, 2.1vw, 27px) !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+}
+#cart-panel #process-transaction-btn svg,
+#cart-panel #process-transaction-btn i {
+    display: block !important;
+    width: clamp(16px, 3vw, 38px) !important;
+    height: clamp(16px, 3vw, 38px) !important;
+    min-width: clamp(16px, 3vw, 38px) !important;
+    min-height: clamp(16px, 3vw, 38px) !important;
+    flex: 0 0 auto !important;
+}
+#cart-panel .cart-action-row > p {
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: clamp(9px, 2vw, 26px) !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    color: #64748b !important;
+}
+
+/* Small-screen sizing follows the proportions in the supplied reference:
+   payment choices about 42px high; checkout row remains two columns. */
+@media (max-width: 600px) {
+    #cart-panel .pay-method-btn {
+        height: 42px !important;
+        min-height: 42px !important;
+        padding: 5px 3px !important;
+        gap: 5px !important;
+        border-radius: 14px !important;
+        font-size: 12px !important;
+    }
+    #cart-panel .pay-method-btn svg,
+    #cart-panel .pay-method-btn i {
+        width: 14px !important;
+        height: 14px !important;
+        min-width: 14px !important;
+        min-height: 14px !important;
+    }
+    #cart-panel .cart-action-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) !important;
+        gap: 8px !important;
+        min-height: 54px !important;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+    #cart-panel #process-transaction-btn {
+        height: 44px !important;
+        min-height: 44px !important;
+        padding: 5px 6px !important;
+        border-radius: 14px !important;
+        gap: 5px !important;
+        font-size: 11px !important;
+    }
+    #cart-panel #process-transaction-btn svg,
+    #cart-panel #process-transaction-btn i {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px !important;
+        min-height: 16px !important;
+    }
+    #cart-panel .cart-action-row > p {
+        text-align: left !important;
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+    }
+}
+</style>
+
+
+<style id="ajm-edit-action-buttons-equal-size">
+/* Khusus mode edit transaksi: tombol Simpan dan Batalkan dibuat identik ukurannya. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    column-gap: 12px !important;
+    row-gap: 8px !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    font-family: inherit !important;
+    font-size: clamp(12px, 1.35vw, 16px) !important;
+    font-weight: 750 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+    gap: 8px !important;
+    background: #059669 !important;
+    color: #fff !important;
+    box-shadow: 0 5px 12px rgba(5,150,105,.20) !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn i {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    flex: 0 0 20px !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    box-shadow: none !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) > p {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+@media (max-width: 600px) {
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: 8px !important;
+        row-gap: 7px !important;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+        height: 52px !important;
+        min-height: 52px !important;
+        max-height: 52px !important;
+        padding: 0 6px !important;
+        border-radius: 14px !important;
+        font-size: 12px !important;
+    }
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+        gap: 5px !important;
+    }
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn svg,
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn i {
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px !important;
+        min-height: 18px !important;
+        flex-basis: 18px !important;
+    }
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) > p {
+        font-size: 11px !important;
+    }
+}
+</style>
+
+
+<style id="ajm-payment-buttons-half-height-only">
+/* HANYA memipihkan tinggi tiga tombol metode pembayaran.
+   Lebar, jarak horizontal, ikon, teks, warna, border, radius, dan fungsi dipertahankan. */
+#cart-panel .pay-method-btn {
+    height: clamp(21px, 4.85vw, 59px) !important;
+    min-height: clamp(21px, 4.85vw, 59px) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+@media (max-width: 600px) {
+    #cart-panel .pay-method-btn {
+        height: 21px !important;
+        min-height: 21px !important;
+        padding-top: 3px !important;
+        padding-bottom: 3px !important;
+    }
+}
+</style>
 
 </body>
 </html>
