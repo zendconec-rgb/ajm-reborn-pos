@@ -13485,3 +13485,87 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
 
 </body>
 </html>
+
+<!-- AJM Reborn POS: approved compact Bluetooth switch, consistent on desktop and mobile -->
+<style id="ajm-header-bluetooth-switch-final">
+#app-topbar-actions{display:flex!important;align-items:center!important;gap:10px!important}
+#app-topbar-actions #header-bluetooth-status,
+#app-topbar-actions #header-usb-status{display:none!important}
+#app-topbar-actions .ajm-bluetooth-switch{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:57px!important;min-width:57px!important;height:29px!important;min-height:29px!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:#fff!important;cursor:pointer!important;
+ flex:0 0 57px!important;white-space:nowrap!important;line-height:1!important
+}
+.ajm-bluetooth-switch-track{
+ position:relative!important;display:block!important;width:57px!important;height:27px!important;
+ flex:0 0 57px!important;border-radius:999px!important;background:#64748b!important;
+ border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important;
+ transition:background .2s ease!important
+}
+.ajm-bluetooth-switch-thumb{
+ position:absolute!important;left:2px!important;top:2px!important;width:21px!important;height:21px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;
+ background:#fff!important;color:#2563eb!important;box-shadow:0 1px 4px rgba(0,0,0,.24)!important;
+ transition:transform .22s ease!important;z-index:2!important
+}
+.ajm-bluetooth-switch-thumb svg{width:13px!important;height:13px!important;stroke-width:2.6!important}
+.ajm-bluetooth-switch-state{
+ position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;
+ color:#fff!important;font-size:8px!important;font-weight:800!important;letter-spacing:.3px!important;line-height:1!important;z-index:1!important
+}
+#app-topbar-actions .ajm-bluetooth-switch.is-on .ajm-bluetooth-switch-track{background:#16a34a!important}
+#app-topbar-actions .ajm-bluetooth-switch.is-on .ajm-bluetooth-switch-thumb{transform:translateX(30px)!important}
+#app-topbar-actions .ajm-bluetooth-switch.is-on .ajm-bluetooth-switch-state{left:6px!important;right:auto!important}
+#app-topbar-actions > div[title="Waktu Indonesia Barat"]{gap:0!important}
+#app-topbar-actions > div[title="Waktu Indonesia Barat"] svg,
+#app-topbar-actions > div[title="Waktu Indonesia Barat"] i{display:none!important}
+@media(max-width:700px){#app-topbar-actions{justify-content:flex-start!important;gap:8px!important}}
+@media(max-width:390px){#app-topbar-actions{gap:8px!important}}
+</style>
+<script id="ajm-header-bluetooth-switch-init">
+(function(){
+ function init(){
+  const actions=document.getElementById('app-topbar-actions');
+  if(!actions||document.getElementById('header-bluetooth-toggle'))return;
+  const oldBt=document.getElementById('header-bluetooth-status');
+  const oldUsb=document.getElementById('header-usb-status');
+  if(!oldBt)return;
+  const btn=document.createElement('button');
+  btn.type='button';btn.id='header-bluetooth-toggle';btn.className='ajm-bluetooth-switch';
+  btn.setAttribute('role','switch');btn.setAttribute('aria-checked','false');
+  btn.setAttribute('aria-label','Bluetooth printer Off');btn.title='Aktifkan Bluetooth printer';
+  btn.innerHTML='<span class="ajm-bluetooth-switch-track"><span class="ajm-bluetooth-switch-state">OFF</span><span class="ajm-bluetooth-switch-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span></span>';
+  let enabled=false;
+  function render(){
+   btn.classList.toggle('is-on',enabled);
+   btn.setAttribute('aria-checked',enabled?'true':'false');
+   btn.setAttribute('aria-label',enabled?'Bluetooth printer On':'Bluetooth printer Off');
+   btn.title=enabled?'Matikan Bluetooth printer':'Aktifkan Bluetooth printer';
+   btn.querySelector('.ajm-bluetooth-switch-state').textContent=enabled?'ON':'OFF';
+  }
+  btn.addEventListener('click',async()=>{
+   if(enabled){
+    enabled=false;
+    try{
+     if(window.btPrinterDevice&&window.btPrinterDevice.gatt&&window.btPrinterDevice.gatt.connected)window.btPrinterDevice.gatt.disconnect();
+     if(typeof btPrinterCharacteristic!=='undefined')btPrinterCharacteristic=null;
+     if(typeof disconnectHardwarePrinter==='function'){} 
+    }catch(e){console.warn('Bluetooth disconnect:',e)}
+    render();
+    if(typeof updateHardwareBadgesUI==='function')updateHardwareBadgesUI();
+    if(typeof showToast==='function')showToast('Bluetooth printer dinonaktifkan.');
+    return;
+   }
+   enabled=true;render();
+   try{await connectBluetoothPrinter()}
+   catch(e){enabled=false;render();console.warn(e)}
+  });
+  if(oldBt.parentNode)oldBt.parentNode.replaceChild(btn,oldBt);
+  if(oldUsb&&oldUsb.parentNode)oldUsb.remove();
+  render();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
