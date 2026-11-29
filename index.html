@@ -13192,5 +13192,79 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 }
 </style>
+<style id="ajm-header-reference-proportions-final">
+/* Revisi berdasarkan gambar acuan pengguna: Online dan jam berkapsul, BT/USB lebar. */
+#app-topbar-actions.ajm-topbar-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:12px!important;white-space:nowrap!important;min-width:0!important;
+}
+#header-network-status{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ height:48px!important;min-height:48px!important;padding:0 18px!important;gap:10px!important;
+ border:2px solid #55f36b!important;border-radius:999px!important;
+ background:rgba(0,37,91,.35)!important;color:#fff!important;
+ font-size:16px!important;font-weight:800!important;line-height:1!important;
+ box-shadow:inset 0 1px 4px rgba(255,255,255,.12),0 0 10px rgba(53,239,95,.12)!important;
+}
+#header-network-dot{width:11px!important;height:11px!important;min-width:11px!important;min-height:11px!important;flex:0 0 11px!important}
+#app-topbar-actions > div[title="Waktu Indonesia Barat"]{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:184px!important;min-width:184px!important;height:48px!important;min-height:48px!important;
+ padding:0 16px!important;border:2px solid #8bcaff!important;border-radius:999px!important;
+ background:rgba(0,34,103,.25)!important;box-shadow:inset 0 1px 3px rgba(255,255,255,.12)!important;
+ color:#fff!important;font-size:27px!important;font-weight:900!important;line-height:1!important;
+}
+#app-topbar-actions > div[title="Waktu Indonesia Barat"]>svg,
+#app-topbar-actions > div[title="Waktu Indonesia Barat"]>i{display:none!important}
+#app-topbar-actions #header-clock{font-size:inherit!important;font-weight:inherit!important;font-variant-numeric:tabular-nums!important}
+#app-topbar-actions #header-bluetooth-status,#app-topbar-actions #header-usb-status{
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ height:48px!important;min-height:48px!important;max-height:48px!important;
+ border-radius:999px!important;padding:0!important;
+ background:linear-gradient(180deg,#ffe66a 0%,#ffc21a 52%,#f0a000 100%)!important;
+ border:1px solid rgba(255,239,160,.95)!important;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.82),inset 0 -4px 0 rgba(177,103,0,.3),0 4px 0 #bd7900,0 6px 9px rgba(0,20,70,.28)!important;
+ transform:none!important;
+}
+#app-topbar-actions #header-bluetooth-status{width:104px!important;min-width:104px!important;max-width:104px!important;flex:0 0 104px!important}
+#app-topbar-actions #header-usb-status{width:112px!important;min-width:112px!important;max-width:112px!important;flex:0 0 112px!important}
+#app-topbar-actions #header-bluetooth-status svg,#app-topbar-actions #header-usb-status svg,
+#app-topbar-actions #header-bluetooth-status i,#app-topbar-actions #header-usb-status i{
+ display:block!important;width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
+ color:#fff!important;stroke:#fff!important;filter:drop-shadow(0 1px 1px rgba(120,70,0,.22))!important;
+}
+#app-topbar-actions #header-bluetooth-status:active,#app-topbar-actions #header-usb-status:active{
+ transform:translateY(2px)!important;box-shadow:inset 0 2px 4px rgba(150,90,0,.25),0 1px 0 #bd7900!important;
+}
+@media(max-width:767px){
+ #app-topbar-actions.ajm-topbar-actions{gap:4px!important;width:100%!important;justify-content:flex-end!important}
+ #header-network-status{
+  height:32px!important;min-height:32px!important;padding:0 7px!important;gap:5px!important;
+  border-width:1.5px!important;font-size:11px!important;border-radius:999px!important;
+ }
+ #header-network-dot{width:8px!important;height:8px!important;min-width:8px!important;min-height:8px!important;flex-basis:8px!important}
+ #app-topbar-actions > div[title="Waktu Indonesia Barat"]{
+  width:112px!important;min-width:112px!important;height:32px!important;min-height:32px!important;
+  padding:0 6px!important;border-width:1.5px!important;font-size:18px!important;
+ }
+ #app-topbar-actions #header-bluetooth-status,#app-topbar-actions #header-usb-status{
+  height:32px!important;min-height:32px!important;max-height:32px!important;border-width:1px!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.82),inset 0 -2px 0 rgba(177,103,0,.3),0 2px 0 #bd7900,0 3px 5px rgba(0,20,70,.24)!important;
+ }
+ #app-topbar-actions #header-bluetooth-status{width:48px!important;min-width:48px!important;max-width:48px!important;flex:0 0 48px!important}
+ #app-topbar-actions #header-usb-status{width:54px!important;min-width:54px!important;max-width:54px!important;flex:0 0 54px!important}
+ #app-topbar-actions #header-bluetooth-status svg,#app-topbar-actions #header-usb-status svg,
+ #app-topbar-actions #header-bluetooth-status i,#app-topbar-actions #header-usb-status i{
+  width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;
+ }
+}
+@media(max-width:360px){
+ #app-topbar-actions.ajm-topbar-actions{gap:3px!important}
+ #header-network-status{padding:0 5px!important;font-size:10px!important}
+ #app-topbar-actions > div[title="Waktu Indonesia Barat"]{width:103px!important;min-width:103px!important;font-size:16px!important}
+ #app-topbar-actions #header-bluetooth-status{width:43px!important;min-width:43px!important;max-width:43px!important;flex-basis:43px!important}
+ #app-topbar-actions #header-usb-status{width:48px!important;min-width:48px!important;max-width:48px!important;flex-basis:48px!important}
+}
+</style>
 </body>
 </html>
