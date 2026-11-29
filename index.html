@@ -2302,9 +2302,16 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                             <span class="text-[11px] font-bold text-slate-500 flex items-center gap-1 shrink-0">
                                 <i data-lucide="hard-hat" class="w-3.5 h-3.5 text-amber-600"></i> Mekanik:
                             </span>
-                            <select id="cart-mechanic-select" class="flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 outline-none focus:border-royal-500">
-                                <!-- Diisi via JS -->
-                            </select>
+                            <div class="relative flex-1 min-w-0">
+                                <i data-lucide="hard-hat" class="w-3.5 h-3.5 text-amber-600 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <button type="button" id="cart-mechanic-picker-trigger" onclick="openMechanicPickerModal()" class="w-full h-[34px] pl-8 pr-8 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800 text-left truncate relative">
+                                    <span id="cart-mechanic-picker-label">Pilih mekanik</span>
+                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2"></i>
+                                </button>
+                                <select id="cart-mechanic-select" aria-hidden="true" tabindex="-1" style="position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;">
+                                    <!-- Diisi via JS -->
+                                </select>
+                            </div>
                         </div>
                     </div>
 
@@ -3805,6 +3812,24 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 </div>
             </div>
             <div id="customer-picker-list" class="p-3 pt-2 overflow-y-auto space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- Modal Pilih Mekanik untuk Kasir -->
+    <div id="mechanic-picker-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl max-h-[80vh] flex flex-col">
+            <div class="px-4 py-3 bg-royal-600 text-white flex items-center justify-between shrink-0">
+                <h3 class="font-bold text-sm">Pilih Mekanik</h3>
+                <button type="button" onclick="closeModal('mechanic-picker-modal')" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-3 pb-1 shrink-0">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="mechanic-picker-search" type="search" oninput="renderMechanicPickerList()" placeholder="Cari nama mekanik..."
+                        class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-royal-500">
+                </div>
+            </div>
+            <div id="mechanic-picker-list" class="p-3 pt-2 overflow-y-auto space-y-2"></div>
         </div>
     </div>
 
@@ -9562,6 +9587,50 @@ window.addEventListener('afterprint', function () {
             showToast(`Motor ${c.plate} dipilih`);
         }
 
+        function renderMechanicPickerList() {
+            const list = document.getElementById('mechanic-picker-list');
+            const query = String(document.getElementById('mechanic-picker-search')?.value || '').trim().toLowerCase();
+            if (!list) return;
+            const rows = (Array.isArray(mechanics) ? mechanics : []).filter(m => {
+                const name = String(typeof m === 'string' ? m : (m?.name || m?.nama || '')).trim();
+                return name && name.toLowerCase().includes(query);
+            });
+            list.replaceChildren();
+            if (!rows.length) {
+                const empty = document.createElement('p');
+                empty.className = 'text-xs text-slate-500 text-center py-5';
+                empty.textContent = 'Mekanik tidak ditemukan';
+                list.appendChild(empty);
+                return;
+            }
+            rows.forEach(m => {
+                const name = String(typeof m === 'string' ? m : (m?.name || m?.nama || '')).trim();
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'w-full text-left px-3 py-3 rounded-xl border border-slate-200 hover:border-royal-300 hover:bg-royal-50 text-xs font-semibold text-slate-700';
+                item.textContent = name;
+                item.addEventListener('click', () => {
+                    const select = document.getElementById('cart-mechanic-select');
+                    if (select) {
+                        select.value = name;
+                        select.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    const label = document.getElementById('cart-mechanic-picker-label');
+                    if (label) label.textContent = name;
+                    closeModal('mechanic-picker-modal');
+                });
+                list.appendChild(item);
+            });
+        }
+
+        function openMechanicPickerModal() {
+            const search = document.getElementById('mechanic-picker-search');
+            if (search) search.value = '';
+            renderMechanicPickerList();
+            openModal('mechanic-picker-modal');
+            setTimeout(() => search?.focus(), 80);
+        }
+
         function getMechanicCommissionPercent(mechanicName, transaction = null) {
             if (transaction && transaction.mechanicCommissionRate !== undefined && transaction.mechanicCommissionRate !== null && transaction.mechanicCommissionRate !== '') {
                 const snap = Number(transaction.mechanicCommissionRate);
@@ -12735,6 +12804,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:1023px){
   #cart-panel #cart-items-container{min-height:160px!important}
 }
+</style>
+<style id="ajm-mechanic-picker-field-style">
+#cart-panel #cart-mechanic-picker-trigger{box-sizing:border-box!important;min-width:0!important;width:100%!important;height:34px!important;border-radius:9px!important}
+#cart-panel #cart-mechanic-picker-label{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 </style>
 </body>
 </html>
