@@ -9780,6 +9780,9 @@ window.addEventListener('afterprint', function () {
                     ? previous
                     : (list[0]?.name || '');
             });
+            const cartMechanic = document.getElementById('cart-mechanic-select');
+            const cartMechanicLabel = document.getElementById('cart-mechanic-picker-label');
+            if (cartMechanicLabel) cartMechanicLabel.textContent = cartMechanic?.value || 'Pilih mekanik';
         }
 
         // Pastikan dropdown tetap siap walau data cloud selesai dimuat setelah halaman kasir tampil.
