@@ -12942,5 +12942,104 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 }
 </style>
+
+<style id="ajm-header-clock-and-device-capsules-approved">
+/* Header sesuai gambar yang disetujui: jam digital tanpa ikon analog, dua tombol kapsul. */
+#app-topbar-actions > div[title="Waktu Indonesia Barat"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  padding:0 4px!important;
+  min-height:40px!important;
+  height:40px!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  font-size:20px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  letter-spacing:.01em!important;
+  color:#fff!important;
+  white-space:nowrap!important;
+}
+#app-topbar-actions > div[title="Waktu Indonesia Barat"] > svg,
+#app-topbar-actions > div[title="Waktu Indonesia Barat"] > i{
+  display:none!important;
+}
+#app-topbar-actions #header-clock{
+  font-variant-numeric:tabular-nums!important;
+  font-weight:800!important;
+}
+#app-topbar-actions #header-bluetooth-status,
+#app-topbar-actions #header-usb-status{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:99px!important;min-width:99px!important;max-width:99px!important;
+  height:41px!important;min-height:41px!important;max-height:41px!important;
+  flex:0 0 99px!important;
+  padding:0 16px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#ffb900!important;
+  color:#fff!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.14)!important;
+  overflow:hidden!important;
+}
+#app-topbar-actions #header-bluetooth-status:hover,
+#app-topbar-actions #header-usb-status:hover{background:#f5aa00!important}
+#app-topbar-actions #header-bluetooth-status svg,
+#app-topbar-actions #header-usb-status svg,
+#app-topbar-actions #header-bluetooth-status i,
+#app-topbar-actions #header-usb-status i{
+  display:block!important;
+  width:23px!important;height:23px!important;
+  min-width:23px!important;min-height:23px!important;
+  color:#fff!important;stroke:#fff!important;
+}
+@media(max-width:767px){
+  #app-topbar-actions.ajm-topbar-actions{gap:6px!important}
+  #app-topbar-actions > div[title="Waktu Indonesia Barat"]{
+    min-height:39px!important;height:39px!important;
+    padding:0 2px!important;font-size:17px!important;
+  }
+  #app-topbar-actions #header-bluetooth-status,
+  #app-topbar-actions #header-usb-status{
+    display:inline-flex!important;
+    width:88px!important;min-width:88px!important;max-width:88px!important;
+    height:39px!important;min-height:39px!important;max-height:39px!important;
+    flex:0 0 88px!important;padding:0 13px!important;
+  }
+  #app-topbar-actions #header-bluetooth-status svg,
+  #app-topbar-actions #header-usb-status svg,
+  #app-topbar-actions #header-bluetooth-status i,
+  #app-topbar-actions #header-usb-status i{
+    width:21px!important;height:21px!important;
+    min-width:21px!important;min-height:21px!important;
+  }
+}
+@media(max-width:390px){
+  #app-topbar-actions.ajm-topbar-actions{gap:4px!important}
+  #app-topbar-actions > div[title="Waktu Indonesia Barat"]{
+    min-height:37px!important;height:37px!important;font-size:15px!important;
+  }
+  #app-topbar-actions #header-bluetooth-status,
+  #app-topbar-actions #header-usb-status{
+    width:81px!important;min-width:81px!important;max-width:81px!important;
+    height:37px!important;min-height:37px!important;max-height:37px!important;
+    flex:0 0 81px!important;padding:0 11px!important;
+  }
+  #app-topbar-actions #header-bluetooth-status svg,
+  #app-topbar-actions #header-usb-status svg,
+  #app-topbar-actions #header-bluetooth-status i,
+  #app-topbar-actions #header-usb-status i{
+    width:20px!important;height:20px!important;
+    min-width:20px!important;min-height:20px!important;
+  }
+}
+</style>
 </body>
 </html>
