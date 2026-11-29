@@ -13494,5 +13494,153 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
  html body #app-topbar #app-topbar-inner #app-topbar-actions > div[title="Waktu Indonesia Barat"]{font-size:15px!important}
 }
 </style>
+<style id="ajm-header-reference-precision-override">
+/* FINAL: tiru layout gambar acuan. Diletakkan setelah seluruh CSS lama agar tidak tertimpa. */
+html body #app-topbar #app-topbar-inner #app-topbar-actions{
+ display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:flex-end!important;gap:28px!important;
+ width:auto!important;min-width:0!important;padding:0!important;overflow:visible!important;white-space:nowrap!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-status{
+ box-sizing:border-box!important;position:relative!important;display:inline-flex!important;
+ flex:0 0 280px!important;width:280px!important;min-width:280px!important;max-width:280px!important;
+ height:76px!important;min-height:76px!important;max-height:76px!important;
+ align-items:center!important;justify-content:flex-start!important;gap:20px!important;
+ padding:0 0 0 0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#fff!important;box-shadow:none!important;
+ font-family:Arial,sans-serif!important;font-size:56px!important;font-weight:400!important;
+ line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-status::after{
+ content:""!important;position:absolute!important;right:-22px!important;top:50%!important;
+ width:4px!important;height:74px!important;transform:translateY(-50%)!important;
+ border-radius:3px!important;background:#83caff!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-dot{
+ display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+ min-width:42px!important;min-height:42px!important;border:0!important;border-radius:50%!important;
+ opacity:1!important;box-shadow:none!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-dot.is-online{background:#27d43b!important}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-dot.is-offline{background:#f59e0b!important}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-text{
+ display:inline-block!important;color:#fff!important;font-size:56px!important;font-weight:400!important;
+ line-height:1!important;text-transform:uppercase!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-clock-wrap{
+ box-sizing:border-box!important;display:inline-flex!important;flex:0 0 278px!important;
+ width:278px!important;min-width:278px!important;max-width:278px!important;
+ height:76px!important;min-height:76px!important;max-height:76px!important;
+ align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;
+ box-shadow:none!important;font-family:Arial,sans-serif!important;font-size:64px!important;
+ font-weight:400!important;line-height:1!important;letter-spacing:0!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-clock{
+ display:inline-block!important;font:inherit!important;font-variant-numeric:tabular-nums!important;
+ letter-spacing:0!important;white-space:nowrap!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status{
+ box-sizing:border-box!important;display:inline-flex!important;flex:0 0 224px!important;
+ width:224px!important;min-width:224px!important;max-width:224px!important;
+ height:76px!important;min-height:76px!important;max-height:76px!important;
+ align-items:stretch!important;justify-content:stretch!important;gap:0!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;
+ border:3px solid #071b35!important;border-radius:14px!important;
+ background:#0b4b98!important;color:#28d63d!important;box-shadow:none!important;
+ cursor:pointer!important;transform:none!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status #header-bluetooth-label{
+ display:flex!important;flex:1 1 auto!important;min-width:0!important;
+ align-items:center!important;justify-content:center!important;padding:0 8px!important;
+ color:#27d63e!important;font-family:Arial,sans-serif!important;font-size:44px!important;
+ font-weight:900!important;line-height:1!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap{
+ box-sizing:border-box!important;display:flex!important;flex:0 0 112px!important;
+ width:112px!important;min-width:112px!important;height:100%!important;
+ align-items:center!important;justify-content:center!important;
+ border:2px solid #071b35!important;border-radius:12px!important;
+ background:#27ce36!important;color:#001b11!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap svg{
+ display:block!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+ color:#001b11!important;stroke:#001b11!important;stroke-width:2.8!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status:not(.is-connected) .ajm-bt-icon-wrap{
+ background:#27ce36!important;color:#001b11!important;
+}
+html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status:focus-visible{
+ outline:3px solid #fff!important;outline-offset:3px!important;
+}
+@media(max-width:1100px) and (min-width:701px){
+ html body #app-topbar #app-topbar-inner #app-topbar-actions{gap:14px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-status{flex-basis:190px!important;width:190px!important;min-width:190px!important;font-size:38px!important;gap:12px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-text{font-size:38px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-dot{flex-basis:28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-clock-wrap{flex-basis:205px!important;width:205px!important;min-width:205px!important;font-size:46px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status{flex-basis:150px!important;width:150px!important;min-width:150px!important;height:58px!important;min-height:58px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap{flex-basis:74px!important;width:74px!important;min-width:74px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status #header-bluetooth-label{font-size:32px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap svg{width:32px!important;height:32px!important}
+}
+@media(max-width:700px){
+ html body #app-topbar #app-topbar-inner #app-topbar-actions{
+  display:flex!important;flex:1 1 100%!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  justify-content:center!important;align-items:center!important;gap:8px!important;width:100%!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-status{
+  flex:0 0 94px!important;width:94px!important;min-width:94px!important;max-width:94px!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;gap:7px!important;
+  font-size:17px!important;padding:0!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-status::after{
+  right:-5px!important;width:2px!important;height:42px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-dot{
+  flex:0 0 13px!important;width:13px!important;height:13px!important;min-width:13px!important;min-height:13px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-text{font-size:17px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-clock-wrap{
+  flex:0 0 124px!important;width:124px!important;min-width:124px!important;max-width:124px!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;font-size:27px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status{
+  flex:0 0 88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;border-width:2px!important;border-radius:9px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status #header-bluetooth-label{font-size:19px!important;padding:0 3px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap{
+  flex:0 0 43px!important;width:43px!important;min-width:43px!important;border-radius:7px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap svg{
+  width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;
+ }
+}
+@media(max-width:390px){
+ html body #app-topbar #app-topbar-inner #app-topbar-actions{gap:5px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-status{
+  flex-basis:83px!important;width:83px!important;min-width:83px!important;max-width:83px!important;gap:5px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-status,
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-text{font-size:15px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-network-dot{
+  flex-basis:11px!important;width:11px!important;height:11px!important;min-width:11px!important;min-height:11px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-clock-wrap{
+  flex-basis:113px!important;width:113px!important;min-width:113px!important;max-width:113px!important;font-size:24px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status{
+  flex-basis:78px!important;width:78px!important;min-width:78px!important;max-width:78px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap{
+  flex-basis:38px!important;width:38px!important;min-width:38px!important;
+ }
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status #header-bluetooth-label{font-size:16px!important}
+ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-status .ajm-bt-icon-wrap svg{
+  width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+ }
+}
+</style>
 </body>
 </html>
