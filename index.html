@@ -12880,5 +12880,67 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   pointer-events:none!important;
 }
 </style>
+
+<style id="ajm-payment-method-sketch-match">
+/* Final sesuai sketsa: kapsul tipis +10% dari setengah tinggi, teks -15%. */
+#cart-panel .pay-method-btn{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  height:24px!important;
+  min-height:24px!important;
+  max-height:24px!important;
+  padding:0 5px!important;
+  border-radius:12px!important;
+  font-family:Inter,Arial,sans-serif!important;
+  font-size:10.2px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+}
+#cart-panel .pay-method-btn span{
+  display:block!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:10.2px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#cart-panel .pay-method-btn svg,
+#cart-panel .pay-method-btn i{
+  display:block!important;
+  flex:0 0 14px!important;
+  width:14px!important;
+  height:14px!important;
+  min-width:14px!important;
+  min-height:14px!important;
+}
+@media(max-width:600px){
+  #cart-panel .pay-method-btn{
+    height:24px!important;
+    min-height:24px!important;
+    max-height:24px!important;
+    padding:0 3px!important;
+    gap:4px!important;
+    font-size:9.35px!important;
+  }
+  #cart-panel .pay-method-btn span{font-size:9.35px!important}
+  #cart-panel .pay-method-btn svg,
+  #cart-panel .pay-method-btn i{
+    flex-basis:13px!important;
+    width:13px!important;
+    height:13px!important;
+    min-width:13px!important;
+    min-height:13px!important;
+  }
+}
+</style>
 </body>
 </html>
