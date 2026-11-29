@@ -13041,5 +13041,76 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 }
 </style>
+
+<style id="ajm-device-capsules-3d-clock-proportional">
+/* Tombol Bluetooth & USB diperbesar agar seimbang dengan jam, dengan efek 3D premium. */
+#app-topbar-actions #header-bluetooth-status,
+#app-topbar-actions #header-usb-status{
+  width:112px!important;min-width:112px!important;max-width:112px!important;
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  flex:0 0 112px!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,#ffe36a 0%,#ffc21a 34%,#f5a900 100%)!important;
+  border:1px solid rgba(255,245,190,.9)!important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.78),
+    inset 0 -4px 0 rgba(190,112,0,.38),
+    0 4px 0 #c98200,
+    0 6px 10px rgba(0,20,70,.28)!important;
+  transform:translateY(-1px)!important;
+}
+#app-topbar-actions #header-bluetooth-status:hover,
+#app-topbar-actions #header-usb-status:hover{
+  background:linear-gradient(180deg,#ffeb85 0%,#ffd044 36%,#f8b512 100%)!important;
+  filter:brightness(1.03)!important;
+}
+#app-topbar-actions #header-bluetooth-status:active,
+#app-topbar-actions #header-usb-status:active{
+  transform:translateY(2px)!important;
+  box-shadow:
+    inset 0 2px 4px rgba(150,90,0,.24),
+    inset 0 -1px 0 rgba(255,255,255,.35),
+    0 1px 0 #c98200,
+    0 2px 4px rgba(0,20,70,.22)!important;
+}
+#app-topbar-actions #header-bluetooth-status svg,
+#app-topbar-actions #header-usb-status svg,
+#app-topbar-actions #header-bluetooth-status i,
+#app-topbar-actions #header-usb-status i{
+  width:27px!important;height:27px!important;
+  min-width:27px!important;min-height:27px!important;
+  filter:drop-shadow(0 1px 1px rgba(120,70,0,.22))!important;
+}
+@media(max-width:767px){
+  #app-topbar-actions #header-bluetooth-status,
+  #app-topbar-actions #header-usb-status{
+    width:96px!important;min-width:96px!important;max-width:96px!important;
+    height:43px!important;min-height:43px!important;max-height:43px!important;
+    flex:0 0 96px!important;
+  }
+  #app-topbar-actions #header-bluetooth-status svg,
+  #app-topbar-actions #header-usb-status svg,
+  #app-topbar-actions #header-bluetooth-status i,
+  #app-topbar-actions #header-usb-status i{
+    width:25px!important;height:25px!important;
+    min-width:25px!important;min-height:25px!important;
+  }
+}
+@media(max-width:390px){
+  #app-topbar-actions #header-bluetooth-status,
+  #app-topbar-actions #header-usb-status{
+    width:88px!important;min-width:88px!important;max-width:88px!important;
+    height:40px!important;min-height:40px!important;max-height:40px!important;
+    flex:0 0 88px!important;
+  }
+  #app-topbar-actions #header-bluetooth-status svg,
+  #app-topbar-actions #header-usb-status svg,
+  #app-topbar-actions #header-bluetooth-status i,
+  #app-topbar-actions #header-usb-status i{
+    width:23px!important;height:23px!important;
+    min-width:23px!important;min-height:23px!important;
+  }
+}
+</style>
 </body>
 </html>
