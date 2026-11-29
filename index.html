@@ -2299,19 +2299,15 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                             <button type="button" onclick="openServiceHistoryModal(document.getElementById('cart-plate-motor').value)" class="text-royal-700 font-bold hover:underline shrink-0">Lihat</button>
                         </div>
                         <div class="flex items-center gap-2 min-w-0" id="cart-mechanic-picker-row">
-                            <span class="text-[11px] font-bold text-slate-500 flex items-center gap-1 shrink-0">
-                                <i data-lucide="hard-hat" class="w-3.5 h-3.5 text-amber-600"></i> Mekanik:
-                            </span>
                             <div class="relative flex-1 min-w-0">
                                 <i data-lucide="hard-hat" class="w-3.5 h-3.5 text-amber-600 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                                <button type="button" id="cart-mechanic-picker-trigger" onclick="openMechanicPickerModal()" class="w-full h-[34px] pl-8 pr-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800 text-left truncate">
-                                    <span id="cart-mechanic-picker-label">Pilih mekanik</span>
-                                </button>
+                                <input type="text" id="cart-mechanic-picker-input" readonly onclick="openMechanicPickerModal()" placeholder="Mekanik (cth: Kusdianto)"
+                                    class="w-full h-[34px] pl-8 pr-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-royal-500 cursor-pointer">
                                 <select id="cart-mechanic-select" aria-hidden="true" tabindex="-1" style="position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;">
                                     <!-- Diisi via JS -->
                                 </select>
                             </div>
-                            <button type="button" onclick="openMechanicPickerModal()" class="w-[34px] h-[34px] flex items-center justify-center bg-white border border-slate-200 hover:bg-royal-50 text-royal-600 rounded-lg text-xs font-bold shrink-0" title="Pilih Mekanik">
+                            <button type="button" onclick="openMechanicPickerModal()" class="px-2.5 py-1.5 bg-white border border-slate-200 hover:bg-royal-50 text-royal-600 rounded-lg text-xs font-bold shrink-0" title="Pilih Mekanik">
                                 <i data-lucide="user-search" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
@@ -9617,8 +9613,8 @@ window.addEventListener('afterprint', function () {
                         select.value = name;
                         select.dispatchEvent(new Event('change', { bubbles: true }));
                     }
-                    const label = document.getElementById('cart-mechanic-picker-label');
-                    if (label) label.textContent = name;
+                    const input = document.getElementById('cart-mechanic-picker-input');
+                    if (input) input.value = name;
                     closeModal('mechanic-picker-modal');
                 });
                 list.appendChild(item);
@@ -9783,8 +9779,8 @@ window.addEventListener('afterprint', function () {
                     : (list[0]?.name || '');
             });
             const cartMechanic = document.getElementById('cart-mechanic-select');
-            const cartMechanicLabel = document.getElementById('cart-mechanic-picker-label');
-            if (cartMechanicLabel) cartMechanicLabel.textContent = cartMechanic?.value || 'Pilih mekanik';
+            const cartMechanicInput = document.getElementById('cart-mechanic-picker-input');
+            if (cartMechanicInput) cartMechanicInput.value = cartMechanic?.value || '';
         }
 
         // Pastikan dropdown tetap siap walau data cloud selesai dimuat setelah halaman kasir tampil.
@@ -12811,28 +12807,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 </style>
 <style id="ajm-mechanic-picker-field-style">
-/* Baris mekanik memakai pola input + tombol pencarian yang sama dengan baris pelanggan/motor. */
+/* Pemilih mekanik mengikuti persis pola input Plat & Motor + tombol pencarian. */
 #cart-panel #cart-mechanic-picker-row{
-  grid-column:1/-1!important;
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  gap:6px!important;
-  width:100%!important;
-  min-width:0!important;
+  grid-column:1/-1!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;gap:6px!important;width:100%!important;min-width:0!important;
 }
-#cart-panel #cart-mechanic-picker-trigger{
-  box-sizing:border-box!important;display:block!important;min-width:0!important;
-  width:100%!important;height:34px!important;min-height:34px!important;
-  padding:6px 8px 6px 32px!important;border-radius:9px!important;
-  text-align:left!important;overflow:hidden!important;
-}
-#cart-panel #cart-mechanic-picker-label{
-  display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important
+#cart-panel #cart-mechanic-picker-input{
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  height:34px!important;min-height:34px!important;min-width:0!important;
+  border-radius:9px!important;padding:6px 8px 6px 32px!important;
+  font-size:12px!important;line-height:1.35!important;
 }
 #cart-panel #cart-mechanic-picker-row > button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
   width:34px!important;height:34px!important;min-width:34px!important;
-  padding:0!important;flex:0 0 34px!important;border-radius:9px!important;
+  padding:6px 10px!important;flex:0 0 34px!important;border-radius:9px!important;
 }
 </style>
 </body>
