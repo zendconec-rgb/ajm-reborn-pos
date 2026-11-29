@@ -1890,459 +1890,57 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
 }
 </style>
 
-<style id="ajm-header-device-capsule-3d">
-/* Tombol printer dibuat kapsul minimalis dengan dimensi seimbang terhadap jam dan Online. */
-#app-topbar-actions button#header-bluetooth-status,
-#app-topbar-actions button#header-usb-status{
+<style id="ajm-device-buttons-compact-capsule">
+/* Tombol perangkat benar-benar kapsul horizontal, dibuat ringkas mengikuti tinggi jam. */
+#app-topbar-actions #header-bluetooth-status,
+#app-topbar-actions #header-usb-status{
   box-sizing:border-box!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:52px!important;min-width:52px!important;max-width:52px!important;
-  height:34px!important;min-height:34px!important;max-height:34px!important;
-  flex:0 0 52px!important;padding:0!important;margin:0!important;
-  border:1px solid rgba(255,255,255,.72)!important;border-radius:999px!important;
-  background:linear-gradient(180deg,#ffd45a 0%,#ffb91f 48%,#e99a08 100%)!important;
-  color:#fff!important;
-  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.62),
-             inset 0 -2px 2px rgba(142,83,0,.22),
-             0 3px 0 rgba(153,99,7,.58),0 5px 9px rgba(4,25,67,.22)!important;
-  cursor:pointer!important;pointer-events:auto!important;opacity:1!important;
-  position:relative!important;z-index:20!important;
-  transition:transform .14s ease,filter .14s ease,box-shadow .14s ease!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:76px!important;min-width:76px!important;max-width:76px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  flex:0 0 76px!important;
+  padding:0 14px!important;margin:0!important;
+  border-radius:9999px!important;
+  background:#ffb91f!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.30)!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.16)!important;
+  overflow:hidden!important;
 }
-#app-topbar-actions button#header-bluetooth-status:hover,
-#app-topbar-actions button#header-usb-status:hover{filter:brightness(1.045)!important}
-#app-topbar-actions button#header-bluetooth-status:active,
-#app-topbar-actions button#header-usb-status:active{
-  transform:translateY(2px)!important;
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.35),
-             inset 0 -1px 2px rgba(142,83,0,.2),
-             0 1px 0 rgba(153,99,7,.5),0 2px 4px rgba(4,25,67,.18)!important;
+#app-topbar-actions #header-bluetooth-status svg,
+#app-topbar-actions #header-usb-status svg,
+#app-topbar-actions #header-bluetooth-status i,
+#app-topbar-actions #header-usb-status i{
+  display:block!important;width:20px!important;height:20px!important;
+  min-width:20px!important;min-height:20px!important;
 }
-#app-topbar-actions button#header-bluetooth-status svg,
-#app-topbar-actions button#header-usb-status svg,
-#app-topbar-actions button#header-bluetooth-status i,
-#app-topbar-actions button#header-usb-status i{
-  display:block!important;width:18px!important;height:18px!important;
-  color:#fff!important;stroke:#fff!important;pointer-events:none!important;
-}
-#app-topbar-actions button#header-bluetooth-status.bg-emerald-500,
-#app-topbar-actions button#header-usb-status.bg-emerald-500{
-  background:linear-gradient(180deg,#55e5b0 0%,#10b981 52%,#07865f 100%)!important;
-  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),
-             inset 0 -2px 2px rgba(0,70,48,.22),
-             0 3px 0 rgba(4,112,78,.55),0 5px 9px rgba(4,25,67,.2)!important;
-}
-@media(max-width:480px){
-  #app-topbar-actions{gap:7px!important}
-  #app-topbar-actions button#header-bluetooth-status,
-  #app-topbar-actions button#header-usb-status{
-    width:44px!important;min-width:44px!important;max-width:44px!important;
-    height:30px!important;min-height:30px!important;max-height:30px!important;flex-basis:44px!important;
+/* Android: hanya tombol Bluetooth. */
+html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!important}
+@media(max-width:767px){
+  #app-topbar-actions #header-bluetooth-status,
+  #app-topbar-actions #header-usb-status{
+    width:68px!important;min-width:68px!important;max-width:68px!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+    flex:0 0 68px!important;padding:0 12px!important;
   }
-  #app-topbar-actions button#header-bluetooth-status svg,
-  #app-topbar-actions button#header-usb-status svg,
-  #app-topbar-actions button#header-bluetooth-status i,
-  #app-topbar-actions button#header-usb-status i{width:16px!important;height:16px!important}
-}
-</style>
-
-
-<style id="ajm-header-device-capsule-compact-v2">
-/* Tombol printer diperkecil agar lebih seimbang dengan indikator Online dan jam. */
-#app-topbar-actions button#header-bluetooth-status,
-#app-topbar-actions button#header-usb-status{
-  width:40px!important;min-width:40px!important;max-width:40px!important;
-  height:28px!important;min-height:28px!important;max-height:28px!important;
-  flex:0 0 40px!important;border-radius:999px!important;
-}
-#app-topbar-actions button#header-bluetooth-status svg,
-#app-topbar-actions button#header-usb-status svg,
-#app-topbar-actions button#header-bluetooth-status i,
-#app-topbar-actions button#header-usb-status i{
-  width:15px!important;height:15px!important;
-}
-@media(max-width:480px){
-  #app-topbar-actions{gap:6px!important}
-  #app-topbar-actions button#header-bluetooth-status,
-  #app-topbar-actions button#header-usb-status{
-    width:36px!important;min-width:36px!important;max-width:36px!important;
-    height:26px!important;min-height:26px!important;max-height:26px!important;
-    flex-basis:36px!important;
+  #app-topbar-actions #header-bluetooth-status svg,
+  #app-topbar-actions #header-usb-status svg,
+  #app-topbar-actions #header-bluetooth-status i,
+  #app-topbar-actions #header-usb-status i{
+    width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;
   }
-  #app-topbar-actions button#header-bluetooth-status svg,
-  #app-topbar-actions button#header-usb-status svg,
-  #app-topbar-actions button#header-bluetooth-status i,
-  #app-topbar-actions button#header-usb-status i{width:14px!important;height:14px!important}
+}
+@media(max-width:390px){
+  #app-topbar-actions #header-bluetooth-status,
+  #app-topbar-actions #header-usb-status{
+    width:62px!important;min-width:62px!important;max-width:62px!important;
+    height:32px!important;min-height:32px!important;max-height:32px!important;
+    flex:0 0 62px!important;padding:0 10px!important;
+  }
 }
 </style>
 
-
-<style id="ajm-payment-buttons-minimal-v3">
-/* Metode pembayaran: satu baris, pipih, ikon di kiri, gaya minimalis */
-#cart-panel button.pay-method-btn,
-#cart-panel .grid.grid-cols-3 > button.pay-method-btn {
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    max-height: 46px !important;
-    padding: 0 10px !important;
-    gap: 8px !important;
-    border-radius: 12px !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    box-shadow: none !important;    white-space: nowrap !important;
-}
-#cart-panel button.pay-method-btn i,
-#cart-panel button.pay-method-btn svg {
-    display: block !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    flex: 0 0 18px !important;
-}
-#cart-panel button.pay-method-btn span {
-    display: inline-block !important;
-    line-height: 1 !important;
-    white-space: nowrap !important;
-}
-@media (max-width: 640px) {
-    #cart-panel button.pay-method-btn,
-    #cart-panel .grid.grid-cols-3 > button.pay-method-btn {
-        height: 42px !important;
-        min-height: 42px !important;
-        max-height: 42px !important;
-        padding: 0 6px !important;
-        gap: 6px !important;
-        border-radius: 10px !important;
-        font-size: 11px !important;
-    }
-    #cart-panel button.pay-method-btn i,
-    #cart-panel button.pay-method-btn svg {
-        width: 15px !important;
-        height: 15px !important;
-        min-width: 15px !important;
-        flex-basis: 15px !important;
-    }
-}
-</style>
-
-
-<style id="ajm-process-button-match-payment">
-/* Tombol proses transaksi disamakan tinggi, radius, dan tipografinya */
-#process-transaction-btn {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    max-height: 46px !important;
-    padding: 0 12px !important;
-    border-radius: 12px !important;
-    display: inline-flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    font-size: 13px !important;
-    line-height: 1 !important;
-    font-weight: 700 !important;
-    box-shadow: none !important;
-}
-#process-transaction-btn i,
-#process-transaction-btn svg {
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    flex: 0 0 18px !important;
-}
-#process-transaction-btn span {
-    line-height: 1 !important;
-    white-space: nowrap !important;
-}
-@media (max-width: 640px) {
-    #process-transaction-btn {
-        height: 42px !important;
-        min-height: 42px !important;
-        max-height: 42px !important;
-        padding: 0 8px !important;
-        gap: 6px !important;
-        border-radius: 10px !important;
-        font-size: 11px !important;
-    }
-    #process-transaction-btn i,
-    #process-transaction-btn svg {
-        width: 15px !important;
-        height: 15px !important;
-        min-width: 15px !important;
-        flex-basis: 15px !important;
-    }
-}
-</style>
-
-
-<style id="ajm-process-button-match-tunai">
-/* Tombol proses: samakan dimensi dengan satu tombol metode pembayaran */
-.cart-action-row {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 6px !important;
-}
-#process-transaction-btn {
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    align-self: flex-start !important;
-    width: calc((100% - 16px) / 3) !important;
-    max-width: calc((100% - 16px) / 3) !important;
-    min-width: 0 !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    max-height: 38px !important;
-    padding: 0 8px !important;
-    margin: 0 !important;
-    border-radius: 10px !important;
-    gap: 6px !important;
-    justify-content: center !important;
-    font-size: 12px !important;
-    line-height: 1 !important;
-    font-weight: 700 !important;
-    box-shadow: none !important;
-    white-space: nowrap !important;
-}
-#process-transaction-btn svg,
-#process-transaction-btn i {
-    width: 16px !important;
-    height: 16px !important;
-    min-width: 16px !important;
-    flex: 0 0 16px !important;
-}
-#process-transaction-btn span {
-    white-space: nowrap !important;
-    line-height: 1 !important;
-    font-size: inherit !important;
-}
-@media (max-width: 480px) {
-    #process-transaction-btn {
-        width: calc((100% - 10px) / 3) !important;
-        max-width: calc((100% - 10px) / 3) !important;
-        height: 34px !important;
-        min-height: 34px !important;
-        max-height: 34px !important;
-        padding: 0 5px !important;
-        gap: 4px !important;
-        border-radius: 9px !important;
-        font-size: 10px !important;
-    }
-    #process-transaction-btn svg,
-    #process-transaction-btn i {
-        width: 14px !important;
-        height: 14px !important;
-        min-width: 14px !important;
-        flex-basis: 14px !important;
-    }
-}
-</style>
-
-
-<style id="ajm-process-button-inline-helper">
-/* Tombol tetap selebar tombol Tunai; keterangan berada di sisi kanan */
-.cart-action-row {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 12px !important;
-    width: 100% !important;
-}
-#process-transaction-btn {
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    flex: 0 0 calc((100% - 24px) / 3) !important;
-    width: calc((100% - 24px) / 3) !important;
-    max-width: calc((100% - 24px) / 3) !important;
-    min-width: 0 !important;
-    height: 48px !important;
-    min-height: 48px !important;
-    max-height: 48px !important;
-    padding: 0 8px !important;
-    margin: 0 !important;
-    align-self: center !important;
-    border-radius: 12px !important;
-    gap: 6px !important;
-    justify-content: center !important;
-    font-size: 12px !important;
-    line-height: 1 !important;
-    font-weight: 800 !important;
-    white-space: nowrap !important;
-}
-#process-transaction-btn svg,
-#process-transaction-btn i {
-    width: 16px !important;
-    height: 16px !important;
-    min-width: 16px !important;
-    flex: 0 0 16px !important;
-}
-#process-transaction-btn span {
-    white-space: nowrap !important;
-    line-height: 1 !important;
-    font-size: inherit !important;
-}
-.cart-action-row p {
-    display: block !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    text-align: left !important;
-    font-size: 13px !important;
-    line-height: 1.35 !important;
-}
-@media (max-width: 480px) {
-    .cart-action-row { gap: 8px !important; }
-    #process-transaction-btn {
-        flex-basis: calc((100% - 16px) / 3) !important;
-        width: calc((100% - 16px) / 3) !important;
-        max-width: calc((100% - 16px) / 3) !important;
-        height: 44px !important;
-        min-height: 44px !important;
-        max-height: 44px !important;
-        padding: 0 4px !important;
-        gap: 4px !important;
-        border-radius: 10px !important;
-        font-size: 10px !important;
-    }
-    #process-transaction-btn svg,
-    #process-transaction-btn i {
-        width: 14px !important;
-        height: 14px !important;
-        min-width: 14px !important;
-        flex-basis: 14px !important;
-    }
-    .cart-action-row p {
-        font-size: 11px !important;
-        line-height: 1.25 !important;
-    }
-}
-</style>
-
-
-<style id="ajm-process-button-cart-icon">
-/* Ikon keranjang dengan badge centang: konsep Opsi 3 */
-#process-transaction-btn .process-cart-icon {
-    position: relative !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 25px !important;
-    height: 23px !important;
-    min-width: 25px !important;
-    flex: 0 0 25px !important;
-    overflow: visible !important;
-}
-#process-transaction-btn .process-cart-icon > svg,
-#process-transaction-btn .process-cart-icon > i,
-#process-transaction-btn .process-cart-main {
-    width: 21px !important;
-    height: 21px !important;
-    min-width: 21px !important;
-    flex: 0 0 21px !important;
-    stroke-width: 2.3 !important;
-}
-#process-transaction-btn .process-cart-check {
-    position: absolute !important;
-    right: -3px !important;
-    bottom: -2px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 12px !important;
-    height: 12px !important;
-    border-radius: 999px !important;
-    background: #ffffff !important;
-    color: #059669 !important;
-    box-shadow: 0 0 0 1.5px #059669 !important;
-}
-#process-transaction-btn .process-cart-check svg,
-#process-transaction-btn .process-cart-check i {
-    width: 9px !important;
-    height: 9px !important;
-    min-width: 9px !important;
-    flex: 0 0 9px !important;
-    stroke-width: 3 !important;
-}
-#process-transaction-btn:hover .process-cart-icon {
-    transform: translateY(-1px);
-}
-#process-transaction-btn .process-cart-icon {
-    transition: transform .18s ease;
-}
-</style>
-
-<style id="ajm-receipt-finish-option1">
-/* Opsi 1 — tombol selesai sejajar dengan struk dan setinggi tombol cetak */
-#receipt-modal #receipt-actions-panel{
-  width:100%!important;max-width:320px!important;min-width:0!important;
-  gap:8px!important;box-sizing:border-box!important;
-}
-#receipt-modal #receipt-actions-panel > .grid,
-#receipt-modal #receipt-actions-panel > .grid > button{
-  width:100%!important;min-width:0!important;box-sizing:border-box!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-print-action,
-#receipt-modal #receipt-actions-panel #receipt-finish-action{
-  width:100%!important;min-width:0!important;max-width:100%!important;
-  height:48px!important;min-height:48px!important;max-height:48px!important;
-  box-sizing:border-box!important;border-radius:12px!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action{
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  padding:5px 10px!important;gap:9px!important;
-  border:1.5px solid #bfdbfe!important;color:#123b70!important;
-  background:linear-gradient(115deg,#ffffff 0%,#f4f9ff 72%,#e5f3ff 100%)!important;
-  box-shadow:0 4px 12px rgba(37,99,235,.10),inset 0 1px 0 #fff!important;
-  font-family:Inter,Arial,sans-serif!important;text-align:left!important;
-  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action:hover{
-  border-color:#60a5fa!important;box-shadow:0 6px 16px rgba(37,99,235,.15)!important;
-  transform:translateY(-1px)!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action:active{transform:scale(.985)!important}
-#receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-icon-wrap{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 34px!important;width:34px!important;height:34px!important;
-  border-radius:50%!important;background:linear-gradient(145deg,#eff8ff,#dbeafe)!important;
-  color:#0878d1!important;box-shadow:inset 0 0 0 1px #bfdbfe,0 2px 5px rgba(37,99,235,.10)!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-check{
-  display:block!important;width:24px!important;height:24px!important;flex:0 0 24px!important;color:#0878d1!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-copy{
-  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
-  justify-content:center!important;align-items:flex-start!important;gap:2px!important;
-  min-width:0!important;overflow:visible!important;white-space:normal!important;
-  color:#123b70!important;line-height:1.05!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-copy strong{
-  display:block!important;font-size:10.5px!important;font-weight:800!important;letter-spacing:.025em!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-copy small{
-  display:block!important;font-size:9px!important;font-weight:700!important;letter-spacing:.045em!important;color:#45698f!important;
-}
-#receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-arrow{
-  display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;color:#0878d1!important;
-}
-@media(max-width:360px){
- #receipt-modal #receipt-actions-panel #receipt-finish-action{padding:5px 8px!important;gap:7px!important}
- #receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-copy strong{font-size:10px!important}
- #receipt-modal #receipt-actions-panel #receipt-finish-action .receipt-finish-copy small{font-size:8.5px!important}
-}
-</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased select-none overflow-hidden h-screen flex flex-col" style="height:100dvh">
 
@@ -2399,7 +1997,6 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
             </form>
         </div>
     </div>
-
     <!-- ========================================== -->
     <!-- TOP APP BAR (KHAS APLIKASI ANDROID POS)     -->
     <!-- ========================================== -->
@@ -2432,10 +2029,10 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                     <span id="header-clock">00:00:00</span>
                 </div>
                 <!-- Tombol cepat koneksi printer Bluetooth dan USB -->
-                <button type="button" id="header-bluetooth-status" onclick="toggleHeaderBluetoothPrinter()" aria-label="Aktifkan printer Bluetooth" title="Aktifkan printer Bluetooth" class="ajm-device-status-indicator inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-400 text-white shadow-md hover:bg-amber-500 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-white/70">
+                <button type="button" id="header-bluetooth-status" onclick="connectBluetoothPrinter()" aria-label="Hubungkan printer Bluetooth" title="Hubungkan printer Bluetooth" class="ajm-device-status-indicator inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-400 text-white shadow-md hover:bg-amber-500 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-white/70">
                     <i data-lucide="bluetooth" class="w-5 h-5 stroke-[2.5]"></i>
                 </button>
-                <button type="button" id="header-usb-status" onclick="toggleHeaderUsbPrinter()" aria-label="Aktifkan printer USB" title="Aktifkan printer USB" class="ajm-device-status-indicator inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-400 text-white shadow-md hover:bg-amber-500 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-white/70">
+                <button type="button" id="header-usb-status" onclick="connectUsbPrinter()" aria-label="Hubungkan printer USB" title="Hubungkan printer USB" class="ajm-device-status-indicator inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-400 text-white shadow-md hover:bg-amber-500 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-white/70">
                     <i data-lucide="usb" class="w-5 h-5 stroke-[2.5]"></i>
                 </button>
             </div>
@@ -2781,12 +2378,9 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                     </div>
                     <!-- Tombol proses dipisahkan dari area scroll agar selalu terlihat -->
                     <div class="cart-action-row shrink-0 p-3 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,.08)]">
-                        <button id="process-transaction-btn" type="button" onclick="safeProcessCheckout()" aria-label="Proses transaksi" title="Proses transaksi" class="w-full min-h-[38px] h-[38px] py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-lg shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 text-xs transition">
-                            <span class="process-cart-icon" aria-hidden="true">
-                                <i data-lucide="shopping-cart" class="process-cart-main"></i>
-                                <span class="process-cart-check"><i data-lucide="check"></i></span>
-                            </span>
-                            <span>PROSES</span>
+                        <button id="process-transaction-btn" type="button" onclick="safeProcessCheckout()" class="w-full min-h-[38px] h-[38px] py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-lg shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 text-xs transition">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>PROSES TRANSAKSI</span>
                         </button>
                         <p class="text-[10px] text-center text-slate-500 mt-1.5">Simpan transaksi, lalu cetak struk dari preview nota.</p>
                     </div>
@@ -3111,7 +2705,8 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                                 <span id="rep-hpp" class="text-[10px] text-slate-400 block mt-1">Modal/HPP: Rp 0</span>
                             </div>
                             <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
-                                <span class="text-[11px] text-amber-800 font-bold">Sisa Piutang / Kasbon</span>                                <p id="rep-receivable" class="text-lg sm:text-xl font-extrabold text-amber-700 mt-0.5">Rp 0</p>
+                                <span class="text-[11px] text-amber-800 font-bold">Sisa Piutang / Kasbon</span>
+                                <p id="rep-receivable" class="text-lg sm:text-xl font-extrabold text-amber-700 mt-0.5">Rp 0</p>
                                 <span id="rep-received-real" class="text-[10px] text-amber-700 block mt-1">Uang Masuk Riil: Rp 0</span>
                             </div>
                             <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl">
@@ -3400,8 +2995,7 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                             <input type="number" id="set-scanner-timeout" min="30" max="500" value="120" onchange="saveScannerSettingsLive()"
                                 class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-royal-500">
                         </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Panjang Minimal Barcode</label>
+                        <div>                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Panjang Minimal Barcode</label>
                             <input type="number" id="set-scanner-min-len" min="3" max="32" value="4" onchange="saveScannerSettingsLive()"
                                 class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-royal-500">
                         </div>
@@ -3696,24 +3290,7 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                                 <input type="checkbox" id="set-r-show-footer" onchange="saveGriyoReceiptSettings()" class="rounded text-indigo-600">
                                 <span>Footer / Garansi</span>
                             </label>
-                        
-                            <label class="flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="set-show-logo" onchange="saveReceiptSettings({preventDefault:()=>{}})" class="rounded text-indigo-600">
-                                <span>Logo Struk</span>
-                            </label>
-                            <label class="flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="set-show-mechanic" onchange="saveReceiptSettings({preventDefault:()=>{}})" class="rounded text-indigo-600">
-                                <span>Nama Mekanik</span>
-                            </label>
-                            <label class="flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="set-show-plate" onchange="saveReceiptSettings({preventDefault:()=>{}})" class="rounded text-indigo-600">
-                                <span>Plat & Tipe Motor</span>
-                            </label>
-                            <label class="flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="set-show-customer-name" onchange="saveReceiptSettings({preventDefault:()=>{}})" class="rounded text-indigo-600">
-                                <span>Nama Pelanggan</span>
-                            </label>
-</div>
+                        </div>
                     </div>
 
                     <!-- Pengaturan konten dan tampilan struk dipusatkan di panel printer -->
@@ -3732,7 +3309,24 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Header Tambahan Struk</label>
                                 <input type="text" id="set-receipt-header" placeholder="Contoh: Spesialis Servis, Bore Up & Remap ECU" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm outline-none focus:border-royal-500">
                             </div>
-                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="set-show-logo" class="rounded text-royal-600">
+                                    <span>Tampilkan Logo di Struk</span>
+                                </label>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="set-show-mechanic" class="rounded text-royal-600">
+                                    <span>Tampilkan Nama Mekanik di Struk</span>
+                                </label>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="set-show-plate" class="rounded text-royal-600">
+                                    <span>Tampilkan Plat & Tipe Motor di Struk</span>
+                                </label>
+                                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="set-show-customer-name" class="rounded text-royal-600">
+                                    <span>Sertakan Nama Pelanggan di Struk Lengkap</span>
+                                </label>
+                            </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Footer / Catatan Garansi Struk</label>
                                 <textarea id="set-receipt-footer" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-royal-500"></textarea>
@@ -4086,9 +3680,9 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                     </div>
                 </div>
                 <div id="pm-supplier-field">
-                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Supplier Produk (bisa pilih beberapa)</label>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Supplier Produk (bisa lebih dari satu)</label>
                     <div id="pm-supplier-options" class="space-y-2 max-h-36 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2"><p class="text-[10px] text-slate-400">Pilih kategori untuk melihat supplier.</p></div>
-                    <p class="text-[10px] text-indigo-600 mt-1 font-semibold">Setiap supplier akan dibuatkan SKU/produk terpisah dengan harga modal dan stok masing-masing. SKU tambahan dibuat otomatis.</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Satu produk tetap tampil satu kali di katalog, meskipun memiliki beberapa supplier.</p>
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Sparepart / Jasa Servis</label>
@@ -4110,7 +3704,8 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                         <input type="number" id="pm-stock" required min="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-royal-500">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Batas Stok Minimum</label>                        <input type="number" id="pm-min-stock" required min="0" value="5" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-royal-500">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Batas Stok Minimum</label>
+                        <input type="number" id="pm-min-stock" required min="0" value="5" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-royal-500">
                     </div>
                 </div>
                 <div class="pt-2 flex gap-2">
@@ -4348,12 +3943,10 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                     
                 </div>
                 <button id="receipt-finish-action" type="button" onclick="closeModal('receipt-modal')"
-                    class="w-full transition" aria-label="Selesai dan mulai transaksi baru" title="Selesai / Transaksi Baru">
-                    <span class="receipt-finish-icon-wrap" aria-hidden="true">
-                        <svg class="receipt-finish-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="m14 24 7 7 14-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <span class="receipt-finish-copy"><strong>SELESAI /</strong><small>TRANSAKSI BARU</small></span>
-                    <svg class="receipt-finish-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7-7 7M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    class="w-full transition">
+                    <svg class="receipt-finish-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m8 12 2.5 2.5L16.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>SELESAI / TRANSAKSI BARU</span>
+                    <svg class="receipt-finish-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7-7 7M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
             </div>
         </div>
@@ -4401,8 +3994,7 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                             <select id="modal-r-align" onchange="syncFromReceiptPreviewModal('align')" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold outline-none">
                                 <option value="left">Rata Kiri</option>
                                 <option value="center">Rata Tengah</option>
-                                <option value="justified">Kiri-Kanan</option>
-                            </select>
+                                <option value="justified">Kiri-Kanan</option>                            </select>
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-700 mb-1">Kode Bawah</label>
@@ -4798,7 +4390,7 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
             mechanicCommissionRate: 20,
             showMechanic: true,
             showPlate: true,
-            showCustomerNameOnReceipt: true,
+            showCustomerNameOnReceipt: false,
             receiptHeader: 'Spesialis Servis, Tune Up & Sparepart Motor',
             receiptFooter: 'Terima kasih telah servis di AJM Reborn.\nGaransi servis 7 hari dengan membawa nota.',
             // Pengaturan Konten & Tata Letak Struk (Gaya Griyo POS)
@@ -4857,7 +4449,23 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
 
         const DEFAULT_CATEGORIES = ['Oli', 'Ban', 'Sparepart', 'Kelistrikan', 'Jasa Servis'];
 
-        const DEFAULT_PRODUCTS = []; // Produk awal kosong; pengguna mengisi katalog sendiri.
+        const DEFAULT_PRODUCTS = [
+            { id: 'p1', code: '899100100011', name: 'Oli AHM MPX2 0.8L Matic', category: 'Oli', cost: 42000, price: 55000, stock: 22, minStock: 5 },
+            { id: 'p2', code: '899100100028', name: 'Oli Motul Scooter LE 10W30 0.8L', category: 'Oli', cost: 68000, price: 88000, stock: 12, minStock: 4 },
+            { id: 'p3', code: '899100100035', name: 'Oli Gardan Yamalube 100ml', category: 'Oli', cost: 11000, price: 18000, stock: 25, minStock: 5 },
+            { id: 'p4', code: '899100200041', name: 'Ban Luar FDR Sport XR Evo 90/80-14', category: 'Ban', cost: 215000, price: 275000, stock: 4, minStock: 3 },
+            { id: 'p5', code: '899100200058', name: 'Ban Luar IRC NR73 80/90-14 Tubeless', category: 'Ban', cost: 175000, price: 225000, stock: 2, minStock: 3 },
+            { id: 'p6', code: '899100300064', name: 'Kampas Rem Depan Dispad Beat/Vario', category: 'Sparepart', cost: 26000, price: 45000, stock: 15, minStock: 5 },
+            { id: 'p7', code: '899100300071', name: 'V-Belt + Roller Kit NMAX / Aerox', category: 'Sparepart', cost: 135000, price: 185000, stock: 3, minStock: 4 },
+            { id: 'p8', code: '899100300088', name: 'Piston Kit OS 50 Jupiter Z / Vega', category: 'Sparepart', cost: 110000, price: 155000, stock: 4, minStock: 2 },
+            { id: 'p9', code: '899100400094', name: 'Spul Assy + Pulser Beat FI / Scoopy', category: 'Kelistrikan', cost: 165000, price: 225000, stock: 3, minStock: 2 },
+            { id: 'p10', code: '899100400100', name: 'Aki GS Astra GTZ5S Kering MF', category: 'Kelistrikan', cost: 185000, price: 245000, stock: 6, minStock: 3 },
+            { id: 'p11', code: '899100400117', name: 'Busi NGK Iridium CPR9EAIX-9', category: 'Kelistrikan', cost: 72000, price: 98000, stock: 8, minStock: 3 },
+            { id: 'p12', code: '899100500123', name: 'Jasa Servis Injeksi & CVT Lengkap', category: 'Jasa Servis', cost: 0, price: 65000, stock: 999, minStock: 0 },
+            { id: 'p13', code: '899100500130', name: 'Jasa Bore Up Harian & Porting Polish', category: 'Jasa Servis', cost: 0, price: 250000, stock: 999, minStock: 0 },
+            { id: 'p14', code: '899100500147', name: 'Jasa Remap ECU Standar (Honda/Yamaha)', category: 'Jasa Servis', cost: 0, price: 150000, stock: 999, minStock: 0 },
+            { id: 'p15', code: '899100500154', name: 'Jasa Ganti Oli / Kampas Rem', category: 'Jasa Servis', cost: 0, price: 15000, stock: 999, minStock: 0 }
+        ];
 
         const DEFAULT_CUSTOMERS = [
             { id: 'c1', name: 'Mas Dimas', phone: '0857-1122-3344', plate: 'G 4821 XM', motor: 'Vario 150 LED' },
@@ -4877,7 +4485,6 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
         let customers = [];
         let mechanics = [];
         let workOrders = [];
-        let selectedCartCustomerId = null; // ID pelanggan yang dipilih langsung dari pemilih kasir
         let transactions = [];
         let selectedHistoryInvoices = new Set();
         let stockLogs = [];
@@ -4908,8 +4515,6 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
         let activeMasterSub = 'master-produk';
         let activeReportPeriod = 'today';
         let activeReceiptTrx = null;
-        let ajmEditingInvoice = null;
-
 
         // Runtime Hardware State (Scanner & Printer)
         let hidScanBuffer = '';
@@ -5099,26 +4704,15 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
         });
 
         function initApp() {
-            // Migrasi satu kali untuk memulai katalog dan riwayat transaksi dari kondisi kosong.
-            // Marker mencegah data baru yang dimasukkan pengguna terhapus pada pembukaan berikutnya.
-            const EMPTY_STARTUP_MIGRATION = 'ajm_reborn_empty_products_transactions_20261128_v1';
-            try {
-                if (localStorage.getItem(EMPTY_STARTUP_MIGRATION) !== '1') {
-                    [DB_KEYS.PRODUCTS, DB_KEYS.TRANSACTIONS, DB_KEYS.WORK_ORDERS, DB_KEYS.STOCK_LOGS]
-                        .forEach(key => localStorage.removeItem(key));
-                    localStorage.setItem(EMPTY_STARTUP_MIGRATION, '1');
-                }
-            } catch (migrationError) {
-                console.warn('Migrasi pengosongan data awal tidak dapat diselesaikan:', migrationError);
-            }
             // Pulihkan sesi login dari localStorage agar refresh/perubahan mode tampilan
             // tidak mengeluarkan pengguna. Sesi hanya dihapus melalui tombol Logout.
-            // Keep the POS usable even if one legacy/localStorage entry is malformed.            // Do not clear or overwrite stored records: preserve every collection that loaded.
+            // Keep the POS usable even if one legacy/localStorage entry is malformed.
+            // Do not clear or overwrite stored records: preserve every collection that loaded.
             try {
                 loadAllData();
             } catch (storageError) {
                 console.error('AJM storage initialization recovered:', storageError);
-                if (!Array.isArray(products)) products = [];
+                if (!Array.isArray(products)) products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                 if (!Array.isArray(categories)) categories = [...DEFAULT_CATEGORIES];
                 if (!Array.isArray(customers)) customers = [];
                 if (!Array.isArray(mechanics)) mechanics = [];
@@ -5206,11 +4800,49 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
             syncQueue = JSON.parse(localStorage.getItem(DB_KEYS.SYNC_QUEUE)) || [];
             driveMeta = Object.assign({ folderId: null, lastSyncAt: null, lastError: null, accessToken: null, tokenExpiry: 0 }, JSON.parse(localStorage.getItem(DB_KEYS.DRIVE_META)) || {});
 
-            workOrders = JSON.parse(localStorage.getItem(DB_KEYS.WORK_ORDERS)) || [];
+            workOrders = JSON.parse(localStorage.getItem(DB_KEYS.WORK_ORDERS)) || [
+                {
+                    id: 'wo1',
+                    plateMotor: 'G 6090 PQ - Aerox 155 Connected',
+                    complaint: 'Servis CVT + Remap ECU Harian',
+                    mechanic: 'Mas Agung (Kepala Mekanik)',
+                    status: 'Dikerjakan',
+                    createdAt: todayIso,
+                    items: [
+                        { id: 'p2', code: '899100100028', category: 'Oli', name: 'Oli Motul Scooter LE 10W30 0.8L', cost: 68000, price: 88000, qty: 1 },
+                        { id: 'p14', code: '899100500147', category: 'Jasa Servis', name: 'Jasa Remap ECU Standar (Honda/Yamaha)', cost: 0, price: 150000, qty: 1 }
+                    ]
+                }
+            ];
 
-            transactions = JSON.parse(localStorage.getItem(DB_KEYS.TRANSACTIONS)) || [];
+            transactions = JSON.parse(localStorage.getItem(DB_KEYS.TRANSACTIONS)) || [
+                {
+                    invoice: 'INV-' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-001',
+                    date: todayIso,
+                    plateMotor: 'G 4821 XM - Vario 150 LED',
+                    mechanic: 'Kang Dani',
+                    cashier: 'Admin',
+                    items: [
+                        { id: 'p1', code: '899100100011', category: 'Oli', name: 'Oli AHM MPX2 0.8L Matic', cost: 42000, price: 55000, qty: 1 },
+                        { id: 'p12', code: '899100500123', category: 'Jasa Servis', name: 'Jasa Servis Injeksi & CVT Lengkap', cost: 0, price: 65000, qty: 1 }
+                    ],
+                    subtotal: 120000,
+                    discount: 0,
+                    tax: 0,
+                    total: 120000,
+                    paymentMethod: 'Tunai',
+                    cashReceived: 150000,
+                    paidAmount: 120000,
+                    remainingDebt: 0,
+                    change: 30000,
+                    status: 'Lunas',
+                    driveSynced: false
+                }
+            ];
 
-            stockLogs = JSON.parse(localStorage.getItem(DB_KEYS.STOCK_LOGS)) || [];
+            stockLogs = JSON.parse(localStorage.getItem(DB_KEYS.STOCK_LOGS)) || [
+                { id: 'sl1', date: todayIso, productName: 'Oli AHM MPX2 0.8L Matic', type: 'Masuk', qty: 10, note: 'Restock Distributor Pemalang' }
+            ];
 
             cashflows = JSON.parse(localStorage.getItem(DB_KEYS.CASHFLOWS)) || [
                 { id: 'cf1', date: todayIso, type: 'Keluar', amount: 25000, note: 'Beli bensin pertalite untuk cuci part & makan siang' }
@@ -5361,8 +4993,7 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                     if (error) throw error;
                     if (data.session) {
                         setAjmCloudStatus('Akun cloud aktif', 'success');
-                        pullAjmSupabaseNow(false);
-                        subscribeAjmCloudChanges();
+                        pullAjmSupabaseNow(false);                        subscribeAjmCloudChanges();
                     } else setAjmCloudStatus('Belum terhubung', 'warning');
                 }).catch(err => { console.warn('Supabase session:', err); setAjmCloudStatus('Perlu login cloud', 'warning'); });
             } catch (err) { console.error(err); setAjmCloudStatus('Gagal inisialisasi', 'error'); }
@@ -6094,59 +5725,6 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
             }
         }
 
-        // Tombol kapsul header bekerja sebagai sakelar: tekan untuk aktif/nonaktif.
-        function isHeaderBluetoothConnected() {
-            return Boolean((btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected) || (sppPrinterPort && sppPrinterPort.writable));
-        }
-        function isHeaderUsbConnected() {
-            return Boolean((isWindowsDesktopForQZ() && qzTrayConnected && qzPrinterName && qzPrinterHardwareOnline) || (usbPrinterDevice && usbPrinterDevice.opened));
-        }
-        async function toggleHeaderBluetoothPrinter() {
-            if (isHeaderBluetoothConnected()) {
-                try {
-                    if (btPrinterDevice?.gatt?.connected) btPrinterDevice.gatt.disconnect();
-                    btPrinterDevice = null;
-                    btPrinterCharacteristic = null;
-                    if (sppPrinterPort) { try { await sppPrinterPort.close(); } catch (e) {} sppPrinterPort = null; }
-                    if (settings.printerConnectionType === 'bluetooth') settings.printerConnectionType = 'browser';
-                    saveAllData(); renderPrinterSettingsUI(); updateHardwareBadgesUI();
-                    showToast('Printer Bluetooth dinonaktifkan.');
-                } catch (err) { showToast('Gagal menonaktifkan Bluetooth: ' + (err?.message || err), 'error'); }
-                return;            }
-            settings.printerConnectionType = 'bluetooth';
-            saveAllData();
-            await connectBluetoothPrinter();
-            renderPrinterSettingsUI(); updateHardwareBadgesUI();
-        }
-        async function toggleHeaderUsbPrinter() {
-            if (isHeaderUsbConnected()) {
-                try {
-                    usbAutoReconnectEnabled = false;
-                    try { localStorage.removeItem('ajm_usb_auto_reconnect'); } catch (e) {}
-                    if (isWindowsDesktopForQZ()) {
-                        // Cegah pemantau QZ mengaktifkan kembali printer setelah dimatikan manual.
-                        window.ajmQZManualDisabled = true;
-                        if (qz.websocket && qz.websocket.isActive && qz.websocket.isActive()) {
-                            try { await qz.websocket.disconnect(); } catch (e) {}
-                        }
-                        qzTrayConnected = false; qzPrinterHardwareOnline = false;
-                    } else if (usbPrinterDevice) {
-                        try { if (usbPrinterDevice.opened) await usbPrinterDevice.close(); } catch (e) {}
-                        usbPrinterDevice = null; usbPrinterEndpoint = null; usbPrinterInterface = null;
-                    }
-                    if (settings.printerConnectionType === 'usb') settings.printerConnectionType = 'browser';
-                    saveAllData(); renderPrinterSettingsUI(); updateHardwareBadgesUI();
-                    showToast('Printer USB dinonaktifkan.');
-                } catch (err) { showToast('Gagal menonaktifkan USB: ' + (err?.message || err), 'error'); }
-                return;
-            }
-            window.ajmQZManualDisabled = false;
-            settings.printerConnectionType = 'usb';
-            saveAllData();
-            await connectUsbPrinter();
-            renderPrinterSettingsUI(); updateHardwareBadgesUI();
-        }
-
         async function connectBluetoothPrinter() {
             // Windows Classic SPP uses a virtual COM port, not Web Bluetooth BLE.
             if (isWindowsDesktopForQZ()) {
@@ -6309,7 +5887,7 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
         }
 
         async function autoConnectSavedQZPrinter() {
-            if (!isWindowsDesktopForQZ() || !qzPrinterName || qzAutoConnectBusy || window.ajmQZManualDisabled) return false;
+            if (!isWindowsDesktopForQZ() || !qzPrinterName || qzAutoConnectBusy) return false;
             qzAutoConnectBusy = true;
             try {
                 await ensureQZTrayConnection();
@@ -6414,7 +5992,6 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
                     showToast('WebUSB tidak tersedia. Buka AJM melalui Chrome/Edge pada HTTPS dan izinkan akses USB.', 'warning');
                     return false;
                 }
-
                 let device = null;
                 let openedHere = false;
                 let claimedHere = false;
@@ -6927,153 +6504,76 @@ img { max-width:100%; height:auto; }
 
 </style>
 
-<style id="ajm-header-device-capsule-compact-v2">
-/* Tombol printer diperkecil agar lebih seimbang dengan indikator Online dan jam. */
+<style id="ajm-final-force-real-pill-buttons">
+/* FINAL OVERRIDE: compact horizontal capsule, never a circle. */
+#app-topbar-actions button#header-bluetooth-status.ajm-device-status-indicator,
+#app-topbar-actions button#header-usb-status.ajm-device-status-indicator,
 #app-topbar-actions button#header-bluetooth-status,
 #app-topbar-actions button#header-usb-status{
-  width:40px!important;min-width:40px!important;max-width:40px!important;
-  height:28px!important;min-height:28px!important;max-height:28px!important;
-  flex:0 0 40px!important;border-radius:999px!important;
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  width:78px!important;min-width:78px!important;max-width:78px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  flex:0 0 78px!important;
+  padding:0 14px!important;
+  border-radius:18px!important;
+  border-width:1px!important;
+  align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;
 }
 #app-topbar-actions button#header-bluetooth-status svg,
 #app-topbar-actions button#header-usb-status svg,
 #app-topbar-actions button#header-bluetooth-status i,
 #app-topbar-actions button#header-usb-status i{
-  width:15px!important;height:15px!important;
+  width:19px!important;height:19px!important;
+  min-width:19px!important;min-height:19px!important;
 }
-@media(max-width:480px){
-  #app-topbar-actions{gap:6px!important}
+@media(max-width:767px){
+  #app-topbar-actions button#header-bluetooth-status.ajm-device-status-indicator,
+  #app-topbar-actions button#header-usb-status.ajm-device-status-indicator,
   #app-topbar-actions button#header-bluetooth-status,
   #app-topbar-actions button#header-usb-status{
-    width:36px!important;min-width:36px!important;max-width:36px!important;
-    height:26px!important;min-height:26px!important;max-height:26px!important;
-    flex-basis:36px!important;
+    width:76px!important;min-width:76px!important;max-width:76px!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+    flex:0 0 76px!important;border-radius:17px!important;
+    padding:0 13px!important;
+  }
+}
+@media(max-width:390px){
+  #app-topbar-actions button#header-bluetooth-status.ajm-device-status-indicator,
+  #app-topbar-actions button#header-usb-status.ajm-device-status-indicator,
+  #app-topbar-actions button#header-bluetooth-status,
+  #app-topbar-actions button#header-usb-status{
+    width:70px!important;min-width:70px!important;max-width:70px!important;
+    height:32px!important;min-height:32px!important;max-height:32px!important;
+    flex:0 0 70px!important;border-radius:16px!important;
+  }
+}
+html.ajm-android-device #app-topbar-actions button#header-usb-status{display:none!important}
+</style>
+
+
+<style id="ajm-desktop-device-capsules-one-third">
+/* Desktop/Windows saja: ukuran kapsul diperkecil menjadi 1/3 dari 78x36 px. */
+@media (min-width: 768px) {
+  #app-topbar-actions button#header-bluetooth-status,
+  #app-topbar-actions button#header-usb-status {
+    box-sizing: border-box !important;
+    width:26px!important;min-width:26px!important;max-width:26px!important;height:12px!important;min-height:12px!important;max-height:12px!important;
+    flex: 0 0 26px !important;
+    padding: 0 3px !important;
+    border-radius: 6px !important;
   }
   #app-topbar-actions button#header-bluetooth-status svg,
   #app-topbar-actions button#header-usb-status svg,
   #app-topbar-actions button#header-bluetooth-status i,
-  #app-topbar-actions button#header-usb-status i{width:14px!important;height:14px!important}
+  #app-topbar-actions button#header-usb-status i {
+    width: 8px !important;
+    height: 8px !important;
+    min-width: 8px !important;
+    min-height: 8px !important;
+  }
 }
-
-        /* AJM Reborn POS — tombol pembayaran ringkas dan tombol proses lebih tegas */
-        #cart-panel .pay-method-btn {
-            min-height: 48px !important;
-            height: 48px !important;
-            padding: 8px 12px !important;
-            border-radius: 13px !important;
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 9px !important;
-            white-space: nowrap !important;
-            font-size: 13px !important;
-            line-height: 1.15 !important;
-        }
-        #cart-panel .pay-method-btn svg {
-            width: 19px !important;
-            height: 19px !important;
-            flex: 0 0 19px !important;
-        }
-        #cart-panel .pay-method-btn span { line-height: 1.1 !important; }
-        .cart-action-row {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            justify-content: center !important;
-            gap: 6px !important;
-            padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) !important;
-        }
-        #process-transaction-btn {
-            width: 100% !important;
-            min-width: 0 !important;
-            height: 56px !important;
-            min-height: 56px !important;
-            padding: 0 22px !important;
-            margin: 0 !important;
-            border-radius: 15px !important;
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 12px !important;
-            font-size: 17px !important;
-            font-weight: 800 !important;
-            letter-spacing: .01em !important;
-            box-shadow: 0 7px 15px rgba(5,150,105,.22) !important;
-        }
-        #process-transaction-btn svg {
-            width: 25px !important;
-            height: 25px !important;
-            flex: 0 0 25px !important;
-        }
-        .cart-action-row p {
-            text-align: center !important;
-            margin: 0 !important;
-            flex: none !important;
-            font-size: 10px !important;
-        }
-        @media (max-width: 480px) {
-            #cart-panel .pay-method-btn {
-                min-height: 44px !important;
-                height: 44px !important;
-                padding: 7px 6px !important;
-                gap: 6px !important;
-                font-size: 12px !important;
-            }
-            #cart-panel .pay-method-btn svg {
-                width: 17px !important;
-                height: 17px !important;
-                flex-basis: 17px !important;
-            }
-            #process-transaction-btn {
-                height: 52px !important;
-                min-height: 52px !important;
-                font-size: 15px !important;
-                padding: 0 14px !important;
-            }
-        }
-
-
-        /* Final compact payment-method buttons */
-        #cart-panel .pay-method-btn {
-            height: 38px !important;
-            min-height: 38px !important;
-            max-height: 38px !important;
-            padding: 5px 8px !important;
-            border-radius: 10px !important;
-            gap: 7px !important;
-            font-size: 12px !important;
-            line-height: 1 !important;
-            flex-direction: row !important;
-        }
-        #cart-panel .pay-method-btn svg,
-        #cart-panel .pay-method-btn i {
-            width: 16px !important;
-            height: 16px !important;
-            flex: 0 0 16px !important;
-        }
-        #cart-panel .pay-method-btn span {
-            line-height: 1 !important;
-            white-space: nowrap !important;
-        }
-        @media (max-width: 480px) {
-            #cart-panel .pay-method-btn {
-                height: 34px !important;
-                min-height: 34px !important;
-                max-height: 34px !important;
-                padding: 4px 5px !important;
-                gap: 5px !important;
-                font-size: 11px !important;
-            }
-            #cart-panel .pay-method-btn svg,
-            #cart-panel .pay-method-btn i {
-                width: 14px !important;
-                height: 14px !important;
-                flex-basis: 14px !important;
-            }
-        }
-
 </style>
 
 </head>
@@ -7090,6 +6590,12 @@ window.addEventListener('afterprint', function () {
   setTimeout(function(){ window.close(); }, 300);
 });
 <\/script>
+
+
+
+
+
+
 </body>
 </html>`);
                     printWindow.document.close();
@@ -7111,7 +6617,8 @@ window.addEventListener('afterprint', function () {
             } catch (error) {
                 console.error('Dialog cetak gagal:', error);
                 showToast('Browser tidak dapat membuka dialog cetak. Izinkan pop-up dan coba lagi.', 'error');
-            }            if (btn) btn.disabled = false;
+            }
+            if (btn) btn.disabled = false;
             if (label) label.textContent = 'Cetak Struk';
         }
 
@@ -7156,8 +6663,8 @@ window.addEventListener('afterprint', function () {
                 bluetoothStatus.classList.toggle('bg-amber-400', !bluetoothConnected);
                 bluetoothStatus.classList.toggle('hover:bg-amber-500', !bluetoothConnected);
                 bluetoothStatus.classList.add('text-white');
-                bluetoothStatus.setAttribute('aria-label', bluetoothConnected ? 'Nonaktifkan printer Bluetooth' : 'Aktifkan printer Bluetooth');
-                bluetoothStatus.title = bluetoothConnected ? 'Tekan untuk menonaktifkan Bluetooth' : 'Tekan untuk mengaktifkan Bluetooth';
+                bluetoothStatus.setAttribute('aria-label', bluetoothConnected ? 'Printer Bluetooth terhubung' : 'Klik untuk menghubungkan printer Bluetooth');
+                bluetoothStatus.title = bluetoothConnected ? 'Printer Bluetooth terhubung' : 'Klik untuk menghubungkan printer Bluetooth';
             }
             const usbStatus = document.getElementById('header-usb-status');
             if (usbStatus) {
@@ -7167,8 +6674,8 @@ window.addEventListener('afterprint', function () {
                 usbStatus.classList.toggle('bg-amber-400', !usbConnected);
                 usbStatus.classList.toggle('hover:bg-amber-500', !usbConnected);
                 usbStatus.classList.add('text-white');
-                usbStatus.setAttribute('aria-label', usbConnected ? 'Nonaktifkan printer USB' : 'Aktifkan printer USB');
-                usbStatus.title = usbConnected ? 'Tekan untuk menonaktifkan USB' : 'Tekan untuk mengaktifkan USB';
+                usbStatus.setAttribute('aria-label', usbConnected ? 'Printer USB terhubung' : 'Klik untuk menghubungkan printer USB');
+                usbStatus.title = usbConnected ? 'Printer USB terhubung' : 'Klik untuk menghubungkan printer USB';
             }
             const scanDot = document.getElementById('header-scanner-dot');
             const scanText = document.getElementById('header-scanner-text');
@@ -7484,8 +6991,7 @@ window.addEventListener('afterprint', function () {
 
             if (!username || !password) return;
             if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                showToast('Username kasir sudah terdaftar!', 'error');
-                return;
+                showToast('Username kasir sudah terdaftar!', 'error');                return;
             }
 
             users.push({
@@ -8110,7 +7616,8 @@ window.addEventListener('afterprint', function () {
             const targetEl = document.getElementById(targetViewId);
             targetEl.classList.remove('hidden');
             if (targetViewId !== 'view-pengaturan') {
-                targetEl.classList.add('flex');            }
+                targetEl.classList.add('flex');
+            }
 
             document.getElementById('header-subtitle').textContent = subtitle;
 
@@ -8446,8 +7953,6 @@ window.addEventListener('afterprint', function () {
                     code: product.code,
                     category: product.category,
                     name: product.name,
-                    supplierId: product.supplierId || (Array.isArray(product.supplierIds) ? product.supplierIds[0] : '') || '',
-                    supplierName: typeof getProductSupplierName === 'function' ? getProductSupplierName(product) : '',
                     cost: product.cost,
                     price: product.price,
                     qty: 1
@@ -8465,15 +7970,6 @@ window.addEventListener('afterprint', function () {
             renderCart();
             renderPosProducts();
             showToast(`${removed.name || 'Produk'} dihapus dari keranjang`);
-        }
-
-        function updateCartPrice(productId, rawPrice) {
-            const item = cart.find(row => String(row.id) === String(productId));
-            if (!item) return;
-            const nextPrice = Math.max(0, Math.round(Number(rawPrice) || 0));
-            item.price = nextPrice;
-            renderCart();
-            showToast(`Harga ${item.name || 'produk'} diperbarui menjadi ${formatRupiah(nextPrice)}`);
         }
 
         function updateCartQty(productId, delta) {
@@ -8494,7 +7990,6 @@ window.addEventListener('afterprint', function () {
                 }
                 item.qty = newQty;
             }
-
             renderCart();
             renderPosProducts();
         }
@@ -8596,13 +8091,8 @@ window.addEventListener('afterprint', function () {
                             <div class="cart-line-item bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
                                 <div class="min-w-0 flex-1">
                                     <p class="font-bold text-slate-800 text-xs whitespace-normal break-words">${escapeHtml(String(item.name || 'Produk'))}</p>
-                                    ${item.supplierName ? `<p class="text-[10px] text-indigo-700 font-semibold mt-0.5">Supplier: ${escapeHtml(String(item.supplierName))}</p>` : ''}
-                                    <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
-                                        <label class="text-[10px] text-slate-500 font-semibold" for="cart-price-${escapeHtml(String(item.id))}">Harga jual</label>
-                                        <input id="cart-price-${escapeHtml(String(item.id))}" type="number" min="0" step="1" inputmode="numeric" value="${price}" onchange="updateCartPrice('${escapeJsQuote(String(item.id))}', this.value)" onkeydown="if(event.key==='Enter'){this.blur()}" class="w-28 max-w-full px-2 py-1 rounded-lg border border-blue-200 bg-white text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-300" aria-label="Ubah harga jual ${escapeHtml(String(item.name || 'produk'))}">
-                                        <span class="text-[10px] text-slate-400">× ${qty}</span>
-                                    </div>
-                                    <p class="text-[10px] text-slate-500 mt-1">Jumlah: <b>${formatRupiah(price * qty)}</b></p>
+                                    <p class="text-[11px] text-royal-600 font-semibold mt-0.5">${formatRupiah(price)} <span class="text-slate-400 font-normal">× ${qty}</span></p>
+                                    <p class="text-[10px] text-slate-500 mt-0.5">Jumlah: <b>${formatRupiah(price * qty)}</b></p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" onclick="removeCartItem('${escapeJsQuote(String(item.id))}')" aria-label="Hapus ${escapeHtml(String(item.name || 'produk'))} dari keranjang" title="Hapus produk" class="cart-remove-item-btn w-7 h-7 rounded-lg bg-pink-100 border border-pink-300 text-pink-600 hover:bg-pink-200 shadow-sm flex items-center justify-center" style="flex:0 0 28px"><svg class="cart-remove-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
@@ -8636,7 +8126,6 @@ window.addEventListener('afterprint', function () {
 
         function updateCartSummary() {
             const { subtotal, discount, tax, grandTotal } = getCartTotals();
-            if (ajmEditingInvoice) { ajmSaveEditedTransaction({ subtotal, discount, tax, grandTotal }); return; }
 
             document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
             document.getElementById('cart-tax-amount').textContent = formatRupiah(tax);
@@ -8875,117 +8364,6 @@ window.addEventListener('afterprint', function () {
             }
         }
 
-
-        // Edit nota piutang melalui halaman Kasir yang sama; invoice dan histori pembayaran dipertahankan.
-        function ajmOpenHistoryEdit(invoice) {
-            const trx = transactions.find(t => String(t.invoice) === String(invoice));
-            if (!trx) return showToast('Transaksi tidak ditemukan.', 'error');
-            const payment = getTransactionPaymentBreakdown(trx);
-            if (payment.remainingDebt <= 0 || trx.status === 'Batal') return showToast('Hanya transaksi belum lunas yang dapat diedit.', 'error');
-            ajmEditingInvoice = trx.invoice;
-            cart = JSON.parse(JSON.stringify(trx.items || []));
-            selectedCartCustomerId = trx.customerId || null;
-            navigateTo('kasir');
-            const plate = document.getElementById('cart-plate-motor');
-            const mechanic = document.getElementById('cart-mechanic-select');
-            const discount = document.getElementById('cart-discount');
-            const cash = document.getElementById('cash-received');
-            if (plate) plate.value = trx.plateMotor || '';
-            if (mechanic) mechanic.value = trx.mechanic || 'Umum';
-            if (discount) discount.value = Number(trx.discount || 0);
-            if (cash) cash.value = '';
-            selectedPaymentMethod = trx.paymentMethod || 'Tunai';
-            try { selectPaymentMethod(selectedPaymentMethod); } catch (_) {}
-            let customerField = document.getElementById('ajm-edit-customer-name');
-            if (!customerField) {
-                const host = document.getElementById('cart-plate-motor')?.closest('.p-2.5');
-                if (host) {
-                    const wrap = document.createElement('div');
-                    wrap.id = 'ajm-edit-customer-wrap';
-                    wrap.className = 'flex items-center gap-2';
-                    wrap.innerHTML = '<label for="ajm-edit-customer-name" class="text-[11px] font-bold text-slate-600 shrink-0">Pelanggan</label><input id="ajm-edit-customer-name" type="text" class="min-w-0 flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs" placeholder="Nama pelanggan (boleh dikosongkan)">';
-                    host.appendChild(wrap);
-                }
-                customerField = document.getElementById('ajm-edit-customer-name');
-            }
-            if (customerField) customerField.value = trx.customerName || '';
-            const btn = document.getElementById('process-transaction-btn');
-            if (btn) {
-                btn.dataset.originalHtml = btn.innerHTML;
-                btn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>SIMPAN PERUBAHAN</span>';
-            }
-            renderCart();
-            renderPosProducts();
-            if (window.lucide?.createIcons) window.lucide.createIcons();
-            showToast('Mode edit aktif. Ubah pesanan lalu Simpan Perubahan.');
-        }
-
-        function ajmSaveEditedTransaction(totals) {
-            const trx = transactions.find(t => String(t.invoice) === String(ajmEditingInvoice));
-            if (!trx) { ajmEditingInvoice = null; showToast('Nota yang diedit tidak ditemukan.', 'error'); return false; }
-            const payment = getTransactionPaymentBreakdown(trx);
-            if (payment.remainingDebt <= 0 || trx.status === 'Batal') { showToast('Transaksi sudah lunas atau dibatalkan.', 'error'); return false; }
-            const oldQty = new Map();
-            (trx.items || []).forEach(it => oldQty.set(String(it.id), (oldQty.get(String(it.id)) || 0) + Number(it.qty || 0)));
-            const newQty = new Map();
-            cart.forEach(it => newQty.set(String(it.id), (newQty.get(String(it.id)) || 0) + Number(it.qty || 0)));
-            for (const [id, qty] of newQty) {
-                const product = products.find(p => String(p.id) === id);
-                const delta = qty - (oldQty.get(id) || 0);
-                if (product && product.category !== 'Jasa Servis' && delta > Number(product.stock || 0)) {
-                    showToast('Stok tidak cukup untuk menambah ' + product.name + '.', 'error'); return false;
-                }
-            }
-            const stockSnapshot = products.map(p => ({id:p.id,stock:p.stock}));
-            const oldTrx = JSON.parse(JSON.stringify(trx));
-            try {
-                products.forEach(product => {
-                    if (product.category === 'Jasa Servis') return;
-                    const delta = (newQty.get(String(product.id)) || 0) - (oldQty.get(String(product.id)) || 0);
-                    if (delta) product.stock = Math.max(0, Number(product.stock || 0) - delta);
-                });
-                const paidAmount = Number(payment.paidAmount || 0);
-                const remainingDebt = Math.max(0, Number(totals.grandTotal || 0) - paidAmount);
-                const customerName = document.getElementById('ajm-edit-customer-name')?.value.trim() || '';
-                const customer = customers.find(c => selectedCartCustomerId !== null && String(c.id) === String(selectedCartCustomerId));
-                trx.items = JSON.parse(JSON.stringify(cart));
-                trx.subtotal = totals.subtotal;
-                trx.discount = totals.discount;
-                trx.tax = totals.tax;
-                trx.total = totals.grandTotal;
-                trx.paidAmount = paidAmount;
-                trx.remainingDebt = remainingDebt;
-                trx.change = Math.max(0, paidAmount - Number(totals.grandTotal || 0));
-                trx.status = remainingDebt > 0 ? 'Piutang' : 'Lunas';
-                trx.customerId = customer?.id || trx.customerId || null;
-                trx.customerName = customerName || customer?.name || trx.customerName || '';
-                trx.customerPhone = customer?.phone || trx.customerPhone || '';
-                trx.plateMotor = document.getElementById('cart-plate-motor')?.value.trim() || trx.plateMotor;
-                trx.mechanic = document.getElementById('cart-mechanic-select')?.value || trx.mechanic;
-                trx.driveSynced = false;
-                saveAllData();
-            } catch (err) {
-                Object.assign(trx, oldTrx);
-                stockSnapshot.forEach(st => { const p=products.find(x=>String(x.id)===String(st.id)); if(p) p.stock=st.stock; });
-                showToast(err?.message || 'Perubahan transaksi gagal disimpan.', 'error');
-                return false;
-            }
-            try { enqueueTransactionForDriveSync(trx, 'update'); } catch (e) { console.warn('Drive sync queue:', e); }
-            ajmEditingInvoice = null;
-            cart = [];
-            selectedCartCustomerId = null;
-            const customerField = document.getElementById('ajm-edit-customer-name');
-            if (customerField) customerField.value = '';
-            const btn = document.getElementById('process-transaction-btn');
-            if (btn && btn.dataset.originalHtml) { btn.innerHTML = btn.dataset.originalHtml; delete btn.dataset.originalHtml; }
-            const plate = document.getElementById('cart-plate-motor'); if (plate) plate.value = '';
-            const discount = document.getElementById('cart-discount'); if (discount) discount.value = 0;
-            const cash = document.getElementById('cash-received'); if (cash) cash.value = '';
-            renderCart(); renderPosProducts(); renderTransactionHistory();
-            showToast('Nota ' + trx.invoice + ' berhasil diperbarui. Pembayaran sebelumnya tetap tercatat.');
-            return true;
-        }
-
         function safeProcessCheckout() {
             const button = document.getElementById('process-transaction-btn');
             if (button) {
@@ -9005,7 +8383,7 @@ window.addEventListener('afterprint', function () {
                     button.dataset.processing = '0';
                     button.disabled = false;
                     const label = button.querySelector('span');
-                    if (label) label.textContent = 'PROSES TRANSAKSI';
+                    if (label) label.textContent = window.ajmEditingInvoice ? 'SIMPAN PERUBAHAN' : 'PROSES TRANSAKSI';
                 }
             }
         }
@@ -9025,6 +8403,10 @@ window.addEventListener('afterprint', function () {
                 showToast('Total transaksi tidak valid. Periksa item dan harga.', 'error');
                 return;
             }
+            if (window.ajmEditingInvoice && typeof window.ajmSaveFromCashier === 'function') {
+                window.ajmSaveFromCashier({ subtotal, discount, tax, grandTotal });
+                return;
+            }
             const paymentField = document.getElementById('cash-received');
             const plateField = document.getElementById('cart-plate-motor');
             const mechanicField = document.getElementById('cart-mechanic-select');
@@ -9040,9 +8422,7 @@ window.addEventListener('afterprint', function () {
             const change = Math.max(0, cashReceived - grandTotal);
             const plateMotor = (plateField?.value || '').trim() || 'Umum / Tanpa Plat';
             const normalizedCheckoutPlate = normalizePlateKey(plateMotor);
-            const checkoutCustomer = (Array.isArray(customers) ? customers : []).find(c =>
-                selectedCartCustomerId !== null && String(c?.id) === String(selectedCartCustomerId)
-            ) || (Array.isArray(customers) ? customers : []).find(c => {
+            const checkoutCustomer = (Array.isArray(customers) ? customers : []).find(c => {
                 const registeredPlate = normalizePlateKey(c?.plate || '');
                 return registeredPlate && (normalizedCheckoutPlate.startsWith(registeredPlate) || extractPlatePrefix(plateMotor) === registeredPlate);
             }) || null;
@@ -9083,7 +8463,6 @@ window.addEventListener('afterprint', function () {
                 if (oldWoStatus) oldWoStatus.status = 'Selesai';
                 transactions.unshift(newTrx);
                 saveAllData();
-                selectedCartCustomerId = null;
             } catch (err) {
                 transactions = transactions.filter(t => t.invoice !== newTrx.invoice);
                 oldStocks.forEach(st => { const pr=products.find(p=>p.id===st.id); if(pr) pr.stock=st.stock; });
@@ -9221,7 +8600,8 @@ window.addEventListener('afterprint', function () {
         function updateWoStatus(id, status) {
             const wo = workOrders.find(w => w.id === id);
             if (wo) {
-                wo.status = status;                saveAllData();
+                wo.status = status;
+                saveAllData();
                 renderWorkOrders();
                 showToast(`Status diubah menjadi ${status}`);
             }
@@ -9306,7 +8686,7 @@ window.addEventListener('afterprint', function () {
                                 ${syncBadge}
                                 <span class="text-[10px] text-slate-400">${formatDateTime(t.date)}</span>
                             </div>
-                            <p class="font-bold text-slate-800 text-xs sm:text-sm">${t.plateMotor} <span class="font-normal text-slate-500">• Mek: ${t.mechanic} • Kasir: ${t.cashier || settings.cashierName}</span></p>
+                            <p class="font-bold text-slate-800 text-xs sm:text-sm">${t.customerName ? escapeHtml(t.customerName) + ' • ' : ''}${t.plateMotor} <span class="font-normal text-slate-500">• Mek: ${t.mechanic} • Kasir: ${t.cashier || settings.cashierName}</span></p>
                             <p class="text-[11px] text-slate-500">${t.items.map(i => `${i.name} (${i.qty}x)`).join(', ')}</p>
                             ${isPiutang ? `
                                 <p class="text-[11px] font-bold text-amber-800">
@@ -9320,10 +8700,8 @@ window.addEventListener('afterprint', function () {
                                 <p class="font-extrabold text-sm ${isVoid ? 'line-through text-slate-400' : 'text-slate-800'}">${formatRupiah(t.total)}</p>
                                 <p class="text-[10px] text-slate-500">${t.paymentMethod}</p>
                             </div>
+                            ${payInfo.remainingDebt > 0 && !isVoid ? `<button onclick="ajmOpenEditUnpaid('${escapeJsQuote(t.invoice)}')" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-[11px] font-extrabold flex items-center gap-1" title="Edit transaksi belum lunas"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit</button>` : ''}
                             ${isPiutang ? `
-                                <button onclick="ajmOpenHistoryEdit('${escapeJsQuote(t.invoice)}')" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-[11px] font-extrabold flex items-center gap-1" title="Edit transaksi belum lunas">
-                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
-                                </button>
                                 <button onclick="openDebtPaymentModal('${t.invoice}')" class="px-2.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl text-[11px] font-extrabold flex items-center gap-1 shadow-2xs" title="Bayar Cicilan / Lunasi Piutang">
                                     <i data-lucide="hand-coins" class="w-3.5 h-3.5"></i> Cicil / Lunasi
                                 </button>
@@ -9611,8 +8989,7 @@ window.addEventListener('afterprint', function () {
                         const product = products.find(p => String(p.id) === String(item.id));
                         if (product && product.category !== 'Jasa Servis') product.stock = Number(product.stock || 0) + Number(item.qty || 0);
                     });
-                }
-                transactions = transactions.filter(t => t.invoice !== invoice);
+                }                transactions = transactions.filter(t => t.invoice !== invoice);
                 saveAllData();
                 renderTransactionHistory();
                 renderPosProducts();
@@ -9884,69 +9261,31 @@ window.addEventListener('afterprint', function () {
             e.preventDefault();
             const id = document.getElementById('pm-id').value;
             const rawCode = document.getElementById('pm-code').value.trim().toUpperCase();
-            const category = document.getElementById('pm-category').value;
-            const selectedIds = category === 'Jasa Servis' ? [] : Array.from(document.querySelectorAll('.pm-supplier-check:checked')).map(el => el.value);
-            const supplierPrices = category === 'Jasa Servis' ? {} : Object.fromEntries(selectedIds.map(sid => [sid, Math.max(0, parseFloat(document.querySelector(`[data-supplier-cost="${CSS.escape(sid)}"]`)?.value) || 0)]));
-            const basePayload = {
-                code: rawCode || createAutoItemCode(), category,
-                supplierIds: [], supplierPrices: {}, supplierId: '',
+            const payload = {
+                code: rawCode || createAutoItemCode(),
+                category: document.getElementById('pm-category').value,
+                supplierIds: document.getElementById('pm-category').value === 'Jasa Servis' ? [] : Array.from(document.querySelectorAll('.pm-supplier-check:checked')).map(el => el.value),
+                supplierPrices: document.getElementById('pm-category').value === 'Jasa Servis' ? {} : Object.fromEntries(Array.from(document.querySelectorAll('.pm-supplier-check:checked')).map(el => [el.value, parseFloat(document.querySelector(`[data-supplier-cost=\"${CSS.escape(el.value)}\"]`)?.value) || 0])),
+                supplierId: document.getElementById('pm-category').value === 'Jasa Servis' ? '' : (document.querySelector('.pm-supplier-check:checked')?.value || ''),
                 name: document.getElementById('pm-name').value.trim(),
                 cost: parseFloat(document.getElementById('pm-cost').value) || 0,
                 price: parseFloat(document.getElementById('pm-price').value) || 0,
                 stock: parseInt(document.getElementById('pm-stock').value) || 0,
                 minStock: parseInt(document.getElementById('pm-min-stock').value) || 0
             };
-            if (!basePayload.name) { showToast('Nama produk wajib diisi', 'error'); return; }
 
-            const oldIndex = id ? products.findIndex(p => String(p.id) === String(id)) : -1;
-            const oldProduct = oldIndex >= 0 ? products[oldIndex] : null;
-            const supplierList = selectedIds.length ? selectedIds : [''];
-            const usedCodes = new Set(products.filter(p => !id || String(p.id) !== String(id)).map(p => String(p.code || '').toUpperCase()));
-            const makeUniqueCode = (preferred) => {
-                let code = String(preferred || '').trim().toUpperCase();
-                if (!code || usedCodes.has(code)) {
-                    do { code = createAutoItemCode(); } while (usedCodes.has(String(code).toUpperCase()));
-                }
-                usedCodes.add(String(code).toUpperCase());
-                return code;
-            };
-
-            // Satu record produk hanya boleh terhubung ke satu supplier agar SKU, modal, dan stok terpisah.
-            const splitRecords = supplierList.map((supplierId, index) => {
-                const supplier = (settings.categorySuppliers || []).find(x => x && x.id === supplierId);
-                const supplierCost = supplierId ? (supplierPrices[supplierId] ?? basePayload.cost) : basePayload.cost;
-                const isFirst = index === 0;
-                return {
-                    ...(oldProduct && isFirst ? oldProduct : {}),
-                    ...basePayload,
-                    id: oldProduct && isFirst ? oldProduct.id : ('p_' + Date.now() + '_' + index + '_' + Math.random().toString(36).slice(2, 7)),
-                    code: makeUniqueCode(isFirst ? basePayload.code : ''),
-                    supplierIds: supplierId ? [supplierId] : [],
-                    supplierId: supplierId || '',
-                    supplierPrices: supplierId ? { [supplierId]: supplierCost } : {},
-                    cost: supplierCost,
-                    // Stok lama hanya dipertahankan pada SKU pertama agar tidak terduplikasi.
-                    stock: isFirst ? basePayload.stock : 0,
-                    supplierNameSnapshot: supplier ? supplier.name : ''
-                };
-            });
-
-            if (oldIndex >= 0) {
-                products.splice(oldIndex, 1, ...splitRecords);
+            if (id) {
+                const idx = products.findIndex(p => p.id === id);
+                if (idx !== -1) products[idx] = { ...products[idx], ...payload };
             } else {
-                products.unshift(...splitRecords);
+                products.unshift({ id: 'p_' + Date.now(), ...payload });
             }
 
             saveAllData();
             closeModal('product-modal');
             renderInventoryList();
-            renderPosCategories();
-            renderCategoryMasterList();
-            renderPosSupplierFilters();
             renderPosProducts();
-            showToast(selectedIds.length > 1
-                ? `${splitRecords.length} SKU dibuat, masing-masing untuk satu supplier`
-                : 'Data produk disimpan (SKU: ' + splitRecords[0].code + ')');
+            showToast('Data produk disimpan (Barcode: ' + payload.code + ')');
         }
 
         function deleteProduct(id) {
@@ -10219,11 +9558,11 @@ window.addEventListener('afterprint', function () {
         }
 
         function applyCustomerToCart(id) {
-            const c = customers.find(item => String(item.id) === String(id));
+            const c = customers.find(item => item.id === id);
             if (!c) return;
-            selectedCartCustomerId = c.id;
             document.getElementById('cart-plate-motor').value = `${c.plate} - ${c.motor}`;
-            navigateTo('kasir');            updateCartServiceHistoryHint();
+            navigateTo('kasir');
+            updateCartServiceHistoryHint();
             showToast(`Motor ${c.plate} dipilih`);
         }
 
@@ -10649,8 +9988,7 @@ window.addEventListener('afterprint', function () {
                         ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">${r.reason}</span>`
                         : `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">Valid</span>`;
 
-                return `
-                    <tr class="${r.status === 'error' ? 'bg-rose-50/50' : ''}">
+                return `                    <tr class="${r.status === 'error' ? 'bg-rose-50/50' : ''}">
                         <td class="p-2 font-mono text-slate-500">#${r.rowNumber}</td>
                         <td class="p-2">${badge}</td>
                         <td class="p-2 font-mono text-slate-700">${r.code}</td>
@@ -11222,7 +10560,8 @@ window.addEventListener('afterprint', function () {
 
             const listEl = document.getElementById('customer-receivables-list');
             if (filteredGroups.length === 0) {
-                listEl.innerHTML = `                    <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs">
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs">
                         <p class="font-bold text-slate-600 text-sm">Tidak ada data piutang pada filter ini</p>
                         <p class="mt-1">Semua tagihan pelanggan yang dipilih sudah lunas atau belum ada transaksi piutang.</p>
                     </div>
@@ -11648,8 +10987,7 @@ window.addEventListener('afterprint', function () {
             document.getElementById('rep-commission-note').textContent = `Komisi sesuai persentase tiap mekanik: ${formatRupiah(estCommission)} • Biaya: ${formatRupiah(expense)}`;
             document.getElementById('rep-comm-rate-badge').textContent = 'Komisi Jasa: Per Mekanik';
 
-            document.getElementById('rep-payment-breakdown').innerHTML = Object.entries(byMethod).map(([method, value]) => `
-                <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-b-0">
+            document.getElementById('rep-payment-breakdown').innerHTML = Object.entries(byMethod).map(([method, value]) => `                <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-b-0">
                     <span class="font-semibold ${method === 'Piutang' ? 'text-amber-700' : 'text-slate-600'}">${method === 'Piutang' ? 'Sisa Piutang (Belum Dibayar)' : 'Penerimaan ' + method}</span>
                     <span class="font-bold ${method === 'Piutang' ? 'text-amber-700' : 'text-slate-800'}">${formatRupiah(value)}</span>
                 </div>
@@ -12141,12 +11479,10 @@ window.addEventListener('afterprint', function () {
             const paperWidth = Math.round(paper.getBoundingClientRect().width);
             const targetWidth = paperWidth;
             if (targetWidth > 0) {
-                actions.style.setProperty('width', targetWidth + 'px', 'important');
-                actions.style.setProperty('max-width', '100%', 'important');
-                actions.style.setProperty('align-self', 'center', 'important');
+                actions.style.width = targetWidth + 'px';
+                actions.style.maxWidth = '100%';
+                actions.style.alignSelf = 'center';
                 actions.style.boxSizing = 'border-box';
-                const finish = document.getElementById('receipt-finish-action');
-                if (finish) finish.style.width = '100%';
             }
         }
 
@@ -12223,7 +11559,8 @@ window.addEventListener('afterprint', function () {
 
             if (storeNameEl) storeNameEl.textContent = settings.storeName || 'AJM Reborn';
             if (storeAddrEl) storeAddrEl.textContent = settings.storeAddress || 'Pemalang, Jawa Tengah';
-            if (cashierEl) cashierEl.textContent = getActiveCashierDisplay();            if (roleEl) roleEl.textContent = currentSession?.role || 'Admin';
+            if (cashierEl) cashierEl.textContent = getActiveCashierDisplay();
+            if (roleEl) roleEl.textContent = currentSession?.role || 'Admin';
 
             if (shiftPill) {
                 if (settings.shiftOpen) {
@@ -12259,7 +11596,7 @@ window.addEventListener('afterprint', function () {
             document.getElementById('set-show-mechanic').checked = settings.showMechanic !== false;
             document.getElementById('set-show-plate').checked = settings.showPlate !== false;
             const customerReceiptToggle = document.getElementById('set-show-customer-name');
-            if (customerReceiptToggle) customerReceiptToggle.checked = settings.showCustomerNameOnReceipt !== false;
+            if (customerReceiptToggle) customerReceiptToggle.checked = settings.showCustomerNameOnReceipt === true;
             document.getElementById('set-connection-mode').value = settings.connectionMode || 'auto';
             document.getElementById('set-google-client-id').value = settings.googleClientId || '';
             applyAppearanceSettings(); applyPrintLayoutSettings();
@@ -12649,8 +11986,7 @@ window.addEventListener('afterprint', function () {
             const pill = document.getElementById('header-network-status');
             if (dot) dot.className = online ? 'w-2 h-2 rounded-full bg-emerald-300 animate-pulse' : 'w-2 h-2 rounded-full opacity-0';
             if (label) label.textContent = online ? 'Online' : 'Offline';
-            if (pill) pill.title = online ? 'Perangkat terhubung ke jaringan internet' : 'Perangkat tidak terhubung ke jaringan internet';
-        }
+            if (pill) pill.title = online ? 'Perangkat terhubung ke jaringan internet' : 'Perangkat tidak terhubung ke jaringan internet';        }
         function updateHeaderClock() {
             const el = document.getElementById('header-clock');
             if (el) el.textContent = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date());
@@ -12713,6 +12049,254 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   } else {
     bootUsbAuto();
   }
+})();
+</script>
+
+
+
+<script id="ajm-edit-unpaid-through-catalog">
+(function(){
+  'use strict';
+  let editSnapshot = null;
+  const $ = id => document.getElementById(id);
+  const money = value => typeof formatRupiah === 'function' ? formatRupiah(value) : 'Rp ' + Number(value||0).toLocaleString('id-ID');
+
+  function ensureCustomerField(){
+    let input = $('ajm-cashier-edit-customer');
+    if(input) return input;
+    const plate = $('cart-plate-motor');
+    const host = plate?.closest('.p-2\\.5') || plate?.parentElement?.parentElement?.parentElement;
+    if(!host) return null;
+    const row = document.createElement('div');
+    row.id = 'ajm-cashier-edit-customer-row';
+    row.className = 'hidden items-center gap-2 mt-1.5';
+    row.innerHTML = '<label for="ajm-cashier-edit-customer" class="text-[11px] font-bold text-slate-600 shrink-0">Pelanggan:</label><input id="ajm-cashier-edit-customer" type="text" class="min-w-0 flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs" placeholder="Nama pelanggan">';
+    host.appendChild(row);
+    return $('ajm-cashier-edit-customer');
+  }
+
+  function restoreCashierButton(){
+    const button = $('process-transaction-btn');
+    if(button){
+      const label = button.querySelector('span');
+      if(label) label.textContent = 'PROSES TRANSAKSI';
+    }
+    $('ajm-cancel-cashier-edit')?.remove();
+    $('ajm-cashier-edit-customer-row')?.classList.add('hidden');
+  }
+
+  function openEdit(invoice){
+    const trx = (transactions || []).find(t => String(t.invoice) === String(invoice));
+    if(!trx) return showToast('Transaksi tidak ditemukan.','error');
+    const pay = getTransactionPaymentBreakdown(trx);
+    if(trx.status === 'Batal' || pay.remainingDebt <= 0) return showToast('Hanya transaksi yang belum lunas yang dapat diedit.','error');
+    if(window.ajmEditingInvoice) return showToast('Selesaikan edit transaksi yang sedang terbuka terlebih dahulu.','warning');
+
+    const actualStocks = new Map();
+    const originalQty = new Map();
+    (trx.items || []).forEach(item => {
+      const key = String(item.id);
+      originalQty.set(key, (originalQty.get(key)||0) + Number(item.qty||0));
+    });
+    // Stok ditampilkan sebagai stok tersedia sebelum nota lama dikurangi,
+    // sehingga kasir bisa memilih produk tambahan dari katalog.
+    (products || []).forEach(product => {
+      if(product.category === 'Jasa Servis') return;
+      const key = String(product.id);
+      actualStocks.set(key, Number(product.stock||0));
+      product.stock = Number(product.stock||0) + Number(originalQty.get(key)||0);
+    });
+
+    editSnapshot = {
+      invoice: trx.invoice,
+      oldTransaction: JSON.parse(JSON.stringify(trx)),
+      actualStocks,
+      originalQty,
+      originalCart: JSON.parse(JSON.stringify(cart || [])),
+      oldSelectedCustomerId: null
+    };
+    window.ajmEditingInvoice = trx.invoice;
+    cart = JSON.parse(JSON.stringify(trx.items || []));
+    activeWorkOrderId = null;
+
+    navigateTo('kasir');
+    const plate = $('cart-plate-motor');
+    const mechanic = $('cart-mechanic-select');
+    const discount = $('cart-discount');
+    if(plate) plate.value = trx.plateMotor || '';
+    if(mechanic) mechanic.value = trx.mechanic || 'Umum';
+    if(discount) discount.value = Number(trx.discount || 0);
+
+    const customer = ensureCustomerField();
+    const row = $('ajm-cashier-edit-customer-row');
+    if(row) row.classList.remove('hidden');
+    if(customer) customer.value = trx.customerName || '';
+
+    const button = $('process-transaction-btn');
+    if(button){
+      const label = button.querySelector('span');
+      if(label) label.textContent = 'SIMPAN PERUBAHAN';
+      if(!$('ajm-cancel-cashier-edit')){
+        const cancel = document.createElement('button');
+        cancel.id = 'ajm-cancel-cashier-edit';
+        cancel.type = 'button';
+        cancel.className = 'w-full mt-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs py-2.5';
+        cancel.textContent = 'Batalkan Edit';
+        cancel.addEventListener('click', cancelEdit);
+        button.insertAdjacentElement('afterend', cancel);
+      }
+    }
+    if(typeof renderCart === 'function') renderCart();
+    if(typeof renderPosProducts === 'function') renderPosProducts();
+    if(window.lucide?.createIcons) window.lucide.createIcons();
+    showToast('Mode edit aktif. Tambah atau hapus produk langsung dari katalog, lalu buka keranjang untuk menyimpan.');
+  }
+
+  function cancelEdit(){
+    if(!editSnapshot) return;
+    (products || []).forEach(product => {
+      const key = String(product.id);
+      if(editSnapshot.actualStocks.has(key)) product.stock = editSnapshot.actualStocks.get(key);
+    });
+    cart = editSnapshot.originalCart;
+    
+    window.ajmEditingInvoice = null;
+    editSnapshot = null;
+    restoreCashierButton();
+    if(typeof renderCart === 'function') renderCart();
+    if(typeof renderPosProducts === 'function') renderPosProducts();
+    navigateTo('riwayat');
+    showToast('Edit dibatalkan. Data transaksi tidak berubah.');
+  }
+
+  function saveFromCashier(totals){
+    if(!editSnapshot || !window.ajmEditingInvoice) return;
+    const trx = (transactions || []).find(t => String(t.invoice) === String(editSnapshot.invoice));
+    if(!trx) return showToast('Transaksi yang diedit tidak ditemukan.','error');
+    const pay = getTransactionPaymentBreakdown(trx);
+    if(trx.status === 'Batal' || pay.remainingDebt <= 0) return showToast('Transaksi sudah lunas atau dibatalkan.','error');
+    if(!Array.isArray(cart) || !cart.length) return showToast('Transaksi harus memiliki minimal satu produk atau jasa.','error');
+
+    const newQty = new Map();
+    cart.forEach(item => newQty.set(String(item.id),(newQty.get(String(item.id))||0)+Number(item.qty||0)));
+    const stockBeforeSave = (products||[]).map(p=>({p,stock:Number(p.stock||0)}));
+    const old = JSON.parse(JSON.stringify(trx));
+    try{
+      (products||[]).forEach(product=>{
+        if(product.category === 'Jasa Servis') return;
+        const key=String(product.id);
+        const baseline=editSnapshot.actualStocks.has(key)
+          ? editSnapshot.actualStocks.get(key) + Number(editSnapshot.originalQty.get(key)||0)
+          : Number(product.stock||0);
+        const qty=Number(newQty.get(key)||0);
+        if(qty > baseline) throw new Error('Stok '+(product.name||'produk')+' tidak mencukupi.');
+        product.stock=Math.max(0,baseline-qty);
+      });
+
+      const newTotal=Number(totals.grandTotal||0);
+      const paid=Number(pay.paidAmount||0);
+      const remaining=Math.max(0,newTotal-paid);
+      const customerName=$('ajm-cashier-edit-customer')?.value.trim() || '';
+      const plate=$('cart-plate-motor')?.value.trim() || trx.plateMotor || 'Umum / Tanpa Plat';
+      const registered=(customers||[]).find(c=>{
+        const cp=typeof normalizePlateKey==='function'?normalizePlateKey(c.plate||''):String(c.plate||'').toUpperCase().replace(/\s/g,'');
+        const vp=typeof normalizePlateKey==='function'?normalizePlateKey(plate):String(plate).toUpperCase().replace(/\s/g,'');
+        return cp && vp && (vp.startsWith(cp) || cp===vp);
+      }) || null;
+
+      trx.items=JSON.parse(JSON.stringify(cart));
+      trx.subtotal=Number(totals.subtotal||0);
+      trx.discount=Number(totals.discount||0);
+      trx.tax=Number(totals.tax||0);
+      trx.total=newTotal;
+      trx.paidAmount=paid;
+      trx.remainingDebt=remaining;
+      trx.status=remaining>0?'Piutang':'Lunas';
+      trx.customerName=customerName || registered?.name || trx.customerName || '';
+      trx.customerId=registered?.id || trx.customerId || null;
+      trx.customerPhone=registered?.phone || trx.customerPhone || '';
+      trx.plateMotor=plate;
+      trx.mechanic=$('cart-mechanic-select')?.value || trx.mechanic;
+      trx.driveSynced=false;
+      if(remaining===0 && !trx.settledAt) trx.settledAt=new Date().toISOString();
+
+      saveAllData();
+      try{ if(typeof enqueueTransactionForDriveSync==='function') enqueueTransactionForDriveSync(trx,'update'); }catch(e){console.warn('Drive sync queue:',e);}
+      window.ajmEditingInvoice=null;
+      editSnapshot=null;
+      cart=[];
+      restoreCashierButton();
+      const plateInput=$('cart-plate-motor'); if(plateInput) plateInput.value='';
+      const discountInput=$('cart-discount'); if(discountInput) discountInput.value=0;
+      const cashInput=$('cash-received'); if(cashInput) cashInput.value='';
+      if(typeof renderCart==='function') renderCart();
+      if(typeof renderPosProducts==='function') renderPosProducts();
+      if(typeof updateBadges==='function') updateBadges();
+      navigateTo('riwayat');
+      showToast('Transaksi '+trx.invoice+' berhasil diperbarui. Pembayaran sebelumnya tetap dipertahankan.');
+    }catch(error){
+      Object.assign(trx,old);
+      stockBeforeSave.forEach(x=>x.p.stock=x.stock);
+      showToast(error?.message || 'Gagal menyimpan perubahan transaksi.','error');
+    }
+  }
+
+  window.ajmOpenEditUnpaid=openEdit;
+  window.ajmSaveFromCashier=saveFromCashier;
+  window.ajmCancelCashierEdit=cancelEdit;
+})();
+</script>
+<script id="ajm-android-device-detect">
+(function(){
+  try {
+    if (/Android/i.test(navigator.userAgent || '')) {
+      document.documentElement.classList.add('ajm-android-device');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script id="ajm-force-pill-runtime-guard">
+(function(){
+  function forcePill(){
+    const ids=['header-bluetooth-status','header-usb-status'];
+    ids.forEach(function(id){
+      const el=document.getElementById(id);
+      if(!el) return;
+      const mobile=window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+      const narrow=window.matchMedia && window.matchMedia('(max-width: 390px)').matches;
+      // Desktop/Windows: 1/3 dari ukuran tombol sebelumnya.
+      // Android dengan viewport mobile tetap memakai ukuran mobile yang sudah disepakati.
+      const width=narrow?70:(mobile?76:26);
+      const height=narrow?32:(mobile?34:12);
+      [['width',width+'px'],['min-width',width+'px'],['max-width',width+'px'],
+       ['height',height+'px'],['min-height',height+'px'],['max-height',height+'px'],
+       ['flex', '0 0 '+width+'px'],['border-radius',(height/2)+'px'],
+       ['padding','0 13px'],['box-sizing','border-box'],
+       ['display', (id==='header-usb-status' && document.documentElement.classList.contains('ajm-android-device'))?'none':'inline-flex']
+      ].forEach(function(pair){el.style.setProperty(pair[0],pair[1],'important')});
+      el.style.setProperty('align-items','center','important');
+      el.style.setProperty('justify-content','center','important');
+      el.querySelectorAll('svg,i').forEach(function(icon){
+        const iconSize = mobile ? (narrow ? 15 : 19) : 8;
+        icon.style.setProperty('width',iconSize+'px','important');
+        icon.style.setProperty('height',iconSize+'px','important');
+        icon.style.setProperty('min-width',iconSize+'px','important');
+        icon.style.setProperty('min-height',iconSize+'px','important');
+      });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',forcePill,{once:true});
+  else forcePill();
+  window.addEventListener('resize',forcePill,{passive:true});
+  setTimeout(forcePill,250);
+  setTimeout(forcePill,1000);
+  try{
+    const target=document.getElementById('app-topbar-actions');
+    if(target && window.MutationObserver){
+      new MutationObserver(forcePill).observe(target,{attributes:true,childList:true,subtree:true,attributeFilter:['class','style']});
+    }
+  }catch(e){}
 })();
 </script>
 
