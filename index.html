@@ -4908,6 +4908,8 @@ button[aria-label*="Logout"] svg,button[title*="Logout"] svg{
         let activeMasterSub = 'master-produk';
         let activeReportPeriod = 'today';
         let activeReceiptTrx = null;
+        let ajmEditingInvoice = null;
+
 
         // Runtime Hardware State (Scanner & Printer)
         let hidScanBuffer = '';
@@ -8634,6 +8636,7 @@ window.addEventListener('afterprint', function () {
 
         function updateCartSummary() {
             const { subtotal, discount, tax, grandTotal } = getCartTotals();
+            if (ajmEditingInvoice) { ajmSaveEditedTransaction({ subtotal, discount, tax, grandTotal }); return; }
 
             document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
             document.getElementById('cart-tax-amount').textContent = formatRupiah(tax);
@@ -8870,6 +8873,117 @@ window.addEventListener('afterprint', function () {
                 changeEl.textContent = `Kurang: ${formatRupiah(sisaPiutang)}`;
                 changeEl.className = 'font-extrabold text-xs sm:text-sm text-amber-600';
             }
+        }
+
+
+        // Edit nota piutang melalui halaman Kasir yang sama; invoice dan histori pembayaran dipertahankan.
+        function ajmOpenHistoryEdit(invoice) {
+            const trx = transactions.find(t => String(t.invoice) === String(invoice));
+            if (!trx) return showToast('Transaksi tidak ditemukan.', 'error');
+            const payment = getTransactionPaymentBreakdown(trx);
+            if (payment.remainingDebt <= 0 || trx.status === 'Batal') return showToast('Hanya transaksi belum lunas yang dapat diedit.', 'error');
+            ajmEditingInvoice = trx.invoice;
+            cart = JSON.parse(JSON.stringify(trx.items || []));
+            selectedCartCustomerId = trx.customerId || null;
+            navigateTo('kasir');
+            const plate = document.getElementById('cart-plate-motor');
+            const mechanic = document.getElementById('cart-mechanic-select');
+            const discount = document.getElementById('cart-discount');
+            const cash = document.getElementById('cash-received');
+            if (plate) plate.value = trx.plateMotor || '';
+            if (mechanic) mechanic.value = trx.mechanic || 'Umum';
+            if (discount) discount.value = Number(trx.discount || 0);
+            if (cash) cash.value = '';
+            selectedPaymentMethod = trx.paymentMethod || 'Tunai';
+            try { selectPaymentMethod(selectedPaymentMethod); } catch (_) {}
+            let customerField = document.getElementById('ajm-edit-customer-name');
+            if (!customerField) {
+                const host = document.getElementById('cart-plate-motor')?.closest('.p-2.5');
+                if (host) {
+                    const wrap = document.createElement('div');
+                    wrap.id = 'ajm-edit-customer-wrap';
+                    wrap.className = 'flex items-center gap-2';
+                    wrap.innerHTML = '<label for="ajm-edit-customer-name" class="text-[11px] font-bold text-slate-600 shrink-0">Pelanggan</label><input id="ajm-edit-customer-name" type="text" class="min-w-0 flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs" placeholder="Nama pelanggan (boleh dikosongkan)">';
+                    host.appendChild(wrap);
+                }
+                customerField = document.getElementById('ajm-edit-customer-name');
+            }
+            if (customerField) customerField.value = trx.customerName || '';
+            const btn = document.getElementById('process-transaction-btn');
+            if (btn) {
+                btn.dataset.originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>SIMPAN PERUBAHAN</span>';
+            }
+            renderCart();
+            renderPosProducts();
+            if (window.lucide?.createIcons) window.lucide.createIcons();
+            showToast('Mode edit aktif. Ubah pesanan lalu Simpan Perubahan.');
+        }
+
+        function ajmSaveEditedTransaction(totals) {
+            const trx = transactions.find(t => String(t.invoice) === String(ajmEditingInvoice));
+            if (!trx) { ajmEditingInvoice = null; showToast('Nota yang diedit tidak ditemukan.', 'error'); return false; }
+            const payment = getTransactionPaymentBreakdown(trx);
+            if (payment.remainingDebt <= 0 || trx.status === 'Batal') { showToast('Transaksi sudah lunas atau dibatalkan.', 'error'); return false; }
+            const oldQty = new Map();
+            (trx.items || []).forEach(it => oldQty.set(String(it.id), (oldQty.get(String(it.id)) || 0) + Number(it.qty || 0)));
+            const newQty = new Map();
+            cart.forEach(it => newQty.set(String(it.id), (newQty.get(String(it.id)) || 0) + Number(it.qty || 0)));
+            for (const [id, qty] of newQty) {
+                const product = products.find(p => String(p.id) === id);
+                const delta = qty - (oldQty.get(id) || 0);
+                if (product && product.category !== 'Jasa Servis' && delta > Number(product.stock || 0)) {
+                    showToast('Stok tidak cukup untuk menambah ' + product.name + '.', 'error'); return false;
+                }
+            }
+            const stockSnapshot = products.map(p => ({id:p.id,stock:p.stock}));
+            const oldTrx = JSON.parse(JSON.stringify(trx));
+            try {
+                products.forEach(product => {
+                    if (product.category === 'Jasa Servis') return;
+                    const delta = (newQty.get(String(product.id)) || 0) - (oldQty.get(String(product.id)) || 0);
+                    if (delta) product.stock = Math.max(0, Number(product.stock || 0) - delta);
+                });
+                const paidAmount = Number(payment.paidAmount || 0);
+                const remainingDebt = Math.max(0, Number(totals.grandTotal || 0) - paidAmount);
+                const customerName = document.getElementById('ajm-edit-customer-name')?.value.trim() || '';
+                const customer = customers.find(c => selectedCartCustomerId !== null && String(c.id) === String(selectedCartCustomerId));
+                trx.items = JSON.parse(JSON.stringify(cart));
+                trx.subtotal = totals.subtotal;
+                trx.discount = totals.discount;
+                trx.tax = totals.tax;
+                trx.total = totals.grandTotal;
+                trx.paidAmount = paidAmount;
+                trx.remainingDebt = remainingDebt;
+                trx.change = Math.max(0, paidAmount - Number(totals.grandTotal || 0));
+                trx.status = remainingDebt > 0 ? 'Piutang' : 'Lunas';
+                trx.customerId = customer?.id || trx.customerId || null;
+                trx.customerName = customerName || customer?.name || trx.customerName || '';
+                trx.customerPhone = customer?.phone || trx.customerPhone || '';
+                trx.plateMotor = document.getElementById('cart-plate-motor')?.value.trim() || trx.plateMotor;
+                trx.mechanic = document.getElementById('cart-mechanic-select')?.value || trx.mechanic;
+                trx.driveSynced = false;
+                saveAllData();
+            } catch (err) {
+                Object.assign(trx, oldTrx);
+                stockSnapshot.forEach(st => { const p=products.find(x=>String(x.id)===String(st.id)); if(p) p.stock=st.stock; });
+                showToast(err?.message || 'Perubahan transaksi gagal disimpan.', 'error');
+                return false;
+            }
+            try { enqueueTransactionForDriveSync(trx, 'update'); } catch (e) { console.warn('Drive sync queue:', e); }
+            ajmEditingInvoice = null;
+            cart = [];
+            selectedCartCustomerId = null;
+            const customerField = document.getElementById('ajm-edit-customer-name');
+            if (customerField) customerField.value = '';
+            const btn = document.getElementById('process-transaction-btn');
+            if (btn && btn.dataset.originalHtml) { btn.innerHTML = btn.dataset.originalHtml; delete btn.dataset.originalHtml; }
+            const plate = document.getElementById('cart-plate-motor'); if (plate) plate.value = '';
+            const discount = document.getElementById('cart-discount'); if (discount) discount.value = 0;
+            const cash = document.getElementById('cash-received'); if (cash) cash.value = '';
+            renderCart(); renderPosProducts(); renderTransactionHistory();
+            showToast('Nota ' + trx.invoice + ' berhasil diperbarui. Pembayaran sebelumnya tetap tercatat.');
+            return true;
         }
 
         function safeProcessCheckout() {
@@ -9207,6 +9321,9 @@ window.addEventListener('afterprint', function () {
                                 <p class="text-[10px] text-slate-500">${t.paymentMethod}</p>
                             </div>
                             ${isPiutang ? `
+                                <button onclick="ajmOpenHistoryEdit('${escapeJsQuote(t.invoice)}')" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-[11px] font-extrabold flex items-center gap-1" title="Edit transaksi belum lunas">
+                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                                </button>
                                 <button onclick="openDebtPaymentModal('${t.invoice}')" class="px-2.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl text-[11px] font-extrabold flex items-center gap-1 shadow-2xs" title="Bayar Cicilan / Lunasi Piutang">
                                     <i data-lucide="hand-coins" class="w-3.5 h-3.5"></i> Cicil / Lunasi
                                 </button>
