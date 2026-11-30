@@ -13684,14 +13684,26 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
       btn.classList.toggle('is-on',on);
       btn.setAttribute('aria-checked',on?'true':'false');
       btn.setAttribute('aria-label','Bluetooth printer '+(on?'ON':'OFF'));
-      btn.title=on?'Matikan koneksi Bluetooth printer':'Aktifkan koneksi Bluetooth printer';
+      btn.title=on?'Matikan Bluetooth printer (USB tidak terpengaruh)':'Aktifkan Bluetooth printer';
       const state=btn.querySelector('.ajm-bt-switch-state'); if(state) state.textContent=on?'ON':'OFF';
     };
     btn.addEventListener('click',async()=>{
       btn.disabled=true;
       try{
         if(isConnected()){
-          if(typeof disconnectHardwarePrinter==='function') await disconnectHardwarePrinter();
+          // Sakelar header khusus Bluetooth: jangan pernah memutus koneksi USB/QZ.
+          if(typeof btPrinterDevice!=='undefined' && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected){
+            try{btPrinterDevice.gatt.disconnect();}catch(err){console.warn(err);}
+            btPrinterDevice=null;
+            btPrinterCharacteristic=null;
+          }
+          if(typeof sppPrinterPort!=='undefined' && sppPrinterPort){
+            try{await sppPrinterPort.close();}catch(err){console.warn(err);}
+            sppPrinterPort=null;
+          }
+          if(typeof renderPrinterSettingsUI==='function') renderPrinterSettingsUI();
+          if(typeof updateHardwareBadgesUI==='function') updateHardwareBadgesUI();
+          if(typeof showToast==='function') showToast('Koneksi Bluetooth printer diputus. Koneksi USB tidak diubah.');
         }else if(typeof connectBluetoothPrinter==='function'){
           await connectBluetoothPrinter();
         }
