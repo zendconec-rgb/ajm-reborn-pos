@@ -1942,6 +1942,19 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 </style>
 
 
+
+<style id="ajm-header-bt-switch-style">
+#app-topbar-inner.ajm-topbar-inner{grid-template-columns:minmax(0,1fr) minmax(0,auto) auto!important}
+.ajm-header-bt-switch{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:58px!important;min-width:58px!important;height:34px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;cursor:pointer!important;flex:0 0 58px!important;z-index:4!important}
+.ajm-bt-switch-track{position:relative!important;display:block!important;width:58px!important;height:28px!important;border-radius:999px!important;background:#64748b!important;border:1px solid rgba(255,255,255,.3)!important;transition:background .2s ease!important}
+.ajm-bt-switch-thumb{position:absolute!important;left:3px!important;top:3px!important;width:20px!important;height:20px!important;border-radius:50%!important;background:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;transition:transform .2s ease!important}
+.ajm-bt-switch-thumb svg{width:13px!important;height:13px!important;fill:none!important;stroke:#1e40af!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.ajm-bt-switch-state{position:absolute!important;right:7px!important;top:50%!important;transform:translateY(-50%)!important;color:#fff!important;font-size:8px!important;font-weight:800!important;letter-spacing:.3px!important}
+#ajm-header-bt-switch.is-on .ajm-bt-switch-track{background:#16a34a!important}
+#ajm-header-bt-switch.is-on .ajm-bt-switch-thumb{transform:translateX(30px)!important}
+#ajm-header-bt-switch.is-on .ajm-bt-switch-state{left:7px!important;right:auto!important}
+@media(max-width:767px){#app-topbar-inner.ajm-topbar-inner{grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important}.ajm-header-bt-switch{width:54px!important;min-width:54px!important;flex-basis:54px!important}.ajm-bt-switch-track{width:54px!important}}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased select-none overflow-hidden h-screen flex flex-col" style="height:100dvh">
 
@@ -2019,6 +2032,9 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             </div>
 
             <div id="ajm-desktop-marquee" aria-live="polite"><span id="ajm-desktop-marquee-text"></span></div>
+            <button type="button" id="ajm-header-bt-switch" class="ajm-header-bt-switch" role="switch" aria-checked="false" aria-label="Bluetooth printer OFF" title="Aktifkan Bluetooth printer">
+                <span class="ajm-bt-switch-track"><span class="ajm-bt-switch-state">OFF</span><span class="ajm-bt-switch-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></span></span>
+            </button>
         </div>
     </header>
 
@@ -8138,6 +8154,31 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             }
         }
 
+        // Ubah harga hanya pada item di keranjang; harga master produk tidak disentuh.
+        function editCartItemPrice(productId) {
+            const item = cart.find(entry => String(entry.id) === String(productId));
+            if (!item) return;
+            const currentPrice = Number(item.price) || 0;
+            const entered = window.prompt(
+                `Ubah harga transaksi untuk ${item.name || 'produk'}\nMasukkan harga baru (angka saja):`,
+                String(currentPrice)
+            );
+            if (entered === null) return;
+            const normalized = String(entered).replace(/[^0-9]/g, '');
+            if (!normalized) {
+                showToast('Harga tidak valid. Masukkan angka lebih dari atau sama dengan 0.');
+                return;
+            }
+            const newPrice = Number(normalized);
+            if (!Number.isSafeInteger(newPrice) || newPrice < 0) {
+                showToast('Harga tidak valid. Periksa kembali nominal yang dimasukkan.');
+                return;
+            }
+            item.price = newPrice;
+            renderCart();
+            showToast(`Harga ${item.name || 'produk'} di keranjang diubah menjadi ${formatRupiah(newPrice)}. Harga master tetap.`, 'success');
+        }
+
         function renderCart() {
             const container = document.getElementById('cart-items-container');
             if (!container) return;
@@ -8190,6 +8231,7 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
                                     <p class="text-[10px] text-slate-500 mt-0.5">Jumlah: <b>${formatRupiah(price * qty)}</b></p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="editCartItemPrice('${escapeJsQuote(String(item.id))}')" aria-label="Ubah harga ${escapeHtml(String(item.name || 'produk'))}" title="Ubah harga produk" class="w-7 h-7 rounded-lg bg-amber-100 border border-amber-300 text-amber-700 hover:bg-amber-200 shadow-sm flex items-center justify-center" style="flex:0 0 28px"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>
                                     <button type="button" onclick="removeCartItem('${escapeJsQuote(String(item.id))}')" aria-label="Hapus ${escapeHtml(String(item.name || 'produk'))} dari keranjang" title="Hapus produk" class="cart-remove-item-btn w-7 h-7 rounded-lg bg-pink-100 border border-pink-300 text-pink-600 hover:bg-pink-200 shadow-sm flex items-center justify-center" style="flex:0 0 28px"><svg class="cart-remove-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                                     <button type="button" onclick="updateCartQty('${escapeJsQuote(String(item.id))}', -1)" aria-label="Kurangi jumlah ${escapeHtml(String(item.name || 'produk'))}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center font-bold text-xs">−</button>
                                     <span class="w-5 text-center font-extrabold text-xs">${qty}</span>
@@ -13483,6 +13525,44 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
 }
 </style>
 
+
+<script id="ajm-header-bt-switch-init">
+(function(){
+  function initAjmHeaderBluetoothSwitch(){
+    const btn=document.getElementById('ajm-header-bt-switch');
+    if(!btn || btn.dataset.bound==='1') return;
+    btn.dataset.bound='1';
+    const isConnected=()=>Boolean((typeof btPrinterDevice!=='undefined' && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected) || (typeof sppPrinterPort!=='undefined' && sppPrinterPort && sppPrinterPort.writable));
+    const render=()=>{
+      const on=isConnected();
+      btn.classList.toggle('is-on',on);
+      btn.setAttribute('aria-checked',on?'true':'false');
+      btn.setAttribute('aria-label','Bluetooth printer '+(on?'ON':'OFF'));
+      btn.title=on?'Matikan koneksi Bluetooth printer':'Aktifkan koneksi Bluetooth printer';
+      const state=btn.querySelector('.ajm-bt-switch-state'); if(state) state.textContent=on?'ON':'OFF';
+    };
+    btn.addEventListener('click',async()=>{
+      btn.disabled=true;
+      try{
+        if(isConnected()){
+          if(typeof disconnectHardwarePrinter==='function') await disconnectHardwarePrinter();
+        }else if(typeof connectBluetoothPrinter==='function'){
+          await connectBluetoothPrinter();
+        }
+      }catch(err){console.warn('Kontrol Bluetooth printer:',err);}
+      finally{btn.disabled=false;render();}
+    });
+    render();
+    if(typeof updateHardwareBadgesUI==='function'){
+      const old=updateHardwareBadgesUI;
+      // State tetap mengikuti koneksi aktual setelah pembaruan indikator perangkat.
+      window.addEventListener('focus',render);
+    }
+    if(typeof btPrinterDevice!=='undefined' && btPrinterDevice && btPrinterDevice.addEventListener){btPrinterDevice.addEventListener('gattserverdisconnected',render);}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initAjmHeaderBluetoothSwitch,{once:true}); else initAjmHeaderBluetoothSwitch();
+})();
+</script>
 </body>
 </html>
 
