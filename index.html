@@ -2268,6 +2268,9 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                             <span id="cart-count-pill" class="bg-royal-100 text-royal-700 text-[11px] font-bold px-2 py-0.5 rounded-full">0 item</span>
                         </div>
                         <div class="flex items-center gap-1">
+                            <button type="button" onclick="openWorkOrderModal()" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-amber-200 bg-white text-amber-700 hover:bg-amber-50 transition" title="Tambah Antrian Servis" aria-label="Tambah Antrian Servis">
+                                <i data-lucide="wrench" class="w-4 h-4"></i>
+                            </button>
                             <button onclick="saveToWorkOrderFromCart()" class="text-[11px] bg-amber-100 text-amber-800 hover:bg-amber-200 px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1" title="Simpan ke Antrian Servis">
                                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                                 <span>Antrian</span>
@@ -2319,21 +2322,10 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 
                     <!-- Panel Kalkulasi & Pembayaran -->
                     <div class="cart-payment-panel p-3 bg-slate-50 border-t border-slate-200 space-y-2 shrink-0">
-                        <div class="space-y-1 text-xs">
-                            <div class="flex justify-between text-slate-600">
-                                <span>Subtotal</span>
-                                <span id="cart-subtotal" class="font-semibold">Rp 0</span>
-                            </div>
-                            <div class="flex items-center justify-between text-slate-600 gap-2">
-                                <span>Diskon</span>
-                                <div class="flex items-center gap-1">
-                                    <select id="cart-discount-type" onchange="updateCartSummary()" class="bg-white border border-slate-200 rounded-lg px-1.5 py-1 text-[11px] font-bold text-slate-700 outline-none">
-                                        <option value="nominal">Rp</option>
-                                        <option value="percent">%</option>
-                                    </select>
-                                    <input type="number" id="cart-discount" oninput="updateCartSummary()" value="0" min="0"
-                                        class="w-24 text-right px-2 py-1 bg-white border border-slate-200 rounded-lg font-semibold text-slate-800 focus:border-royal-500 outline-none">
-                                </div>
+                        <div id="ajm-subtotal-discount-panel" class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+                                <span class="font-semibold text-slate-600">Subtotal</span>
+                                <span id="cart-subtotal" class="font-extrabold text-slate-800">Rp 0</span>
                             </div>
                             <div class="flex items-center justify-between text-slate-600">
                                 <label class="flex items-center gap-1.5 cursor-pointer">
@@ -2342,13 +2334,38 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                                 </label>
                                 <span id="cart-tax-amount" class="font-medium text-slate-500">Rp 0</span>
                             </div>
-                            <div class="flex justify-between items-center pt-1.5 border-t border-slate-200">
-                                <span class="font-bold text-slate-800 text-sm">Total Tagihan</span>
-                                <span id="cart-grand-total" class="font-extrabold text-lg text-royal-600">Rp 0</span>
-                            </div>
                         </div>
 
-                        <!-- Pilihan Metode Pembayaran -->
+                        <!-- Nominal pembayaran yang dimasukkan kasir -->
+                        <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="min-w-0">
+                                    <label for="cash-received" class="block text-[11px] font-bold text-slate-700 mb-1">Nominal Pembayaran (Rp)</label>
+                                    <input type="number" id="cash-received" min="0" step="1" inputmode="numeric" value="0" oninput="handleManualPaymentInput()" placeholder="Nominal bayar" class="w-full h-10 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-extrabold text-slate-900 outline-none focus:border-royal-500 focus:bg-white">
+                                </div>
+                                <div class="min-w-0">
+                                    <label for="cart-discount" class="block text-[11px] font-bold text-slate-700 mb-1">Diskon Transaksi</label>
+                                    <div class="flex h-10 min-w-0">
+                                        <select id="cart-discount-type" aria-label="Jenis diskon" onchange="updateCartSummary()" class="w-[48px] shrink-0 rounded-l-lg border border-amber-300 bg-amber-50 px-1 text-xs font-extrabold text-amber-900 outline-none focus:border-amber-500">
+                                            <option value="nominal">Rp</option>
+                                            <option value="percent">%</option>
+                                        </select>
+                                        <input type="number" id="cart-discount" aria-label="Nominal diskon" oninput="updateCartSummary()" value="0" min="0" inputmode="decimal" placeholder="Diskon" class="w-full min-w-0 rounded-r-lg border border-l-0 border-amber-300 bg-slate-50 px-2 text-right text-sm font-extrabold text-slate-900 outline-none focus:border-amber-500 focus:bg-white">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 text-[11px]"><span id="cash-status-caption" class="text-slate-500">Masukkan jumlah uang yang diterima.</span><span id="cash-change" class="font-extrabold text-emerald-600">Lunas</span></div>
+                        </div>
+                        <span id="payment-received-label" class="hidden"></span>
+
+                        <div class="ajm-cart-summary-payment">
+                            <div class="ajm-cart-count-card">
+                                <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                                <div><span>Jumlah Transaksi</span><strong id="cart-summary-count">0 Item</strong></div>
+                            </div>
+                            <div class="ajm-cart-method-card">
+                                <strong>Metode Pembayaran</strong>
+                                <!-- Pilihan Metode Pembayaran -->
                         <div class="space-y-2">
                             <div class="grid grid-cols-3 gap-2">
                                 <button type="button" onclick="selectPaymentMethod('Tunai')" data-method="Tunai" class="pay-method-btn py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
@@ -2370,23 +2387,19 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                                 <select id="ewallet-method-select" onchange="handleNoncashMethodChange('E-Wallet', this.value)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-royal-500"></select>
                             </div>
                         </div>
-
-                        <!-- Nominal pembayaran yang dimasukkan kasir -->
-                        <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-1.5">
-                            <label for="cash-received" class="block text-[11px] font-bold text-slate-700">Nominal Pembayaran (Rp)</label>
-                            <input type="number" id="cash-received" min="0" step="1" inputmode="numeric" value="0" oninput="handleManualPaymentInput()" placeholder="Masukkan nominal pembayaran" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-extrabold text-slate-900 outline-none focus:border-royal-500 focus:bg-white">
-                            <div class="flex items-center justify-between gap-2 text-[11px]"><span id="cash-status-caption" class="text-slate-500">Masukkan jumlah uang yang diterima.</span><span id="cash-change" class="font-extrabold text-emerald-600">Lunas</span></div>
+                            </div>
                         </div>
-                        <span id="payment-received-label" class="hidden"></span>
-
-                    </div>
-                    <!-- Tombol proses dipisahkan dari area scroll agar selalu terlihat -->
-                    <div class="cart-action-row shrink-0 p-3 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,.08)]">
+                        <div class="ajm-cart-grand-total-card">
+                            <span>Total Pembayaran</span>
+                            <strong id="cart-grand-total">Rp 0</strong>
+                        </div>
+                    <!-- Tombol aksi berada tepat setelah ringkasan pembayaran, di area bawah keranjang -->
+                    <div class="cart-action-row shrink-0 p-3 bg-white">
                         <button id="process-transaction-btn" type="button" onclick="safeProcessCheckout()" class="w-full min-h-[38px] h-[38px] py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-lg shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 text-xs transition">
                             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                             <span>PROSES TRANSAKSI</span>
                         </button>
-                        <p class="text-[10px] text-center text-slate-500 mt-1.5">Simpan transaksi, lalu cetak struk dari preview nota.</p>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -4695,30 +4708,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         }
 
         function initPasswordVisibilityButtons() {
-            document.querySelectorAll('input[type="password"]:not([data-eye-ready])').forEach(input => {
-                input.dataset.eyeReady = '1';
-                const parent = input.parentElement;
-                if (!parent) return;
-                if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
-                input.style.paddingRight = '42px';
-                const eye = document.createElement('button');
-                eye.type = 'button';
-                eye.className = 'password-visibility-toggle';
-                eye.setAttribute('aria-label', 'Tampilkan password');
-                eye.title = 'Tampilkan/sembunyikan password';
-                eye.style.cssText = 'position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:5;width:28px;height:28px;border:0;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;cursor:pointer';
-                eye.innerHTML = '<i data-lucide="eye" style="width:16px;height:16px"></i>';
-                eye.addEventListener('click', () => {
-                    const reveal = input.type === 'password';
-                    input.type = reveal ? 'text' : 'password';
-                    eye.setAttribute('aria-label', reveal ? 'Sembunyikan password' : 'Tampilkan password');
-                    eye.title = reveal ? 'Sembunyikan password' : 'Tampilkan password';
-                    eye.innerHTML = `<i data-lucide="${reveal ? 'eye-off' : 'eye'}" style="width:16px;height:16px"></i>`;
-                    if (window.lucide?.createIcons) window.lucide.createIcons();
-                });
-                parent.appendChild(eye);
-            });
-            if (window.lucide?.createIcons) window.lucide.createIcons();
+            // Ikon mata tunggal ditangani oleh ajm-password-eye-script di bagian akhir dokumen.
         }
 
         window.addEventListener('load', () => {
@@ -4749,6 +4739,16 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 if (!driveMeta || typeof driveMeta !== 'object') driveMeta = { folderId: null, lastSyncAt: null, lastError: null, accessToken: null, tokenExpiry: 0 };
                 currentSession = null;
             }
+            // Keamanan sesi: setiap aplikasi dibuka/di-refresh, mulai dari halaman login.
+            // Data master, transaksi, dan pengaturan tetap tersimpan; hanya sesi aktif yang diakhiri.
+            currentSession = null;
+            try {
+                localStorage.removeItem(DB_KEYS.SESSION);
+                localStorage.removeItem('ajm_reborn_login_session_v1');
+            } catch (sessionClearError) {
+                console.warn('Sesi login lama tidak dapat dibersihkan:', sessionClearError);
+            }
+
             ensureEveryProductHasBarcode();
             normalizeLegacyTransactions();
 
@@ -6702,6 +6702,166 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
 }
 </style>
 
+
+
+<style id="ajm-edit-buttons-mockup-final">
+/* Mode edit transaksi: dua tombol mengikuti sketsa yang disetujui. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  column-gap:12px!important;
+  row-gap:8px!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  border:0!important;
+  border-radius:17px!important;
+  color:#fff!important;
+  font-family:inherit!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  letter-spacing:-.2px!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  box-shadow:0 6px 14px rgba(15,23,42,.12)!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+  background:linear-gradient(135deg,#059669 0%,#008f68 100%)!important;
+  color:#fff!important;
+  box-shadow:0 6px 14px rgba(5,150,105,.22)!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+  background:linear-gradient(135deg,#ef3340 0%,#dc1737 100%)!important;
+  color:#fff!important;
+  box-shadow:0 6px 14px rgba(220,23,55,.20)!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > i,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > i {
+  display:block!important;
+  flex:0 0 20px!important;
+  width:20px!important;
+  height:20px!important;
+  min-width:20px!important;
+  min-height:20px!important;
+  stroke-width:2.2!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > span,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > span {
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  text-align:center!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) > p {
+  grid-column:1/-1!important;
+  margin:0!important;
+  padding:0!important;
+}
+@media(max-width:600px) {
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+    column-gap:8px!important;
+    row-gap:7px!important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+    height:56px!important;
+    min-height:56px!important;
+    max-height:56px!important;
+    padding:0 6px!important;
+    gap:6px!important;
+    border-radius:16px!important;
+    font-size:12px!important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > svg,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > i,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > svg,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > i {
+    flex-basis:18px!important;
+    width:18px!important;height:18px!important;
+    min-width:18px!important;min-height:18px!important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > span,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > span {
+    font-size:11px!important;
+  }
+}
+</style>
+
+
+
+<style id="ajm-final-cart-action-visibility-and-mode">
+/* Final: checkout normal hanya PROSES TRANSAKSI; mode edit hanya SIMPAN + BATAL. */
+#cart-panel > div{display:flex!important;flex-direction:column!important;min-height:0!important;}
+#cart-panel .cart-items-list{flex:1 1 0%!important;min-height:72px!important;max-height:none!important;overflow-y:auto!important;}
+#cart-panel .cart-payment-panel{
+  display:flex!important;flex-direction:column!important;flex:0 0 auto!important;
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+  height:auto!important;background:#fff!important;padding:8px 10px 10px!important;gap:7px!important;
+}
+#cart-panel .cart-action-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  align-items:stretch!important;justify-content:stretch!important;gap:9px!important;
+  position:relative!important;z-index:30!important;flex:0 0 auto!important;
+  width:100%!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important;
+  background:#fff!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit){grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+#cart-panel .cart-action-row #process-transaction-btn,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit{
+  display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  margin:0!important;padding:0 8px!important;border:0!important;border-radius:13px!important;
+  color:#fff!important;font-size:13px!important;font-weight:850!important;line-height:1!important;
+  white-space:nowrap!important;position:relative!important;
+}
+#cart-panel .cart-action-row #process-transaction-btn{background:#059669!important;box-shadow:0 4px 10px rgba(5,150,105,.18)!important;}
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit{background:#e71942!important;box-shadow:0 4px 10px rgba(225,29,72,.18)!important;}
+#cart-panel .cart-action-row #process-transaction-btn svg,
+#cart-panel .cart-action-row #process-transaction-btn i,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit svg,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit i{display:block!important;width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;flex:0 0 16px!important;}
+#cart-panel .cart-action-row #process-transaction-btn span,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit span{display:inline-block!important;flex:0 1 auto!important;white-space:nowrap!important;font-size:13px!important;line-height:1!important;}
+#cart-panel .cart-action-row:not(:has(#ajm-cancel-cashier-edit)) #process-transaction-btn{grid-column:1/-1!important;}
+@media(max-width:600px){
+ #cart-panel .cart-payment-panel{padding:7px 8px 9px!important;gap:6px!important;}
+ #cart-panel .cart-action-row{gap:8px!important;padding:7px 4px calc(7px + env(safe-area-inset-bottom))!important;}
+ #cart-panel .cart-action-row #process-transaction-btn,
+ #cart-panel .cart-action-row #ajm-cancel-cashier-edit{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important;}
+}
+</style>
+
 </body>
 </html>`);
                     printWindow.document.close();
@@ -6880,7 +7040,8 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
         // ==========================================
         function syncLoginScreenVisibility() {
             const loginEl = document.getElementById('login-screen');
-            document.getElementById('login-store-title').textContent = settings.storeName || 'AJM Reborn';
+            const loginTitle = document.getElementById('login-store-title');
+            if (loginTitle) loginTitle.textContent = settings.storeName || 'AJM Reborn';
             if (!currentSession || !currentSession.username) {
                 document.body.classList.remove('ajm-authenticated');
                 loginEl.classList.remove('hidden');
@@ -8187,6 +8348,8 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             const countPill = document.getElementById('cart-count-pill');
             const mobileBadge = document.getElementById('mobile-cart-badge');
             if (countPill) countPill.textContent = `${totalQty} item`;
+            const summaryCount = document.getElementById('cart-summary-count');
+            if (summaryCount) summaryCount.textContent = `${totalQty} Item`;
             if (mobileBadge) mobileBadge.textContent = totalQty;
             const quickBadge = document.getElementById('quick-transaction-badge');
             if (quickBadge) {
@@ -8267,7 +8430,8 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
             document.getElementById('cart-tax-amount').textContent = formatRupiah(tax);
             document.getElementById('cart-grand-total').textContent = formatRupiah(grandTotal);
-            document.getElementById('mobile-cart-total').textContent = formatRupiah(grandTotal);
+            const mobileCartTotalEl = document.getElementById('mobile-cart-total');
+            if (mobileCartTotalEl) mobileCartTotalEl.textContent = formatRupiah(grandTotal);
 
             const cashInput = document.getElementById('cash-received');            if (!paymentInputTouched) {
                 cashInput.value = grandTotal;
@@ -12273,20 +12437,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const $ = id => document.getElementById(id);
   const money = value => typeof formatRupiah === 'function' ? formatRupiah(value) : 'Rp ' + Number(value||0).toLocaleString('id-ID');
 
-  function ensureCustomerField(){
-    let input = $('ajm-cashier-edit-customer');
-    if(input) return input;
-    const plate = $('cart-plate-motor');
-    const host = plate?.closest('.p-2\\.5') || plate?.parentElement?.parentElement?.parentElement;
-    if(!host) return null;
-    const row = document.createElement('div');
-    row.id = 'ajm-cashier-edit-customer-row';
-    row.className = 'hidden items-center gap-2 mt-1.5';
-    row.innerHTML = '<label for="ajm-cashier-edit-customer" class="text-[11px] font-bold text-slate-600 shrink-0">Pelanggan:</label><input id="ajm-cashier-edit-customer" type="text" class="min-w-0 flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs" placeholder="Nama pelanggan">';
-    host.appendChild(row);
-    return $('ajm-cashier-edit-customer');
-  }
-
   function restoreCashierButton(){
     const button = $('process-transaction-btn');
     if(button){
@@ -12294,7 +12444,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(label) label.textContent = 'PROSES TRANSAKSI';
     }
     $('ajm-cancel-cashier-edit')?.remove();
-    $('ajm-cashier-edit-customer-row')?.classList.add('hidden');
+    $('ajm-cashier-edit-customer-row')?.remove();
   }
 
   function openEdit(invoice){
@@ -12339,23 +12489,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(mechanic) mechanic.value = trx.mechanic || 'Umum';
     if(discount) discount.value = Number(trx.discount || 0);
 
-    const customer = ensureCustomerField();
-    const row = $('ajm-cashier-edit-customer-row');
-    if(row) row.classList.remove('hidden');
-    if(customer) customer.value = trx.customerName || '';
-
     const button = $('process-transaction-btn');
     if(button){
       const label = button.querySelector('span');
-      if(label) label.textContent = 'SIMPAN PERUBAHAN';
+      if(label) label.textContent = 'SIMPAN';
       if(!$('ajm-cancel-cashier-edit')){
         const cancel = document.createElement('button');
         cancel.id = 'ajm-cancel-cashier-edit';
         cancel.type = 'button';
-        cancel.className = 'w-full mt-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs py-2.5';
-        cancel.textContent = 'Batalkan Edit';
+        cancel.className = 'ajm-edit-cancel-button';
+        cancel.innerHTML = '<i data-lucide="x-circle" aria-hidden="true"></i><span>BATAL</span>';
         cancel.addEventListener('click', cancelEdit);
-        button.insertAdjacentElement('afterend', cancel);
+        const actionRow = button.closest('.cart-action-row');
+        if(actionRow) actionRow.appendChild(cancel); else button.insertAdjacentElement('afterend', cancel);
       }
     }
     if(typeof renderCart === 'function') renderCart();
@@ -12408,7 +12554,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       const newTotal=Number(totals.grandTotal||0);
       const paid=Number(pay.paidAmount||0);
       const remaining=Math.max(0,newTotal-paid);
-      const customerName=$('ajm-cashier-edit-customer')?.value.trim() || '';
+      const customerName=String(trx.customerName || '').trim();
       const plate=$('cart-plate-motor')?.value.trim() || trx.plateMotor || 'Umum / Tanpa Plat';
       const registered=(customers||[]).find(c=>{
         const cp=typeof normalizePlateKey==='function'?normalizePlateKey(c.plate||''):String(c.plate||'').toUpperCase().replace(/\s/g,'');
@@ -13563,6 +13709,168 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initAjmHeaderBluetoothSwitch,{once:true}); else initAjmHeaderBluetoothSwitch();
 })();
 </script>
+
+
+<style id="ajm-edit-buttons-mockup-final">
+/* Mode edit transaksi: dua tombol mengikuti sketsa yang disetujui. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  column-gap:12px!important;
+  row-gap:8px!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  border:0!important;
+  border-radius:17px!important;
+  color:#fff!important;
+  font-family:inherit!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  letter-spacing:-.2px!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  box-shadow:0 6px 14px rgba(15,23,42,.12)!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+  background:linear-gradient(135deg,#059669 0%,#008f68 100%)!important;
+  color:#fff!important;
+  box-shadow:0 6px 14px rgba(5,150,105,.22)!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+  background:linear-gradient(135deg,#ef3340 0%,#dc1737 100%)!important;
+  color:#fff!important;
+  box-shadow:0 6px 14px rgba(220,23,55,.20)!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > i,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > i {
+  display:block!important;
+  flex:0 0 20px!important;
+  width:20px!important;
+  height:20px!important;
+  min-width:20px!important;
+  min-height:20px!important;
+  stroke-width:2.2!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > span,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > span {
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  text-align:center!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) > p {
+  grid-column:1/-1!important;
+  margin:0!important;
+  padding:0!important;
+}
+@media(max-width:600px) {
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+    column-gap:8px!important;
+    row-gap:7px!important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+    height:56px!important;
+    min-height:56px!important;
+    max-height:56px!important;
+    padding:0 6px!important;
+    gap:6px!important;
+    border-radius:16px!important;
+    font-size:12px!important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > svg,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > i,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > svg,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > i {
+    flex-basis:18px!important;
+    width:18px!important;height:18px!important;
+    min-width:18px!important;min-height:18px!important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > span,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > span {
+    font-size:11px!important;
+  }
+}
+</style>
+
+
+
+<style id="ajm-final-cart-action-visibility-and-mode">
+/* Final: checkout normal hanya PROSES TRANSAKSI; mode edit hanya SIMPAN + BATAL. */
+#cart-panel > div{display:flex!important;flex-direction:column!important;min-height:0!important;}
+#cart-panel .cart-items-list{flex:1 1 0%!important;min-height:72px!important;max-height:none!important;overflow-y:auto!important;}
+#cart-panel .cart-payment-panel{
+  display:flex!important;flex-direction:column!important;flex:0 0 auto!important;
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+  height:auto!important;background:#fff!important;padding:8px 10px 10px!important;gap:7px!important;
+}
+#cart-panel .cart-action-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  align-items:stretch!important;justify-content:stretch!important;gap:9px!important;
+  position:relative!important;z-index:30!important;flex:0 0 auto!important;
+  width:100%!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important;
+  background:#fff!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit){grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+#cart-panel .cart-action-row #process-transaction-btn,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit{
+  display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  margin:0!important;padding:0 8px!important;border:0!important;border-radius:13px!important;
+  color:#fff!important;font-size:13px!important;font-weight:850!important;line-height:1!important;
+  white-space:nowrap!important;position:relative!important;
+}
+#cart-panel .cart-action-row #process-transaction-btn{background:#059669!important;box-shadow:0 4px 10px rgba(5,150,105,.18)!important;}
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit{background:#e71942!important;box-shadow:0 4px 10px rgba(225,29,72,.18)!important;}
+#cart-panel .cart-action-row #process-transaction-btn svg,
+#cart-panel .cart-action-row #process-transaction-btn i,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit svg,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit i{display:block!important;width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;flex:0 0 16px!important;}
+#cart-panel .cart-action-row #process-transaction-btn span,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit span{display:inline-block!important;flex:0 1 auto!important;white-space:nowrap!important;font-size:13px!important;line-height:1!important;}
+#cart-panel .cart-action-row:not(:has(#ajm-cancel-cashier-edit)) #process-transaction-btn{grid-column:1/-1!important;}
+@media(max-width:600px){
+ #cart-panel .cart-payment-panel{padding:7px 8px 9px!important;gap:6px!important;}
+ #cart-panel .cart-action-row{gap:8px!important;padding:7px 4px calc(7px + env(safe-area-inset-bottom))!important;}
+ #cart-panel .cart-action-row #process-transaction-btn,
+ #cart-panel .cart-action-row #ajm-cancel-cashier-edit{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important;}
+}
+</style>
+
+
+
 </body>
 </html>
 
@@ -13649,3 +13957,489 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+
+<style id="ajm-fix-edit-save-button-overflow-v1">
+/* Pastikan ikon dan label tombol Simpan Perubahan selalu berada di dalam tombol. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  line-height: 1.05 !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  text-align: center !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn i {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  flex: 0 0 16px !important;
+}
+@media (max-width: 600px) {
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn svg,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn i {
+    width: 15px !important;
+    height: 15px !important;
+    min-width: 15px !important;
+    min-height: 15px !important;
+    flex-basis: 15px !important;
+  }
+}
+</style>
+
+<style id="ajm-fix-edit-save-button-overflow-v2">
+/* Koreksi khusus mode edit: ikon dan teks dikunci di dalam tombol. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 5px 7px !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > i {
+  display: block !important;
+  flex: 0 0 15px !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > span {
+  display: block !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-align: center !important;
+}
+</style>
+
+
+<style id="ajm-edit-buttons-final-position-v3">
+/* Mode edit saja: tombol turun ke area kosong yang ditandai, latar putih bersih. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+  background: #ffffff !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+  padding: 48px 28px 12px !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 12px !important;
+  row-gap: 0 !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  border-radius: 15px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  gap: 6px !important;
+  padding: 0 8px !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 12px rgba(225,29,72,.18) !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > span,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > span {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn i,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit i {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  flex: 0 0 16px !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) > p { display: none !important; }
+@media (max-width: 600px) {
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+    padding: 42px 14px calc(10px + env(safe-area-inset-bottom)) !important;
+    column-gap: 8px !important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > span,
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > span {
+    font-size: 14px !important;
+  }
+}
+</style>
+<style id="ajm-cart-summary-payment-layout-approved">
+#cart-panel .cart-payment-panel{background:#fff!important;padding:10px 12px!important;gap:8px!important}
+#cart-panel .cart-payment-panel > .space-y-1.text-xs{padding:0 2px 6px!important;border-bottom:1px solid #e2e8f0!important}
+#cart-panel .ajm-cart-summary-payment{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr)!important;gap:8px!important;align-items:stretch!important;padding:8px!important;border:1px solid #dbe5f3!important;border-radius:15px!important;background:#f8fbff!important}
+#cart-panel .ajm-cart-count-card{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;padding:9px!important;border-radius:12px!important;background:#eaf2ff!important;color:#1d4ed8!important}
+#cart-panel .ajm-cart-count-card > i{flex:0 0 30px!important;width:30px!important;height:30px!important}
+#cart-panel .ajm-cart-count-card div{display:flex!important;flex-direction:column!important;min-width:0!important;gap:2px!important}
+#cart-panel .ajm-cart-count-card span{font-size:10px!important;font-weight:700!important;color:#334155!important;white-space:nowrap!important}
+#cart-panel .ajm-cart-count-card strong{font-size:17px!important;line-height:1.1!important;font-weight:850!important;color:#1d4ed8!important}
+#cart-panel .ajm-cart-method-card{min-width:0!important;display:flex!important;flex-direction:column!important;gap:6px!important}
+#cart-panel .ajm-cart-method-card > strong{font-size:12px!important;color:#0f172a!important}
+#cart-panel .ajm-cart-method-card > .space-y-2{gap:5px!important}
+#cart-panel .ajm-cart-method-card .pay-method-btn{height:38px!important;min-height:38px!important;max-height:38px!important;border-radius:10px!important;font-size:11px!important}
+#cart-panel .ajm-cart-method-card .pay-method-btn span{font-size:11px!important}
+#cart-panel .ajm-cart-method-card .pay-method-btn svg,#cart-panel .ajm-cart-method-card .pay-method-btn i{width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important;flex-basis:15px!important}
+#cart-panel .ajm-cart-grand-total-card{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:10px 12px!important;border-radius:12px!important;background:#174bb5!important;color:#fff!important}
+#cart-panel .ajm-cart-grand-total-card span{font-size:13px!important;font-weight:800!important}
+#cart-panel .ajm-cart-grand-total-card strong{font-size:clamp(18px,2.2vw,25px)!important;font-weight:900!important;color:#ffe600!important;text-align:right!important;white-space:nowrap!important}
+#cart-panel .cart-action-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;background:#fff!important;border-top:1px solid #e2e8f0!important;box-shadow:none!important}
+#cart-panel .cart-action-row #process-transaction-btn,#cart-panel .cart-action-row #ajm-cancel-cashier-edit{height:48px!important;min-height:48px!important;max-height:48px!important;width:100%!important;border-radius:14px!important;font-size:14px!important;font-weight:850!important}
+#cart-panel .cart-action-row #process-transaction-btn{background:#059669!important;color:#fff!important;box-shadow:0 5px 12px rgba(5,150,105,.18)!important}
+#cart-panel .cart-action-row #process-transaction-btn svg,#cart-panel .cart-action-row #process-transaction-btn i{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;flex:0 0 17px!important}
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit{background:#e71942!important;color:#fff!important;box-shadow:0 5px 12px rgba(225,29,72,.18)!important}
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit svg,#cart-panel .cart-action-row #ajm-cancel-cashier-edit i{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) > p{display:none!important}
+@media(max-width:600px){
+ #cart-panel .cart-payment-panel{padding:8px 9px!important;gap:7px!important}
+ #cart-panel .ajm-cart-summary-payment{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)!important;gap:6px!important;padding:6px!important}
+ #cart-panel .ajm-cart-count-card{gap:5px!important;padding:6px!important}
+ #cart-panel .ajm-cart-count-card > i{width:23px!important;height:23px!important;flex-basis:23px!important}
+ #cart-panel .ajm-cart-count-card span{font-size:9px!important}
+ #cart-panel .ajm-cart-count-card strong{font-size:15px!important}
+ #cart-panel .ajm-cart-method-card > strong{font-size:11px!important}
+ #cart-panel .ajm-cart-method-card .pay-method-btn{height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 2px!important;gap:3px!important;font-size:9px!important}
+ #cart-panel .ajm-cart-method-card .pay-method-btn span{font-size:9px!important}
+ #cart-panel .ajm-cart-method-card .pay-method-btn svg,#cart-panel .ajm-cart-method-card .pay-method-btn i{width:12px!important;height:12px!important;min-width:12px!important;min-height:12px!important;flex-basis:12px!important}
+ #cart-panel .ajm-cart-grand-total-card{padding:8px 10px!important}
+ #cart-panel .ajm-cart-grand-total-card span{font-size:11px!important}
+ #cart-panel .ajm-cart-grand-total-card strong{font-size:18px!important}
+ #cart-panel .cart-action-row{gap:8px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}
+ #cart-panel .cart-action-row #process-transaction-btn,#cart-panel .cart-action-row #ajm-cancel-cashier-edit{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important}
+}
+</style>
+
+
+<style id="ajm-cart-actions-relocated-to-bottom-final">
+/* Aksi edit transaksi dipindahkan ke dalam panel pembayaran, tepat sesudah total. */
+#cart-panel .cart-payment-panel{
+  max-height:none!important;
+  overflow:visible!important;
+  flex:0 0 auto!important;
+  background:#fff!important;
+}
+#cart-panel .cart-action-row{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:10px 8px 12px!important;
+  margin:0!important;
+  border:0!important;
+  border-top:0!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit){
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+#cart-panel .cart-action-row #process-transaction-btn,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:46px!important;
+  min-height:46px!important;
+  max-height:46px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  border-radius:14px!important;
+  gap:7px!important;
+  font-size:13px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+#cart-panel .cart-action-row #process-transaction-btn{
+  background:#059669!important;color:#fff!important;
+}
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit{
+  background:#e71942!important;color:#fff!important;
+}
+#cart-panel .cart-action-row #process-transaction-btn svg,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit svg,
+#cart-panel .cart-action-row #process-transaction-btn i,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit i{
+  width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;
+}
+@media(max-width:600px){
+  #cart-panel .cart-payment-panel{padding:8px 9px 10px!important;max-height:none!important}
+  #cart-panel .cart-action-row{padding:8px 6px 10px!important;gap:8px!important}
+  #cart-panel .cart-action-row #process-transaction-btn,
+  #cart-panel .cart-action-row #ajm-cancel-cashier-edit{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important}
+}
+</style>
+
+
+<style id="ajm-cart-mobile-footer-recovery">
+/* Perbaikan layout final: panel pembayaran dapat digulir, tombol aksi selalu terlihat di bawah. */
+#cart-panel > div {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+#cart-panel .cart-items-list {
+  flex: 1 1 auto !important;
+  min-height: 56px !important;
+  overflow-y: auto !important;
+}
+#cart-panel .cart-payment-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  background: #fff !important;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important;
+  gap: 7px !important;
+}
+#cart-panel .cart-action-row {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  flex: 0 0 auto !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 50 !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom)) !important;
+  background: #fff !important;
+  border-top: 1px solid #e2e8f0 !important;
+  box-shadow: 0 -5px 12px rgba(15,23,42,.04) !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+}
+#cart-panel .cart-action-row #process-transaction-btn,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+#cart-panel .cart-action-row #process-transaction-btn { background:#059669 !important; }
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit { background:#e71942 !important; }
+#cart-panel .cart-action-row #process-transaction-btn > i,
+#cart-panel .cart-action-row #process-transaction-btn > svg,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit > i,
+#cart-panel .cart-action-row #ajm-cancel-cashier-edit > svg {
+  display:block !important;
+  width:16px !important;height:16px !important;
+  min-width:16px !important;min-height:16px !important;
+  flex:0 0 16px !important;
+}
+@media (max-width:700px) {
+  #cart-panel > div { height:90dvh !important; max-height:90dvh !important; }
+  #cart-panel .cart-payment-panel {
+    flex: 0 1 48% !important;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
+  }
+  #cart-panel .cart-action-row {
+    padding: 7px 4px calc(7px + env(safe-area-inset-bottom)) !important;
+  }
+}
+</style>
+
+<style id="ajm-hide-grand-total-banner">
+/* Sembunyikan hanya banner biru Total Pembayaran pada panel keranjang.
+   Perhitungan total dan nominal pembayaran tetap berjalan seperti semula. */
+#cart-panel .ajm-cart-grand-total-card {
+    display: none !important;
+}
+</style>
+
+<style id="ajm-edit-action-buttons-red-box-position">
+/* Mode edit: pindahkan dua tombol ke ruang bawah yang ditandai dan pipihkan. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 48px !important;
+    padding: 0 4px 8px !important;
+    position: relative !important;
+    bottom: auto !important;
+    top: auto !important;
+    background: #fff !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit {
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    border-radius: 11px !important;
+    padding: 0 8px !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+}
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #process-transaction-btn > i,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > svg,
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) #ajm-cancel-cashier-edit > i {
+    width: 15px !important;
+    height: 15px !important;
+    min-width: 15px !important;
+    min-height: 15px !important;
+    flex: 0 0 15px !important;
+}
+@media (max-width: 700px) {
+    #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+        margin-top: 48px !important;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+}
+</style>
+
+<style id="ajm-hide-tax-row-and-stray-newlines">
+/* Baris Biaya Admin/Pajak disembunyikan dari panel kasir; kalkulasi internal tetap ada. */
+#cart-panel .cart-payment-panel > div:has(#cart-tax-toggle) {
+    display: none !important;
+}
+/* Cegah teks backslash-n yatim tampil di area bawah aplikasi. */
+</style>
+
+<style id="ajm-password-eye-final-alignment">
+#login-screen .ajm-password-wrap {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+#login-screen .ajm-password-wrap > input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding-right: 52px !important;
+}
+#login-screen .ajm-password-toggle {
+  position: absolute !important;
+  right: 4px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #64748b !important;
+  z-index: 6 !important;
+}
+#login-screen .ajm-password-toggle svg {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+}
+</style>
+
+
+<style id="ajm-edit-summary-row-lowered-final">
+/* Mode edit: pindahkan panel jumlah/metode pembayaran ke bawah,
+   lalu rapatkan tombol SIMPAN/BATAL tepat di bawahnya. */
+#cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  gap: 10px !important;
+}
+#cart-panel .ajm-cart-summary-payment:has(+ .ajm-cart-grand-total-card) {
+  margin-bottom: 0 !important;
+}
+#cart-panel .cart-payment-panel:has(#ajm-cancel-cashier-edit) .ajm-cart-summary-payment {
+  margin-top: 34px !important;
+  margin-bottom: 0 !important;
+}
+@media (max-width: 700px) {
+  #cart-panel .cart-payment-panel:has(#ajm-cancel-cashier-edit) .ajm-cart-summary-payment {
+    margin-top: 30px !important;
+  }
+  #cart-panel .cart-action-row:has(#ajm-cancel-cashier-edit) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+}
+</style>
