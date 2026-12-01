@@ -5851,6 +5851,16 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             }
 
             qz.security.setCertificatePromise(function(resolve, reject) {
+                const desktopSigner = window.ajmQZSigner && window.ajmQZSigner.getCertificate;
+                if (typeof desktopSigner === 'function') {
+                    desktopSigner().then(certificate => {
+                        if (!certificate || !certificate.includes('-----BEGIN CERTIFICATE-----')) {
+                            throw new Error('Format sertifikat QZ Tray tidak valid.');
+                        }
+                        resolve(certificate);
+                    }).catch(reject);
+                    return;
+                }
                 fetch('http://127.0.0.1:18777/certificate', {
                     method: 'GET',
                     cache: 'no-store',
@@ -5868,6 +5878,17 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             qz.security.setSignatureAlgorithm('SHA512');
             qz.security.setSignaturePromise(function(toSign) {
                 return function(resolve, reject) {
+                    const desktopSigner = window.ajmQZSigner && window.ajmQZSigner.signRequest;
+                    if (typeof desktopSigner === 'function') {
+                        desktopSigner(toSign).then(signature => {
+                            const normalized = String(signature || '').trim();
+                            if (!/^[A-Za-z0-9+/]+=*$/.test(normalized)) {
+                                throw new Error('Respons tanda tangan dari signer lokal tidak valid.');
+                            }
+                            resolve(normalized);
+                        }).catch(reject);
+                        return;
+                    }
                     fetch('http://127.0.0.1:18777/sign', {
                         method: 'POST',
                         cache: 'no-store',
