@@ -90,15 +90,30 @@ ipcMain.handle('ajm:check-for-updates', async (event) => {
 });
 
 ipcMain.handle('ajm:bluetooth-connect', async () => {
-  const ports = (await SerialPort.list()).filter(p => /^COM\d+$/i.test(p.path));
-  if (!ports.length) throw new Error('Port COM Bluetooth tidak ditemukan. Pasangkan printer di Windows dan aktifkan Outgoing COM Port.');
+  const allPorts = (await SerialPort.list()).filter(p => /^COM\d+$/i.test(p.path));
+  const bluetoothPorts = allPorts.filter(p => {
+    const meta = [p.friendlyName, p.manufacturer, p.pnpId].filter(Boolean).join(' ');
+    return /bluetooth|bthenum|bthmodem|standard serial over bluetooth/i.test(meta);
+  });
+  const ports = bluetoothPorts.length ? bluetoothPorts : allPorts;
 
-  const labels = ports.map(p => p.path + ' — ' + (p.friendlyName || p.manufacturer || 'Perangkat serial'));
+  if (!ports.length) {
+    throw new Error('Windows belum menyediakan port serial Bluetooth. Pasangkan printer di Settings > Bluetooth & devices, lalu buat COM Port jenis Outgoing di More Bluetooth settings > COM Ports.');
+  }
+
+  const describe = p => {
+    const meta = [p.friendlyName, p.manufacturer].filter(Boolean).join(' / ');
+    const pnp = p.pnpId ? ' [' + p.pnpId + ']' : '';
+    return p.path + (meta ? ' — ' + meta : '') + pnp;
+  };
+  const labels = ports.map(describe);
   labels.push('Batal');
+
   const choice = await dialog.showMessageBox(mainWindow, {
     type: 'question',
-    title: 'Pilih Printer Bluetooth',
-    message: 'Pilih port COM Bluetooth printer yang sudah dipasangkan di Windows.',
+    title: 'Pilih Bluetooth Printer (Outgoing)',
+    message: 'Pilih COM Port Bluetooth jenis OUTGOING untuk printer. Jangan pilih Incoming. Jika muncul Access denied, port sedang dipakai aplikasi lain atau port yang dipilih bukan Outgoing.',
+    detail: 'Tutup aplikasi printer/serial lain sebelum menghubungkan.',
     buttons: labels,
     cancelId: labels.length - 1,
     defaultId: 0,
@@ -122,16 +137,13 @@ ipcMain.handle('ajm:bluetooth-connect', async () => {
     dataBits: 8,
     stopBits: 1,
     parity: 'none',
+    rtscts: false,
     autoOpen: false,
     highWaterMark: 4096
   });
 
   bluetoothLastError = null;
   bluetoothWriteQueue = Promise.resolve();
-
-  // A Windows virtual COM driver can emit asynchronous errors after an
-  // overlapped operation is aborted. Handle the event to protect Electron's
-  // main process from an uncaught EventEmitter exception.
   port.on('error', error => {
     bluetoothLastError = error;
     console.error('[AJM Bluetooth] Serial port error:', error);
@@ -141,14 +153,31 @@ ipcMain.handle('ajm:bluetooth-connect', async () => {
     if (bluetoothSerialPort === port) bluetoothSerialPort = null;
   });
 
-  await new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => reject(new Error('Waktu membuka ' + selected.path + ' habis. Pastikan printer tidak sedang dipakai aplikasi lain.')), 10000);
+  const openPort = () => new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('Waktu membuka ' + selected.path + ' habis.')), 12000);
     port.open(error => {
       clearTimeout(timeout);
       if (error) reject(error);
       else resolve();
     });
   });
+
+  try {
+    await openPort();
+  } catch (firstError) {
+    const message = String(firstError?.message || firstError);
+    try {
+      if (port.isOpen) await new Promise(resolve => port.close(() => resolve()));
+    } catch (_) {}
+    if (/access denied|拒绝访问|permission denied|busy|in use/i.test(message)) {
+      throw new Error(
+        'Windows menolak akses ke ' + selected.path + '. Ini biasanya karena port sedang dipakai aplikasi lain atau yang dipilih adalah COM Incoming. ' +
+        'Tutup aplikasi printer lain, lalu di Windows buka Settings > Bluetooth & devices > Devices > More Bluetooth settings > COM Ports. ' +
+        'Pastikan printer memiliki port Outgoing, lalu pilih port Outgoing itu di AJM.'
+      );
+    }
+    throw new Error('Gagal membuka ' + selected.path + ': ' + message);
+  }
 
   bluetoothSerialPort = port;
   return { path: selected.path, name: selected.friendlyName || selected.manufacturer || selected.path };
@@ -164,19 +193,13 @@ ipcMain.handle('ajm:bluetooth-write', async (_event, bytes) => {
   if (!data.length) return true;
   const port = bluetoothSerialPort;
 
-  // Queue writes so two print actions never overlap on the same COM handle.
-  // Do not call drain() for every write: some Windows Bluetooth SPP drivers
-  // report GetOverlappedResult: Operation aborted from the drain operation.
   const task = bluetoothWriteQueue.then(() => new Promise((resolve, reject) => {
     if (bluetoothSerialPort !== port || !port.isOpen) {
       reject(new Error('Koneksi Bluetooth terputus sebelum data dikirim.'));
       return;
     }
     try {
-      port.write(data, error => {
-        if (error) reject(error);
-        else resolve();
-      });
+      port.write(data, error => error ? reject(error) : resolve());
     } catch (error) {
       reject(error);
     }
@@ -191,7 +214,6 @@ ipcMain.handle('ajm:bluetooth-disconnect', async () => {
   const port = bluetoothSerialPort;
   bluetoothSerialPort = null;
   if (port?.isOpen) {
-    // Let queued writes finish before closing the COM port.
     await bluetoothWriteQueue.catch(() => {});
     await new Promise(resolve => {
       try { port.close(() => resolve()); }
