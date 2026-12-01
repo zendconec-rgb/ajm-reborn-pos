@@ -7,13 +7,12 @@ contextBridge.exposeInMainWorld('ajmDesktopPrinter', Object.freeze({
   disconnectBluetooth: () => ipcRenderer.invoke('ajm:bluetooth-disconnect')
 }));
 
-let backupInProgress = false;
-let backupRequestedAgain = false;
+let backupPromise = null;
 
-async function createLocalBackup() {
-  if (backupInProgress) { backupRequestedAgain = true; return; }
-  backupInProgress = true;
-  try {
+function createLocalBackup() {
+  // If a periodic backup is already writing, the shutdown request waits for it.
+  if (backupPromise) return backupPromise;
+  backupPromise = (async () => {
     const snapshot = {};
     for (let i = 0; i < window.localStorage.length; i++) {
       const key = window.localStorage.key(i);
@@ -22,13 +21,8 @@ async function createLocalBackup() {
     const result = await ipcRenderer.invoke('ajm:write-local-backup', JSON.stringify(snapshot));
     console.info('[AJM Backup] Backup saved:', result.filePath);
     return result;
-  } catch (error) {
-    console.error('[AJM Backup] Backup failed:', error);
-    throw error;
-  } finally {
-    backupInProgress = false;
-    if (backupRequestedAgain) { backupRequestedAgain = false; createLocalBackup().catch(() => {}); }
-  }
+  })();
+  return backupPromise.finally(() => { backupPromise = null; });
 }
 
 ipcRenderer.on('ajm:request-local-backup', async () => {
@@ -36,7 +30,11 @@ ipcRenderer.on('ajm:request-local-backup', async () => {
     const result = await createLocalBackup();
     ipcRenderer.send('ajm:local-backup-finished', result);
   } catch (error) {
-    ipcRenderer.send('ajm:local-backup-finished', { success: false, error: error && error.message ? error.message : String(error) });
+    console.error('[AJM Backup] Backup failed:', error);
+    ipcRenderer.send('ajm:local-backup-finished', {
+      success: false,
+      error: error && error.message ? error.message : String(error)
+    });
   }
 });
 
