@@ -7,6 +7,16 @@ contextBridge.exposeInMainWorld('ajmDesktopPrinter', Object.freeze({
   disconnectBluetooth: () => ipcRenderer.invoke('ajm:bluetooth-disconnect')
 }));
 
+contextBridge.exposeInMainWorld('ajmDesktopUpdater', Object.freeze({
+  checkForUpdates: () => ipcRenderer.invoke('ajm:check-for-updates'),
+  onStatus: callback => {
+    if (typeof callback !== 'function') return () => {};
+    const listener = (_event, status) => callback(status);
+    ipcRenderer.on('ajm:update-status', listener);
+    return () => ipcRenderer.removeListener('ajm:update-status', listener);
+  }
+}));
+
 let backupPromise = null;
 
 function createLocalBackup() {
