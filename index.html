@@ -5681,7 +5681,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 pillEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-800 self-start sm:self-auto';
             } else if (pType === 'bluetooth') {
                 if (isBtConnected) {
-                    const btName = isSppConnected ? 'Bluetooth SPP (COM)' : (btPrinterDevice?.name || 'Thermal Printer BT');
+                    const btName = isSppConnected ? (sppPrinterPort.name || ('Bluetooth SPP ' + sppPrinterPort.path)) : (btPrinterDevice?.name || 'Thermal Printer BT');
                     nameLbl.textContent = `Terhubung Bluetooth: ${btName} (${settings.paperSize})`;
                     hintLbl.textContent = isSppConnected ? 'Terhubung melalui Bluetooth Classic SPP pada port COM Windows. Siap mengirim ESC/POS langsung.' : 'Terhubung via BLE/GATT. Cetak ESC/POS langsung jika printer mendukung karakteristik tulis.';
                     pillEl.textContent = `BT: ${btName}`;
@@ -5717,37 +5717,42 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         }
 
         async function connectWindowsBluetoothSPP() {
-            if (!('serial' in navigator) || !navigator.serial?.requestPort) {
-                showToast('Bluetooth SPP membutuhkan Chrome/Edge terbaru dan Web Serial. Pasangkan printer di Windows lalu coba lagi.', 'warning');
+            // Native Electron bridge: open paired Windows Bluetooth Classic SPP COM port.
+            if (!window.ajmDesktopPrinter?.connectBluetooth) {
+                showToast('Layanan Bluetooth Windows tidak tersedia. Tutup dan buka ulang aplikasi desktop AJM.', 'warning');
                 return false;
             }
             try {
-                // Windows exposes a paired Bluetooth Classic SPP printer as a virtual COM port.
-                const port = await navigator.serial.requestPort();
-                await port.open({ baudRate: 9600, dataBits: 8, stopBits: 1, parity: 'none', flowControl: 'none' });
-                sppPrinterPort = port;
-                if (port.addEventListener) {
-                    port.addEventListener('disconnect', () => {
-                        if (sppPrinterPort === port) sppPrinterPort = null;
-                        renderPrinterSettingsUI();
-                        updateHardwareBadgesUI();
-                    });
-                }
+                const selected = await window.ajmDesktopPrinter.connectBluetooth();
+                if (!selected) return false;
+                const nativePort = {
+                    path: selected.path,
+                    name: selected.name,
+                    writable: {
+                        getWriter() {
+                            return {
+                                write: bytes => window.ajmDesktopPrinter.writeBluetooth(bytes),
+                                releaseLock() {}
+                            };
+                        }
+                    },
+                    async close() {
+                        await window.ajmDesktopPrinter.disconnectBluetooth();
+                    }
+                };
+                sppPrinterPort = nativePort;
                 renderPrinterSettingsUI();
                 updateHardwareBadgesUI();
-                showToast('Bluetooth Classic SPP terhubung melalui port COM Windows.');
+                showToast('Printer Bluetooth terhubung melalui ' + selected.path + ' (' + selected.name + ').');
                 return true;
             } catch (err) {
                 console.warn('Koneksi Bluetooth SPP Windows gagal:', err);
-                const msg = err?.name === 'NotFoundError' ? 'Port COM printer tidak dipilih.' :
-                    err?.name === 'SecurityError' ? 'Akses Serial ditolak. Buka AJM melalui HTTPS atau localhost.' :
-                    (err?.message || 'Periksa pairing Bluetooth dan port COM printer.');
-                showToast('Gagal menghubungkan Bluetooth SPP: ' + msg, 'warning');
+                showToast('Gagal menghubungkan Bluetooth: ' + (err?.message || 'Periksa pairing dan port COM printer.'), 'warning');
                 return false;
             }
         }
 
-        async function connectBluetoothPrinter() {
+                async function connectBluetoothPrinter() {
             // Windows Classic SPP uses a virtual COM port, not Web Bluetooth BLE.
             if (isWindowsDesktopForQZ()) {
                 await connectWindowsBluetoothSPP();
