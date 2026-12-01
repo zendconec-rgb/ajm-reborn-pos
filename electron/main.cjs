@@ -39,6 +39,33 @@ ipcMain.handle('ajm:write-local-backup', async (event, rawSnapshot) => {
   const dailyPath = path.join(backupDir, 'AJM-Backup-' + day + '.json');
   await writeAtomic(latestPath);
   await writeAtomic(dailyPath);
+
+  // Retain today's archive and the previous 29 calendar days (30 daily files max).
+  // The latest backup is kept separately and is never removed by this cleanup.
+  const retentionCutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  retentionCutoff.setDate(retentionCutoff.getDate() - 29);
+  const cutoffDay = [
+    retentionCutoff.getFullYear(),
+    String(retentionCutoff.getMonth() + 1).padStart(2, '0'),
+    String(retentionCutoff.getDate()).padStart(2, '0')
+  ].join('-');
+  try {
+    const entries = await fs.promises.readdir(backupDir, { withFileTypes: true });
+    const expiredDailyBackups = entries.filter(entry => {
+      if (!entry.isFile()) return false;
+      const match = /^AJM-Backup-(\\d{4}-\\d{2}-\\d{2})\\.json$/.exec(entry.name);
+      return Boolean(match && match[1] < cutoffDay);
+    });
+    await Promise.all(expiredDailyBackups.map(entry =>
+      fs.promises.unlink(path.join(backupDir, entry.name)).catch(error => {
+        if (error.code !== 'ENOENT') console.warn('[AJM Backup] Could not remove expired archive:', entry.name, error);
+      })
+    ));
+  } catch (error) {
+    // Cleanup must never prevent a successful new backup.
+    console.warn('[AJM Backup] Retention cleanup failed:', error);
+  }
+
   return { success: true, filePath: latestPath, dailyPath, createdAt: backup.createdAt };
 });
 
