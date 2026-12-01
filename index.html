@@ -3615,13 +3615,21 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                             </div>
                         </button>
 
-                        <button data-admin-only-reset onclick="confirmResetDemo()" class="sm:col-span-2 p-3 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl text-left flex items-center gap-3 transition">
+                        <button data-admin-only-reset onclick="confirmResetDemo()" class="p-3 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl text-left flex items-center gap-3 transition">
                             <i data-lucide="rotate-ccw" class="w-5 h-5 text-rose-600 shrink-0"></i>
                             <div>
                                 <p class="font-bold text-xs text-rose-800">Reset Data Demo Awal</p>
                                 <p class="text-[10px] text-rose-600">Kembalikan data contoh awal bengkel motor AJM Reborn</p>
                             </div>
                         </button>
+
+                        <div class="min-w-0 rounded-xl border border-blue-200 bg-blue-50 p-3 flex flex-col justify-center gap-2">
+                            <button id="ajm-check-updates-btn" type="button" onclick="checkForAppUpdates()" class="w-full p-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                <span>Periksa Update</span>
+                            </button>
+                            <p id="ajm-update-status" role="status" aria-live="polite" class="text-[10px] leading-relaxed text-blue-800">Periksa ketersediaan versi terbaru AJM Reborn POS</p>
+                        </div>
                     </div>
                 </div>
 
@@ -12223,6 +12231,53 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             const csvString = '\uFEFF' + rows.map(r => r.map(escapeCsvValue).join(';')).join('\r\n');
             downloadXlsx(rows, `laporan_keuangan_ajm_reborn_${activeReportPeriod || 'all'}_${new Date().toISOString().slice(0, 10)}.xlsx`, 'Laporan Keuangan');
             showToast('Laporan keuangan (Excel) berhasil diunduh!');
+        }
+
+        function setAppUpdateStatus(message, tone = 'info') {
+            const status = document.getElementById('ajm-update-status');
+            if (!status) return;
+            status.textContent = message;
+            status.className = 'text-[10px] leading-relaxed ' + (tone === 'success' ? 'text-emerald-700' : tone === 'error' ? 'text-rose-700' : 'text-blue-800');
+        }
+
+        async function checkForAppUpdates() {
+            const button = document.getElementById('ajm-check-updates-btn');
+            const label = button?.querySelector('span');
+            if (!window.ajmDesktopUpdater || typeof window.ajmDesktopUpdater.checkForUpdates !== 'function') {
+                setAppUpdateStatus('Fitur pemeriksaan update hanya tersedia di aplikasi Windows Installer.', 'error');
+                return;
+            }
+            if (button) button.disabled = true;
+            if (label) label.textContent = 'Memeriksa...';
+            setAppUpdateStatus('Sedang memeriksa versi terbaru...', 'info');
+            try {
+                const result = await window.ajmDesktopUpdater.checkForUpdates();
+                if (!result || result.supported === false) {
+                    setAppUpdateStatus(result?.message || 'Pemeriksaan update tidak tersedia pada versi ini.', 'error');
+                } else if (result.error) {
+                    setAppUpdateStatus('Gagal memeriksa update: ' + result.error, 'error');
+                } else if (result.updateAvailable && result.version) {
+                    setAppUpdateStatus('Update versi ' + result.version + ' tersedia. Aplikasi akan mengunduhnya otomatis di latar belakang.', 'success');
+                } else {
+                    setAppUpdateStatus('Aplikasi sudah menggunakan versi terbaru (' + (result.currentVersion || 'terpasang') + ').', 'success');
+                }
+            } catch (error) {
+                setAppUpdateStatus('Tidak dapat memeriksa update. Periksa koneksi internet.', 'error');
+            } finally {
+                if (button) button.disabled = false;
+                if (label) label.textContent = 'Periksa Update';
+            }
+        }
+
+        if (window.ajmDesktopUpdater && typeof window.ajmDesktopUpdater.onStatus === 'function') {
+            window.ajmDesktopUpdater.onStatus(update => {
+                if (!update) return;
+                if (update.state === 'checking') setAppUpdateStatus('Sedang memeriksa versi terbaru...', 'info');
+                else if (update.state === 'available') setAppUpdateStatus('Update versi ' + update.version + ' tersedia. Sedang diunduh otomatis...', 'success');
+                else if (update.state === 'downloading') setAppUpdateStatus('Mengunduh update terbaru: ' + update.percent + '%', 'success');
+                else if (update.state === 'downloaded') setAppUpdateStatus('Update versi ' + update.version + ' sudah siap dipasang. Pilih Pasang & Restart pada pemberitahuan.', 'success');
+                else if (update.state === 'current') setAppUpdateStatus('Aplikasi sudah versi terbaru (' + (update.currentVersion || '') + ').', 'success');
+            });
         }
 
         function confirmResetDemo() {
