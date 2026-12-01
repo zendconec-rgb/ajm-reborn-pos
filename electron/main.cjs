@@ -142,6 +142,66 @@ ipcMain.handle('ajm:check-for-updates', async (event) => {
   }
 });
 
+function escapeDialogHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+function showCompactBluetoothPortPicker(owner, ports) {
+  return new Promise(resolve => {
+    const rows = ports.map((port, index) => {
+      const name = [port.friendlyName, port.manufacturer].filter(Boolean).join(' · ');
+      const hardware = port.pnpId || '';
+      return '<button class="port" type="button" data-index="' + index + '" title="' + escapeDialogHtml([name, hardware].filter(Boolean).join(' — ')) + '">' +
+        '<span class="radio"><i></i></span><span class="port-copy"><strong>' + escapeDialogHtml(port.path) + '</strong>' +
+        '<small>' + escapeDialogHtml(name || 'Bluetooth Serial Port') + (hardware ? ' · ' + escapeDialogHtml(hardware) : '') + '</small></span>' +
+        '<span class="port-tag">SERIAL</span></button>';
+    }).join('');
+    const height = Math.min(540, 260 + ports.length * 58);
+    const html = '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \\'none\\'; style-src \\'unsafe-inline\\'; script-src \\'unsafe-inline\\';"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilih Printer Bluetooth</title>' +
+'<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Segoe UI,Arial,sans-serif;background:#f4f7fb;color:#17243a}.shell{height:100%;display:flex;flex-direction:column;background:#f7f9fc}.top{height:62px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;background:linear-gradient(110deg,#123d78,#1762b5);color:white;-webkit-app-region:drag}.mark{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:18px}.heading{flex:1;min-width:0}.heading b{display:block;font-size:14px;font-weight:700}.heading small{display:block;margin-top:3px;font-size:11px;color:#d8e8ff}.close{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#eaf3ff;font-size:21px;cursor:pointer;-webkit-app-region:no-drag}.close:hover{background:rgba(255,255,255,.15)}.content{padding:15px 18px 10px;flex:1;min-height:0;overflow:auto}.notice{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #dce8f7;background:#edf5ff;border-radius:11px;color:#35516f;font-size:11px;line-height:1.5;margin-bottom:12px}.info{width:19px;height:19px;flex:none;border-radius:50%;background:#2876d2;color:white;font-size:12px;font-weight:700;display:grid;place-items:center}.list{display:flex;flex-direction:column;gap:7px}.port{width:100%;min-height:53px;display:flex;align-items:center;gap:11px;padding:8px 11px;text-align:left;border:1px solid #e0e7f0;border-radius:10px;background:#fff;color:#1d2b42;cursor:pointer;transition:border-color .12s,background .12s,box-shadow .12s}.port:hover{border-color:#8ab8ec;background:#fafdff}.port.selected{border:1.5px solid #2684dc;background:#eff7ff;box-shadow:0 0 0 2px rgba(38,132,220,.08)}.radio{width:16px;height:16px;flex:none;border:1.5px solid #9aa9bc;border-radius:50%;display:grid;place-items:center}.selected .radio{border-color:#1672cb}.radio i{width:8px;height:8px;border-radius:50%;background:transparent}.selected .radio i{background:#1672cb}.port-copy{flex:1;min-width:0}.port-copy strong{display:block;font-size:13px;font-weight:700;color:#18375e}.port-copy small{display:block;margin-top:3px;font-size:10px;color:#718096;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.port-tag{font-size:9px;font-weight:700;letter-spacing:.06em;color:#64809f;background:#eef3f8;padding:4px 6px;border-radius:5px}.bottom{height:65px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-top:1px solid #e4eaf1;background:#fff}.hint{font-size:10px;color:#8290a2}.actions{display:flex;gap:8px}.btn{height:34px;padding:0 15px;border:1px solid #d7e0eb;border-radius:8px;background:#fff;color:#526176;font-size:11px;font-weight:600;cursor:pointer}.btn.primary{border-color:#1769bd;background:#1769bd;color:white;box-shadow:0 2px 5px rgba(23,105,189,.18)}.btn.primary:disabled{opacity:.45;cursor:not-allowed}</style></head><body>' +
+'<div class="shell"><header class="top"><div class="mark">ᛒ</div><div class="heading"><b>Pilih Printer Bluetooth</b><small>Windows · Serial Port (COM)</small></div><button class="close" id="close" aria-label="Tutup">×</button></header>' +
+'<main class="content"><div class="notice"><span class="info">i</span><span>Pilih port Bluetooth jenis <b>OUTGOING</b> untuk printer. Jangan pilih Incoming. Jika gagal terhubung, tutup aplikasi printer atau serial lain yang sedang memakai port.</span></div><div class="list">' + rows + '</div></main>' +
+'<footer class="bottom"><span class="hint">Pilih port yang sesuai dengan printer Anda</span><div class="actions"><button class="btn" id="cancel">Batal</button><button class="btn primary" id="connect" disabled>Hubungkan</button></div></footer></div>' +
+'<script>let selected=-1;const items=[...document.querySelectorAll(".port")];const connect=document.getElementById("connect");function choose(i){selected=i;items.forEach((el,n)=>el.classList.toggle("selected",n===i));connect.disabled=i<0;connect.textContent=i<0?"Hubungkan":"Hubungkan ke "+items[i].querySelector("strong").textContent}items.forEach((el,i)=>el.addEventListener("click",()=>choose(i)));function finish(value){location.hash=value===null?"cancel":"select:"+value}connect.addEventListener("click",()=>{if(selected>=0)finish(selected)});document.getElementById("cancel").addEventListener("click",()=>finish(null));document.getElementById("close").addEventListener("click",()=>finish(null));document.addEventListener("keydown",e=>{if(e.key==="Escape")finish(null);if(e.key==="Enter"&&selected>=0)finish(selected)});if(items.length)choose(0);</script></body></html>';
+    const picker = new BrowserWindow({
+      width: 680, height, minWidth: 520, maxWidth: 760,
+      minHeight: 250, maxHeight: 540, resizable: false,
+      minimizable: false, maximizable: false, show: false,
+      frame: false, modal: Boolean(owner && !owner.isDestroyed()),
+      parent: owner && !owner.isDestroyed() ? owner : undefined,
+      backgroundColor: '#f7f9fc', title: 'Pilih Printer Bluetooth',
+      webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
+    });
+    let settled = false;
+    const finish = value => {
+      if (settled) return;
+      settled = true;
+      if (!picker.isDestroyed()) picker.close();
+      resolve(value);
+    };
+    picker.on('closed', () => {
+      if (!settled) { settled = true; resolve(null); }
+    });
+    picker.webContents.on('did-navigate-in-page', (_event, url) => {
+      try {
+        const hash = new URL(url).hash;
+        if (hash === '#cancel') finish(null);
+        else if (hash.startsWith('#select:')) {
+          const index = Number(hash.slice(8));
+          finish(Number.isInteger(index) && index >= 0 && index < ports.length ? index : null);
+        }
+      } catch (_) {}
+    });
+    picker.once('ready-to-show', () => picker.show());
+    picker.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html)).catch(error => {
+      console.error('[AJM Bluetooth] Could not open port picker:', error);
+      finish(null);
+    });
+  });
+}
+
 ipcMain.handle('ajm:bluetooth-connect', async () => {
   const allPorts = (await SerialPort.list()).filter(p => /^COM\d+$/i.test(p.path));
   const bluetoothPorts = allPorts.filter(p => {
@@ -159,20 +219,8 @@ ipcMain.handle('ajm:bluetooth-connect', async () => {
     const pnp = p.pnpId ? ' [' + p.pnpId + ']' : '';
     return p.path + (meta ? ' — ' + meta : '') + pnp;
   };
-  const labels = ports.map(describe);
-  labels.push('Batal');
-
-  const choice = await dialog.showMessageBox(mainWindow, {
-    type: 'question',
-    title: 'Pilih Bluetooth Printer (Outgoing)',
-    message: 'Pilih COM Port Bluetooth jenis OUTGOING untuk printer. Jangan pilih Incoming. Jika muncul Access denied, port sedang dipakai aplikasi lain atau port yang dipilih bukan Outgoing.',
-    detail: 'Tutup aplikasi printer/serial lain sebelum menghubungkan.',
-    buttons: labels,
-    cancelId: labels.length - 1,
-    defaultId: 0,
-    noLink: true
-  });
-  if (choice.response >= ports.length) return null;
+  const selectedIndex = await showCompactBluetoothPortPicker(mainWindow, ports);
+  if (selectedIndex === null || selectedIndex === undefined) return null;
 
   if (bluetoothSerialPort?.isOpen) {
     const previousPort = bluetoothSerialPort;
@@ -183,7 +231,7 @@ ipcMain.handle('ajm:bluetooth-connect', async () => {
     });
   }
 
-  const selected = ports[choice.response];
+  const selected = ports[selectedIndex];
   const port = new SerialPort({
     path: selected.path,
     baudRate: 9600,
