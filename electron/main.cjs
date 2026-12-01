@@ -15,6 +15,8 @@ let appOrigin = '';
 let updateCheckTimer = null;
 let updatePromptOpen = false;
 let bluetoothSerialPort = null;
+let bluetoothWriteQueue = Promise.resolve();
+let bluetoothLastError = null;
 let backupCloseInProgress = false;
 let allowWindowClose = false;
 
@@ -90,27 +92,113 @@ ipcMain.handle('ajm:check-for-updates', async (event) => {
 ipcMain.handle('ajm:bluetooth-connect', async () => {
   const ports = (await SerialPort.list()).filter(p => /^COM\d+$/i.test(p.path));
   if (!ports.length) throw new Error('Port COM Bluetooth tidak ditemukan. Pasangkan printer di Windows dan aktifkan Outgoing COM Port.');
-  const labels = ports.map(p => `${p.path} — ${p.friendlyName || p.manufacturer || 'Perangkat serial'}`);
+
+  const labels = ports.map(p => p.path + ' — ' + (p.friendlyName || p.manufacturer || 'Perangkat serial'));
   labels.push('Batal');
-  const choice = await dialog.showMessageBox(mainWindow, { type: 'question', title: 'Pilih Printer Bluetooth', message: 'Pilih port COM Bluetooth printer yang sudah dipasangkan di Windows.', buttons: labels, cancelId: labels.length - 1, defaultId: 0, noLink: true });
+  const choice = await dialog.showMessageBox(mainWindow, {
+    type: 'question',
+    title: 'Pilih Printer Bluetooth',
+    message: 'Pilih port COM Bluetooth printer yang sudah dipasangkan di Windows.',
+    buttons: labels,
+    cancelId: labels.length - 1,
+    defaultId: 0,
+    noLink: true
+  });
   if (choice.response >= ports.length) return null;
-  if (bluetoothSerialPort?.isOpen) await new Promise(resolve => bluetoothSerialPort.close(() => resolve()));
+
+  if (bluetoothSerialPort?.isOpen) {
+    const previousPort = bluetoothSerialPort;
+    bluetoothSerialPort = null;
+    await new Promise(resolve => {
+      try { previousPort.close(() => resolve()); }
+      catch (error) { console.warn('[AJM Bluetooth] Close previous port:', error); resolve(); }
+    });
+  }
+
   const selected = ports[choice.response];
-  const port = new SerialPort({ path: selected.path, baudRate: 9600, dataBits: 8, stopBits: 1, parity: 'none', autoOpen: false });
-  await new Promise((resolve, reject) => port.open(err => err ? reject(err) : resolve()));
+  const port = new SerialPort({
+    path: selected.path,
+    baudRate: 9600,
+    dataBits: 8,
+    stopBits: 1,
+    parity: 'none',
+    autoOpen: false,
+    highWaterMark: 4096
+  });
+
+  bluetoothLastError = null;
+  bluetoothWriteQueue = Promise.resolve();
+
+  // A Windows virtual COM driver can emit asynchronous errors after an
+  // overlapped operation is aborted. Handle the event to protect Electron's
+  // main process from an uncaught EventEmitter exception.
+  port.on('error', error => {
+    bluetoothLastError = error;
+    console.error('[AJM Bluetooth] Serial port error:', error);
+    if (bluetoothSerialPort === port && !port.isOpen) bluetoothSerialPort = null;
+  });
+  port.on('close', () => {
+    if (bluetoothSerialPort === port) bluetoothSerialPort = null;
+  });
+
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('Waktu membuka ' + selected.path + ' habis. Pastikan printer tidak sedang dipakai aplikasi lain.')), 10000);
+    port.open(error => {
+      clearTimeout(timeout);
+      if (error) reject(error);
+      else resolve();
+    });
+  });
+
   bluetoothSerialPort = port;
-  port.on('close', () => { if (bluetoothSerialPort === port) bluetoothSerialPort = null; });
   return { path: selected.path, name: selected.friendlyName || selected.manufacturer || selected.path };
 });
+
 ipcMain.handle('ajm:bluetooth-write', async (_event, bytes) => {
   if (!bluetoothSerialPort?.isOpen) throw new Error('Printer Bluetooth belum terhubung.');
+  if (!Array.isArray(bytes) && !Buffer.isBuffer(bytes) && !(bytes instanceof Uint8Array)) {
+    throw new Error('Data cetak Bluetooth tidak valid.');
+  }
+
   const data = Buffer.from(bytes);
-  await new Promise((resolve, reject) => bluetoothSerialPort.write(data, err => err ? reject(err) : bluetoothSerialPort.drain(drainErr => drainErr ? reject(drainErr) : resolve())));
+  if (!data.length) return true;
+  const port = bluetoothSerialPort;
+
+  // Queue writes so two print actions never overlap on the same COM handle.
+  // Do not call drain() for every write: some Windows Bluetooth SPP drivers
+  // report GetOverlappedResult: Operation aborted from the drain operation.
+  const task = bluetoothWriteQueue.then(() => new Promise((resolve, reject) => {
+    if (bluetoothSerialPort !== port || !port.isOpen) {
+      reject(new Error('Koneksi Bluetooth terputus sebelum data dikirim.'));
+      return;
+    }
+    try {
+      port.write(data, error => {
+        if (error) reject(error);
+        else resolve();
+      });
+    } catch (error) {
+      reject(error);
+    }
+  }));
+
+  bluetoothWriteQueue = task.catch(() => {});
+  await task;
   return true;
 });
+
 ipcMain.handle('ajm:bluetooth-disconnect', async () => {
-  if (bluetoothSerialPort?.isOpen) await new Promise((resolve, reject) => bluetoothSerialPort.close(err => err ? reject(err) : resolve()));
+  const port = bluetoothSerialPort;
   bluetoothSerialPort = null;
+  if (port?.isOpen) {
+    // Let queued writes finish before closing the COM port.
+    await bluetoothWriteQueue.catch(() => {});
+    await new Promise(resolve => {
+      try { port.close(() => resolve()); }
+      catch (error) { console.warn('[AJM Bluetooth] Close error:', error); resolve(); }
+    });
+  }
+  bluetoothLastError = null;
   return true;
 });
 
