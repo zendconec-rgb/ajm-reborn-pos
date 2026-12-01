@@ -18,41 +18,28 @@ let bluetoothSerialPort = null;
 let backupCloseInProgress = false;
 let allowWindowClose = false;
 
-// Save the complete renderer localStorage snapshot into a dated JSON file.
-// This runs independently of Supabase, so offline cashier data is included.
+// Save periodic and shutdown snapshots outside the Electron profile.
 ipcMain.handle('ajm:write-local-backup', async (event, rawSnapshot) => {
-  if (!event.sender || !mainWindow || event.sender.id !== mainWindow.webContents.id) {
-    throw new Error('Permintaan backup tidak valid.');
-  }
-  if (typeof rawSnapshot !== 'string' || rawSnapshot.length > 100 * 1024 * 1024) {
-    throw new Error('Data backup tidak valid atau terlalu besar.');
-  }
+  if (!event.sender || !mainWindow || event.sender.id !== mainWindow.webContents.id) throw new Error('Permintaan backup tidak valid.');
+  if (typeof rawSnapshot !== 'string' || rawSnapshot.length > 100 * 1024 * 1024) throw new Error('Data backup tidak valid atau terlalu besar.');
   const data = JSON.parse(rawSnapshot);
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    throw new Error('Format data backup tidak valid.');
-  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Format data backup tidak valid.');
   const backupDir = path.join(app.getPath('documents'), 'AJM Reborn POS', 'Backup');
   await fs.promises.mkdir(backupDir, { recursive: true });
   const now = new Date();
-  const stamp = [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, '0'),
-    String(now.getDate()).padStart(2, '0')
-  ].join('-') + '_' + [
-    String(now.getHours()).padStart(2, '0'),
-    String(now.getMinutes()).padStart(2, '0'),
-    String(now.getSeconds()).padStart(2, '0')
-  ].join('-');
-  const filePath = path.join(backupDir, 'AJM-Backup-' + stamp + '.json');
-  const backup = {
-    application: 'AJM Reborn POS',
-    backupVersion: 1,
-    createdAt: now.toISOString(),
-    source: 'localStorage',
-    data
+  const day = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+  const backup = { application: 'AJM Reborn POS', backupVersion: 2, createdAt: now.toISOString(), source: 'localStorage', data };
+  const json = JSON.stringify(backup, null, 2);
+  const writeAtomic = async target => {
+    const temp = target + '.tmp-' + process.pid;
+    await fs.promises.writeFile(temp, json, { encoding: 'utf8' });
+    await fs.promises.rename(temp, target);
   };
-  await fs.promises.writeFile(filePath, JSON.stringify(backup, null, 2), { encoding: 'utf8', flag: 'wx' });
-  return { success: true, filePath };
+  const latestPath = path.join(backupDir, 'AJM-Backup-Terbaru.json');
+  const dailyPath = path.join(backupDir, 'AJM-Backup-' + day + '.json');
+  await writeAtomic(latestPath);
+  await writeAtomic(dailyPath);
+  return { success: true, filePath: latestPath, dailyPath, createdAt: backup.createdAt };
 });
 
 ipcMain.handle('ajm:bluetooth-connect', async () => {
@@ -315,49 +302,32 @@ async function createWindow() {
     if (backupCloseInProgress) return;
     backupCloseInProgress = true;
     const win = mainWindow;
+    let completed = false;
     const finishClose = () => {
+      if (completed) return;
+      completed = true;
       allowWindowClose = true;
       if (win && !win.isDestroyed()) win.close();
     };
-    const timeout = setTimeout(async () => {
+    const timeout = setTimeout(() => {
+      console.warn('[AJM Backup] Final backup timed out; closing with latest periodic backup.');
       ipcMain.removeListener('ajm:local-backup-finished', onFinished);
-      const choice = await dialog.showMessageBox(win, {
-        type: 'warning',
-        title: 'Backup AJM Reborn POS',
-        message: 'Backup otomatis belum selesai.',
-        detail: 'Data lokal tetap berada di penyimpanan aplikasi. Anda dapat mencoba backup lagi atau menutup aplikasi tanpa membuat backup baru.',
-        buttons: ['Coba Lagi', 'Tutup Tanpa Backup', 'Batal'],
-        defaultId: 0,
-        cancelId: 2,
-        noLink: true
-      });
-      backupCloseInProgress = false;
-      if (choice.response === 0) win.close();
-      else if (choice.response === 1) finishClose();
-    }, 15000);
-    const onFinished = async (_event, result) => {
+      finishClose();
+    }, 8000);
+    const onFinished = (_event, result) => {
       clearTimeout(timeout);
-      if (result && result.success) {
-        console.info('[AJM Backup] Backup tersimpan:', result.filePath);
-        finishClose();
-        return;
-      }
-      const choice = await dialog.showMessageBox(win, {
-        type: 'warning',
-        title: 'Backup AJM Reborn POS gagal',
-        message: 'Backup otomatis gagal dibuat.',
-        detail: (result && result.error) || 'Periksa ruang penyimpanan dan izin folder Dokumen.',
-        buttons: ['Coba Lagi', 'Tutup Tanpa Backup', 'Batal'],
-        defaultId: 0,
-        cancelId: 2,
-        noLink: true
-      });
-      backupCloseInProgress = false;
-      if (choice.response === 0) win.close();
-      else if (choice.response === 1) finishClose();
+      if (result && result.success) console.info('[AJM Backup] Final backup saved:', result.filePath);
+      else console.error('[AJM Backup] Final backup failed:', result && result.error);
+      finishClose();
     };
     ipcMain.once('ajm:local-backup-finished', onFinished);
-    win.webContents.send('ajm:request-local-backup');
+    try { win.webContents.send('ajm:request-local-backup'); }
+    catch (error) {
+      clearTimeout(timeout);
+      ipcMain.removeListener('ajm:local-backup-finished', onFinished);
+      console.error('[AJM Backup] Could not request final snapshot:', error);
+      finishClose();
+    }
   });
   mainWindow.on('closed', () => { mainWindow = null; });
   await mainWindow.loadURL(startUrl);
