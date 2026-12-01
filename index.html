@@ -5677,7 +5677,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             const isSppConnected = Boolean(sppPrinterPort && sppPrinterPort.writable);
             const isQZConnected = Boolean(isWindowsDesktopForQZ() && qzTrayConnected && qzPrinterName && qzPrinterHardwareOnline);
             const isBtConnected = isWindowsDesktopForQZ()
-                ? (isQZConnected && settings.printerConnectionType === 'bluetooth')
+                ? ((isSppConnected) || (isQZConnected && settings.printerConnectionType === 'bluetooth'))
                 : (isBleConnected || isSppConnected);
             const isUsbConnected = Boolean((isWindowsDesktopForQZ() && isQZConnected && settings.printerConnectionType === 'usb') || (usbPrinterDevice && usbPrinterDevice.opened));
 
@@ -5764,10 +5764,11 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         }
 
                 async function connectBluetoothPrinter() {
-            // Windows desktop uses the same QZ Tray + installed Windows printer
-            // driver route as the web desktop. No direct COM-port opening here.
+            // Windows Bluetooth Classic SPP printers expose an OUTGOING virtual COM port.
+            // Send ESC/POS bytes to that port directly; QZ Tray is retained for USB /
+            // Windows-spooler printers, but is not the Bluetooth SPP transport itself.
             if (isWindowsDesktopForQZ()) {
-                await connectQZTrayPrinter('bluetooth');
+                await connectWindowsBluetoothSPP();
                 return;
             }
             // Android BLE/GATT path.
