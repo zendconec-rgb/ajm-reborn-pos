@@ -53,7 +53,7 @@ ipcMain.handle('ajm:write-local-backup', async (event, rawSnapshot) => {
     const entries = await fs.promises.readdir(backupDir, { withFileTypes: true });
     const expiredDailyBackups = entries.filter(entry => {
       if (!entry.isFile()) return false;
-      const match = /^AJM-Backup-(\\d{4}-\\d{2}-\\d{2})\\.json$/.exec(entry.name);
+      const match = /^AJM-Backup-(\d{4}-\d{2}-\d{2})\.json$/.exec(entry.name);
       return Boolean(match && match[1] < cutoffDay);
     });
     await Promise.all(expiredDailyBackups.map(entry =>
