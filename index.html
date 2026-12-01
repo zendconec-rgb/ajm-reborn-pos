@@ -3096,7 +3096,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                                 <span class="text-[10px] font-bold text-slate-400">ESC/POS</span>
                             </div>
                             <p class="font-extrabold text-xs text-slate-800">Bluetooth Thermal</p>
-                            <p class="text-[10px] text-slate-500 mt-0.5">Windows: Bluetooth Classic SPP melalui port COM. Android: printer BLE atau RawBT untuk SPP.</p>
+                            <p class="text-[10px] text-slate-500 mt-0.5">Windows: Bluetooth melalui driver printer Windows + QZ Tray. Android: printer BLE atau RawBT untuk SPP.</p>
                         </button>
 
                         <button type="button" onclick="selectPrinterConnectionType('usb')" data-printer-type="usb" class="printer-type-card p-3 rounded-2xl border text-left transition bg-slate-50 border-slate-200 hover:border-royal-300">
@@ -4576,6 +4576,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         let sppPrinterPort = null;
         let qzTrayConnected = false;
         let qzPrinterName = localStorage.getItem("ajm_qz_printer_name") || "";
+        let qzPrinterConnectionType = localStorage.getItem("ajm_qz_printer_connection_type") || "usb";
         let qzConnectPromise = null;
         let qzPrinterHardwareOnline = false;
         let qzAutoConnectBusy = false;
@@ -5674,9 +5675,11 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 
             const isBleConnected = Boolean(btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected);
             const isSppConnected = Boolean(sppPrinterPort && sppPrinterPort.writable);
-            const isBtConnected = isBleConnected || isSppConnected;
             const isQZConnected = Boolean(isWindowsDesktopForQZ() && qzTrayConnected && qzPrinterName && qzPrinterHardwareOnline);
-            const isUsbConnected = Boolean((isWindowsDesktopForQZ() && isQZConnected) || (usbPrinterDevice && usbPrinterDevice.opened));
+            const isBtConnected = isWindowsDesktopForQZ()
+                ? (isQZConnected && settings.printerConnectionType === 'bluetooth')
+                : (isBleConnected || isSppConnected);
+            const isUsbConnected = Boolean((isWindowsDesktopForQZ() && isQZConnected && settings.printerConnectionType === 'usb') || (usbPrinterDevice && usbPrinterDevice.opened));
 
             btnBt.classList.toggle('hidden', pType !== 'bluetooth' || isBtConnected);
             btnUsb.classList.toggle('hidden', pType !== 'usb' || isUsbConnected);
@@ -5689,14 +5692,14 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 pillEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-800 self-start sm:self-auto';
             } else if (pType === 'bluetooth') {
                 if (isBtConnected) {
-                    const btName = isSppConnected ? (sppPrinterPort.name || ('Bluetooth SPP ' + sppPrinterPort.path)) : (btPrinterDevice?.name || 'Thermal Printer BT');
+                    const btName = isWindowsDesktopForQZ() ? qzPrinterName : (isSppConnected ? (sppPrinterPort.name || ('Bluetooth SPP ' + sppPrinterPort.path)) : (btPrinterDevice?.name || 'Thermal Printer BT'));
                     nameLbl.textContent = `Terhubung Bluetooth: ${btName} (${settings.paperSize})`;
-                    hintLbl.textContent = isSppConnected ? 'Terhubung melalui Bluetooth Classic SPP pada port COM Windows. Siap mengirim ESC/POS langsung.' : 'Terhubung via BLE/GATT. Cetak ESC/POS langsung jika printer mendukung karakteristik tulis.';
+                    hintLbl.textContent = isWindowsDesktopForQZ() ? 'Bluetooth dipasangkan di Windows dan diakses melalui QZ Tray + driver printer Windows. Siap mengirim ESC/POS.' : (isSppConnected ? 'Terhubung melalui Bluetooth Classic SPP. Siap mengirim ESC/POS langsung.' : 'Terhubung via BLE/GATT. Cetak ESC/POS langsung jika printer mendukung karakteristik tulis.');
                     pillEl.textContent = `BT: ${btName}`;
                     pillEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 self-start sm:self-auto';
                 } else {
                     nameLbl.textContent = 'Perangkat Bluetooth: Belum Dipasangkan';
-                    hintLbl.textContent = isWindowsDesktopForQZ() ? 'Pilih port COM Bluetooth SPP yang dibuat Windows setelah printer dipasangkan. Cetak ESC/POS langsung melalui Web Serial.' : 'AJM mencoba koneksi BLE/GATT. Printer Classic SPP Android menggunakan jembatan RawBT.';
+                    hintLbl.textContent = isWindowsDesktopForQZ() ? 'Pasangkan printer Bluetooth di Windows, pastikan printer muncul di Printers & scanners, lalu hubungkan melalui QZ Tray.' : 'AJM mencoba koneksi BLE/GATT. Printer Classic SPP Android menggunakan jembatan RawBT.';
                     pillEl.textContent = 'BT Belum Terhubung';
                     pillEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 self-start sm:self-auto';
                 }
@@ -5761,9 +5764,10 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         }
 
                 async function connectBluetoothPrinter() {
-            // Windows Classic SPP uses a virtual COM port, not Web Bluetooth BLE.
+            // Windows desktop uses the same QZ Tray + installed Windows printer
+            // driver route as the web desktop. No direct COM-port opening here.
             if (isWindowsDesktopForQZ()) {
-                await connectWindowsBluetoothSPP();
+                await connectQZTrayPrinter('bluetooth');
                 return;
             }
             // Android BLE/GATT path.
@@ -5933,7 +5937,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                     updateHardwareBadgesUI();
                     return false;
                 }
-                settings.printerConnectionType = 'usb';
+                settings.printerConnectionType = qzPrinterConnectionType;
                 qzPrinterHardwareOnline = true;
                 setupQZPrinterStatusListener();
                 renderPrinterSettingsUI();
@@ -5965,7 +5969,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             }, 5000);
         }
 
-        async function connectQZTrayPrinter() {
+        async function connectQZTrayPrinter(targetType = 'usb') {
             try {
                 showToast('Menghubungkan ke QZ Tray di Windows...');
                 await ensureQZTrayConnection();
@@ -5998,11 +6002,15 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 }
 
                 qzPrinterName = selected;
-                try { localStorage.setItem('ajm_qz_printer_name', selected); } catch (e) {}
+                qzPrinterConnectionType = targetType === 'bluetooth' ? 'bluetooth' : 'usb';
+                try {
+                    localStorage.setItem('ajm_qz_printer_name', selected);
+                    localStorage.setItem('ajm_qz_printer_connection_type', qzPrinterConnectionType);
+                } catch (e) {}
                 qzPrinterHardwareOnline = true;
                 qzStatusListenerReady = false;
                 setupQZPrinterStatusListener();
-                settings.printerConnectionType = 'usb';
+                settings.printerConnectionType = qzPrinterConnectionType;
                 saveAllData();
                 renderPrinterSettingsUI();
                 updateHardwareBadgesUI();
@@ -6017,7 +6025,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         }
 
         async function connectUsbPrinter(preAuthorizedDevice = null) {
-            if (isWindowsDesktopForQZ()) return connectQZTrayPrinter();
+            if (isWindowsDesktopForQZ()) return connectQZTrayPrinter('usb');
             // Klik manual dan auto-reconnect dapat terjadi hampir bersamaan.
             // Gunakan satu proses koneksi agar USBDevice.open() tidak dipanggil dua kali.
             if (usbConnectPromise) return usbConnectPromise;
@@ -6389,7 +6397,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 return true;
             }
 
-            if (settings.printerConnectionType === 'usb' && isWindowsDesktopForQZ() && qzTrayConnected && qzPrinterName) {
+            if ((settings.printerConnectionType === 'usb' || (settings.printerConnectionType === 'bluetooth' && isWindowsDesktopForQZ())) && isWindowsDesktopForQZ() && qzTrayConnected && qzPrinterName) {
                 // Kirim byte ESC/POS yang sama melalui QZ Tray ke antrean printer Windows.
                 let binary = '';
                 for (let i = 0; i < payload.length; i += 8192) {
@@ -6431,6 +6439,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             // tersambung melalui BLE/GATT atau USB. Bluetooth Classic SPP Android
             // tidak dapat diakses langsung oleh browser; gunakan dialog sistem/RawBT.
             const directReady =
+                (settings.printerConnectionType === 'bluetooth' && isWindowsDesktopForQZ() && qzTrayConnected && qzPrinterName) ||
                 (settings.printerConnectionType === 'bluetooth' && sppPrinterPort && sppPrinterPort.writable) ||
                 (settings.printerConnectionType === 'bluetooth' && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected && btPrinterCharacteristic) ||
                 (settings.printerConnectionType === 'usb' && ((isWindowsDesktopForQZ() && qzTrayConnected && qzPrinterName) || (usbPrinterDevice && usbPrinterDevice.opened)));
