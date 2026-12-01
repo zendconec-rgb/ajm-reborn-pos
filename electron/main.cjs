@@ -1,6 +1,7 @@
 'use strict';
 
-const { app, BrowserWindow, dialog, shell, session } = require('electron');
+const { app, BrowserWindow, dialog, shell, session, ipcMain } = require('electron');
+const { SerialPort } = require('serialport');
 const { autoUpdater } = require('electron-updater');
 const http = require('node:http');
 const fs = require('node:fs');
@@ -13,6 +14,34 @@ let localServer = null;
 let appOrigin = '';
 let updateCheckTimer = null;
 let updatePromptOpen = false;
+let bluetoothSerialPort = null;
+
+ipcMain.handle('ajm:bluetooth-connect', async () => {
+  const ports = (await SerialPort.list()).filter(p => /^COM\\d+$/i.test(p.path));
+  if (!ports.length) throw new Error('Port COM Bluetooth tidak ditemukan. Pasangkan printer di Windows dan aktifkan Outgoing COM Port.');
+  const labels = ports.map(p => `${p.path} — ${p.friendlyName || p.manufacturer || 'Perangkat serial'}`);
+  labels.push('Batal');
+  const choice = await dialog.showMessageBox(mainWindow, { type: 'question', title: 'Pilih Printer Bluetooth', message: 'Pilih port COM Bluetooth printer yang sudah dipasangkan di Windows.', buttons: labels, cancelId: labels.length - 1, defaultId: 0, noLink: true });
+  if (choice.response >= ports.length) return null;
+  if (bluetoothSerialPort?.isOpen) await new Promise(resolve => bluetoothSerialPort.close(() => resolve()));
+  const selected = ports[choice.response];
+  const port = new SerialPort({ path: selected.path, baudRate: 9600, dataBits: 8, stopBits: 1, parity: 'none', autoOpen: false });
+  await new Promise((resolve, reject) => port.open(err => err ? reject(err) : resolve()));
+  bluetoothSerialPort = port;
+  port.on('close', () => { if (bluetoothSerialPort === port) bluetoothSerialPort = null; });
+  return { path: selected.path, name: selected.friendlyName || selected.manufacturer || selected.path };
+});
+ipcMain.handle('ajm:bluetooth-write', async (_event, bytes) => {
+  if (!bluetoothSerialPort?.isOpen) throw new Error('Printer Bluetooth belum terhubung.');
+  const data = Buffer.from(bytes);
+  await new Promise((resolve, reject) => bluetoothSerialPort.write(data, err => err ? reject(err) : bluetoothSerialPort.drain(drainErr => drainErr ? reject(drainErr) : resolve())));
+  return true;
+});
+ipcMain.handle('ajm:bluetooth-disconnect', async () => {
+  if (bluetoothSerialPort?.isOpen) await new Promise((resolve, reject) => bluetoothSerialPort.close(err => err ? reject(err) : resolve()));
+  bluetoothSerialPort = null;
+  return true;
+});
 
 function configureAutoUpdates() {
   // electron-updater supports the installed NSIS build. Portable builds remain
@@ -217,6 +246,7 @@ async function createWindow() {
     backgroundColor: '#f1f5f9',
     title: 'AJM Reborn POS',
     webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -265,4 +295,5 @@ app.on('before-quit', () => {
   app.isQuitting = true;
   if (updateCheckTimer) clearInterval(updateCheckTimer);
   if (localServer) localServer.close();
+  if (bluetoothSerialPort?.isOpen) { try { bluetoothSerialPort.close(); } catch (_) {} }
 });
