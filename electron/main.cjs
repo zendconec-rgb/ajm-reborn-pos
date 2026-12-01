@@ -320,11 +320,12 @@ async function createWindow() {
       if (win && !win.isDestroyed()) win.close();
     };
     const timeout = setTimeout(async () => {
+      ipcMain.removeListener('ajm:local-backup-finished', onFinished);
       const choice = await dialog.showMessageBox(win, {
         type: 'warning',
         title: 'Backup AJM Reborn POS',
         message: 'Backup otomatis belum selesai.',
-        detail: 'Aplikasi akan tetap menyimpan data lokal di PC. Anda dapat mencoba backup lagi atau menutup aplikasi tanpa membuat backup baru.',
+        detail: 'Data lokal tetap berada di penyimpanan aplikasi. Anda dapat mencoba backup lagi atau menutup aplikasi tanpa membuat backup baru.',
         buttons: ['Coba Lagi', 'Tutup Tanpa Backup', 'Batal'],
         defaultId: 0,
         cancelId: 2,
