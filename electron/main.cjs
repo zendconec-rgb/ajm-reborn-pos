@@ -71,6 +71,59 @@ ipcMain.handle('ajm:write-local-backup', async (event, rawSnapshot) => {
   return { success: true, filePath: latestPath, dailyPath, createdAt: backup.createdAt };
 });
 
+function requestLocalQZSigner(route, method = 'GET', payload = null) {
+  return new Promise((resolve, reject) => {
+    const body = payload === null ? null : Buffer.from(JSON.stringify(payload), 'utf8');
+    const request = http.request({
+      hostname: APP_HOST,
+      port: 18777,
+      path: route,
+      method,
+      timeout: 10000,
+      headers: body ? {
+        'Content-Type': 'application/json',
+        'Content-Length': body.length
+      } : {}
+    }, response => {
+      const chunks = [];
+      response.on('data', chunk => chunks.push(chunk));
+      response.on('end', () => {
+        const result = Buffer.concat(chunks).toString('utf8').trim();
+        if ((response.statusCode || 500) < 200 || (response.statusCode || 500) >= 300) {
+          reject(new Error(result || 'Layanan QZ signer mengembalikan HTTP ' + response.statusCode));
+          return;
+        }
+        if (!result) {
+          reject(new Error('Layanan QZ signer memberikan respons kosong untuk ' + route));
+          return;
+        }
+        resolve(result);
+      });
+    });
+    request.on('timeout', () => request.destroy(new Error('Waktu tunggu layanan QZ signer habis. Pastikan AJM Auto Print Service berjalan.')));
+    request.on('error', reject);
+    if (body) request.write(body);
+    request.end();
+  });
+}
+
+ipcMain.handle('ajm:qz-signer-certificate', async event => {
+  if (!event.sender || !mainWindow || event.sender.id !== mainWindow.webContents.id) {
+    throw new Error('Permintaan sertifikat QZ tidak valid.');
+  }
+  return requestLocalQZSigner('/certificate', 'GET');
+});
+
+ipcMain.handle('ajm:qz-signer-sign', async (event, toSign) => {
+  if (!event.sender || !mainWindow || event.sender.id !== mainWindow.webContents.id) {
+    throw new Error('Permintaan tanda tangan QZ tidak valid.');
+  }
+  if (typeof toSign !== 'string' || !toSign.length || toSign.length > 1000000) {
+    throw new Error('Data yang akan ditandatangani tidak valid.');
+  }
+  return requestLocalQZSigner('/sign', 'POST', { toSign });
+});
+
 ipcMain.handle('ajm:check-for-updates', async (event) => {
   if (!event.sender || !mainWindow || event.sender.id !== mainWindow.webContents.id) throw new Error('Permintaan pemeriksaan update tidak valid.');
   if (!app.isPackaged || process.env.PORTABLE_EXECUTABLE_DIR) {
