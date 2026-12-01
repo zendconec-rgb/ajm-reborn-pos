@@ -219,8 +219,13 @@ ipcMain.handle('ajm:bluetooth-connect', async () => {
     const pnp = p.pnpId ? ' [' + p.pnpId + ']' : '';
     return p.path + (meta ? ' — ' + meta : '') + pnp;
   };
-  const selectedIndex = await showCompactBluetoothPortPicker(mainWindow, ports);
-  if (selectedIndex === null || selectedIndex === undefined) return null;
+  // Prefer the known Windows Bluetooth OUTGOING port (COM5).
+  // If COM5 is not present, retain the compact manual picker as fallback.
+  let selectedIndex = ports.findIndex(p => /^COM5$/i.test(p.path));
+  if (selectedIndex < 0) {
+    selectedIndex = await showCompactBluetoothPortPicker(mainWindow, ports);
+    if (selectedIndex === null || selectedIndex === undefined) return null;
+  }
 
   if (bluetoothSerialPort?.isOpen) {
     const previousPort = bluetoothSerialPort;
