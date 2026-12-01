@@ -1,6 +1,6 @@
 {
   "name": "ajm-reborn-pos-windows",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "AJM Reborn POS Windows desktop wrapper",
   "main": "electron/main.cjs",
