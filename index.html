@@ -8320,29 +8320,81 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             }
         }
 
-        // Ubah harga hanya pada item di keranjang; harga master produk tidak disentuh.
+        // Ubah harga hanya pada item di keranjang; gunakan modal internal agar konsisten di browser dan Electron.
         function editCartItemPrice(productId) {
-            const item = cart.find(entry => String(entry.id) === String(productId));
-            if (!item) return;
+            const item = Array.isArray(cart) ? cart.find(entry => String(entry.id) === String(productId)) : null;
+            if (!item) {
+                showToast('Produk tidak ditemukan di keranjang.', 'error');
+                return;
+            }
+
+            const previous = document.getElementById('ajm-cart-price-edit-modal');
+            if (previous) previous.remove();
+
             const currentPrice = Number(item.price) || 0;
-            const entered = window.prompt(
-                `Ubah harga transaksi untuk ${item.name || 'produk'}\nMasukkan harga baru (angka saja):`,
-                String(currentPrice)
-            );
-            if (entered === null) return;
-            const normalized = String(entered).replace(/[^0-9]/g, '');
-            if (!normalized) {
-                showToast('Harga tidak valid. Masukkan angka lebih dari atau sama dengan 0.');
-                return;
-            }
-            const newPrice = Number(normalized);
-            if (!Number.isSafeInteger(newPrice) || newPrice < 0) {
-                showToast('Harga tidak valid. Periksa kembali nominal yang dimasukkan.');
-                return;
-            }
-            item.price = newPrice;
-            renderCart();
-            showToast(`Harga ${item.name || 'produk'} di keranjang diubah menjadi ${formatRupiah(newPrice)}. Harga master tetap.`, 'success');
+            const modal = document.createElement('div');
+            modal.id = 'ajm-cart-price-edit-modal';
+            modal.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.58);';
+            modal.innerHTML =
+                '<div role="dialog" aria-modal="true" aria-labelledby="ajm-cart-price-edit-title" style="width:min(100%,390px);background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 24px 70px rgba(15,23,42,.28);">' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">' +
+                        '<h3 id="ajm-cart-price-edit-title" style="margin:0;font-size:16px;font-weight:800;color:#0f172a;">Ubah Harga Produk</h3>' +
+                        '<button type="button" id="ajm-cart-price-edit-close" aria-label="Tutup" style="width:30px;height:30px;border:0;border-radius:9px;background:#f1f5f9;color:#475569;font-size:20px;line-height:1;cursor:pointer;">×</button>' +
+                    '</div>' +
+                    '<p style="margin:0 0 14px;color:#475569;font-size:12px;line-height:1.5;">' + escapeHtml(String(item.name || 'Produk')) + '</p>' +
+                    '<label for="ajm-cart-price-edit-input" style="display:block;margin-bottom:6px;font-size:12px;font-weight:700;color:#334155;">Harga satuan baru (Rp)</label>' +
+                    '<input id="ajm-cart-price-edit-input" type="number" min="0" step="1" inputmode="numeric" value="' + currentPrice + '" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:11px;padding:12px;font-size:18px;font-weight:800;color:#0f172a;outline:none;">' +
+                    '<p style="margin:7px 0 16px;font-size:11px;color:#64748b;">Perubahan hanya berlaku untuk item ini pada transaksi yang sedang berlangsung.</p>' +
+                    '<div style="display:flex;gap:9px;">' +
+                        '<button type="button" id="ajm-cart-price-edit-cancel" style="flex:1;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">Batal</button>' +
+                        '<button type="button" id="ajm-cart-price-edit-save" style="flex:1;padding:11px 12px;border:0;border-radius:10px;background:#2454d6;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">Simpan Harga</button>' +
+                    '</div>' +
+                '</div>';
+            document.body.appendChild(modal);
+
+            const input = modal.querySelector('#ajm-cart-price-edit-input');
+            const close = () => modal.remove();
+            const save = () => {
+                const raw = String(input.value ?? '').trim();
+                if (raw === '' || !/^\d+$/.test(raw)) {
+                    showToast('Masukkan harga berupa angka bulat yang valid.', 'error');
+                    input.focus();
+                    return;
+                }
+                const newPrice = Number(raw);
+                if (!Number.isSafeInteger(newPrice) || newPrice < 0) {
+                    showToast('Harga tidak valid. Periksa kembali nominal yang dimasukkan.', 'error');
+                    input.focus();
+                    return;
+                }
+                const currentItem = Array.isArray(cart) ? cart.find(entry => String(entry.id) === String(productId)) : null;
+                if (!currentItem) {
+                    close();
+                    showToast('Produk sudah tidak ada di keranjang.', 'error');
+                    return;
+                }
+                currentItem.price = newPrice;
+                close();
+                renderCart();
+                showToast('Harga ' + (currentItem.name || 'produk') + ' di keranjang diubah menjadi ' + formatRupiah(newPrice) + '. Harga master tetap.', 'success');
+            };
+
+            modal.querySelector('#ajm-cart-price-edit-close').addEventListener('click', close);
+            modal.querySelector('#ajm-cart-price-edit-cancel').addEventListener('click', close);
+            modal.querySelector('#ajm-cart-price-edit-save').addEventListener('click', save);
+            modal.addEventListener('click', event => {
+                if (event.target === modal) close();
+            });
+            input.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    save();
+                } else if (event.key === 'Escape') {
+                    close();
+                }
+            });
+            input.focus();
+            input.select();
         }
 
         function renderCart() {
