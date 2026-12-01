@@ -5891,12 +5891,31 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             if (!window.qz || !qz.websocket) {
                 throw new Error('Library QZ Tray belum termuat. Periksa koneksi internet lalu muat ulang AJM.');
             }
-            if (qzTrayConnected && qz.websocket.isActive && qz.websocket.isActive()) return true;
+
+            // The QZ websocket can already be active even if AJM's local flag
+            // was reset (for example after a reconnect or an auto-connect race).
+            // Always trust QZ's live socket state before opening another socket.
+            const socketIsActive = () => {
+                try { return Boolean(qz.websocket.isActive && qz.websocket.isActive()); }
+                catch (_) { return false; }
+            };
+            if (socketIsActive()) {
+                qzTrayConnected = true;
+                return true;
+            }
+
             if (qzConnectPromise) return qzConnectPromise;
             qzConnectPromise = qz.websocket.connect({ retries: 2, delay: 1 }).then(() => {
                 qzTrayConnected = true;
                 return true;
             }).catch(err => {
+                // QZ Tray reports this when a connection was opened by an
+                // overlapping auto-connect/manual click. If it is active now,
+                // adopt that existing connection instead of treating it as failure.
+                if (socketIsActive()) {
+                    qzTrayConnected = true;
+                    return true;
+                }
                 qzTrayConnected = false;
                 throw err;
             }).finally(() => { qzConnectPromise = null; });
@@ -5959,8 +5978,9 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             window.ajmQZAutoMonitorStarted = true;
             autoConnectSavedQZPrinter();
             window.setInterval(() => {
-                if (!qzTrayConnected || !qz.websocket || !qz.websocket.isActive || !qz.websocket.isActive()) {
-                    qzTrayConnected = false;
+                const socketActive = Boolean(qz.websocket && qz.websocket.isActive && qz.websocket.isActive());
+                qzTrayConnected = socketActive;
+                if (!socketActive) {
                     qzStatusListenerReady = false;
                     autoConnectSavedQZPrinter();
                 } else if (qzPrinterName) {
