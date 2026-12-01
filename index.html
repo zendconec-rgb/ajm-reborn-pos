@@ -14113,36 +14113,57 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
   const btn=document.createElement('button');
   btn.type='button';btn.id='header-bluetooth-toggle';btn.className='ajm-bluetooth-switch';
   btn.setAttribute('role','switch');btn.setAttribute('aria-checked','false');
-  btn.setAttribute('aria-label','Bluetooth printer Off');btn.title='Aktifkan Bluetooth printer';
+  btn.setAttribute('aria-label','Bluetooth printer OFF');btn.title='Aktifkan Bluetooth printer';
   btn.innerHTML='<span class="ajm-bluetooth-switch-track"><span class="ajm-bluetooth-switch-state">OFF</span><span class="ajm-bluetooth-switch-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span></span>';
-  let enabled=false;
+  const isActuallyConnected=()=>Boolean(
+   (typeof sppPrinterPort!=='undefined' && sppPrinterPort && sppPrinterPort.writable) ||
+   (typeof btPrinterDevice!=='undefined' && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected && typeof btPrinterCharacteristic!=='undefined' && btPrinterCharacteristic)
+  );
   function render(){
+   const enabled=isActuallyConnected();
    btn.classList.toggle('is-on',enabled);
    btn.setAttribute('aria-checked',enabled?'true':'false');
-   btn.setAttribute('aria-label',enabled?'Bluetooth printer On':'Bluetooth printer Off');
-   btn.title=enabled?'Matikan Bluetooth printer':'Aktifkan Bluetooth printer';
-   btn.querySelector('.ajm-bluetooth-switch-state').textContent=enabled?'ON':'OFF';
+   btn.setAttribute('aria-label','Bluetooth printer '+(enabled?'ON':'OFF'));
+   btn.title=enabled?'Matikan koneksi Bluetooth printer':'Aktifkan koneksi Bluetooth printer';
+   const state=btn.querySelector('.ajm-bluetooth-switch-state');
+   if(state)state.textContent=enabled?'ON':'OFF';
   }
+  let busy=false;
   btn.addEventListener('click',async()=>{
-   if(enabled){
-    enabled=false;
-    try{
-     if(window.btPrinterDevice&&window.btPrinterDevice.gatt&&window.btPrinterDevice.gatt.connected)window.btPrinterDevice.gatt.disconnect();
+   if(busy)return;
+   busy=true;btn.disabled=true;
+   try{
+    if(isActuallyConnected()){
+     if(typeof sppPrinterPort!=='undefined' && sppPrinterPort){
+      const port=sppPrinterPort;sppPrinterPort=null;
+      try{await port.close();}catch(e){console.warn('Bluetooth SPP close:',e);}
+     }
+     if(typeof btPrinterDevice!=='undefined' && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected){
+      try{btPrinterDevice.gatt.disconnect();}catch(e){console.warn('Bluetooth GATT disconnect:',e);}
+     }
+     if(typeof btPrinterDevice!=='undefined')btPrinterDevice=null;
      if(typeof btPrinterCharacteristic!=='undefined')btPrinterCharacteristic=null;
-     if(typeof disconnectHardwarePrinter==='function'){} 
-    }catch(e){console.warn('Bluetooth disconnect:',e)}
-    render();
-    if(typeof updateHardwareBadgesUI==='function')updateHardwareBadgesUI();
-    if(typeof showToast==='function')showToast('Bluetooth printer dinonaktifkan.');
-    return;
+     if(typeof renderPrinterSettingsUI==='function')renderPrinterSettingsUI();
+     if(typeof updateHardwareBadgesUI==='function')updateHardwareBadgesUI();
+     if(typeof showToast==='function')showToast('Koneksi Bluetooth printer diputus. USB dan QZ Tray tidak terpengaruh.');
+    }else if(typeof connectBluetoothPrinter==='function'){
+     await connectBluetoothPrinter();
+    }
+   }catch(e){
+    console.warn('Kontrol Bluetooth printer:',e);
+    if(typeof showToast==='function')showToast('Bluetooth: '+(e&&e.message?e.message:String(e)),'error');
+   }finally{
+    busy=false;btn.disabled=false;render();
    }
-   enabled=true;render();
-   try{await connectBluetoothPrinter()}
-   catch(e){enabled=false;render();console.warn(e)}
   });
   if(oldBt.parentNode)oldBt.parentNode.replaceChild(btn,oldBt);
   if(oldUsb&&oldUsb.parentNode)oldUsb.remove();
   render();
+  // Keep the header switch synchronized with connection changes made from
+  // the printer settings page, including successful SPP connect/disconnect.
+  window.setInterval(render,500);
+  window.addEventListener('focus',render);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
