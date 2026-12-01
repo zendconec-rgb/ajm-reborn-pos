@@ -5945,6 +5945,17 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 
         function setupQZPrinterStatusListener() {
             if (!window.qz || !qz.printers || qzStatusListenerReady || !qzPrinterName) return;
+
+            // Bluetooth thermal printers exposed through the Windows spooler
+            // often emit transient OFFLINE/WAITING status events while their
+            // Bluetooth radio and QZ websocket remain connected. Do not let
+            // spooler status events repeatedly flip the Bluetooth connection UI.
+            if (isWindowsDesktopForQZ() && qzPrinterConnectionType === 'bluetooth') {
+                qzPrinterHardwareOnline = true;
+                qzStatusListenerReady = true;
+                return;
+            }
+
             try {
                 qz.printers.setPrinterCallbacks(evt => {
                     if (!evt || (evt.printerName && evt.printerName !== qzPrinterName)) return;
@@ -6004,8 +6015,12 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 if (!socketActive) {
                     qzStatusListenerReady = false;
                     autoConnectSavedQZPrinter();
-                } else if (qzPrinterName) {
+                } else if (qzPrinterName && qzPrinterConnectionType !== 'bluetooth') {
                     qz.printers.getStatus().catch(() => {});
+                } else if (qzPrinterName && qzPrinterConnectionType === 'bluetooth') {
+                    // Keep Bluetooth state based on the established QZ connection
+                    // and saved Windows printer mapping, not transient spooler polls.
+                    qzPrinterHardwareOnline = true;
                 }
             }, 5000);
         }
