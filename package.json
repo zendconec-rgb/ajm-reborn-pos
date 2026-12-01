@@ -24,7 +24,7 @@
       "package.json"
     ],
     "asar": true,
-    "npmRebuild": false,
+    "npmRebuild": true,
     "win": {
       "target": [
         {
@@ -63,6 +63,7 @@
     ]
   },
   "dependencies": {
-    "electron-updater": "^6.6.2"
+    "electron-updater": "^6.6.2",
+    "serialport": "^13.0.0"
   }
 }
