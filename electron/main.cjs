@@ -69,6 +69,24 @@ ipcMain.handle('ajm:write-local-backup', async (event, rawSnapshot) => {
   return { success: true, filePath: latestPath, dailyPath, createdAt: backup.createdAt };
 });
 
+ipcMain.handle('ajm:check-for-updates', async (event) => {
+  if (!event.sender || !mainWindow || event.sender.id !== mainWindow.webContents.id) throw new Error('Permintaan pemeriksaan update tidak valid.');
+  if (!app.isPackaged || process.env.PORTABLE_EXECUTABLE_DIR) {
+    return { supported: false, currentVersion: app.getVersion(), message: 'Pemeriksaan update otomatis hanya tersedia pada aplikasi Windows Installer.' };
+  }
+  try {
+    const result = await autoUpdater.checkForUpdates();
+    return {
+      supported: true,
+      currentVersion: app.getVersion(),
+      updateAvailable: Boolean(result && result.updateInfo && result.updateInfo.version && result.updateInfo.version !== app.getVersion()),
+      version: result && result.updateInfo ? result.updateInfo.version : null
+    };
+  } catch (error) {
+    return { supported: true, currentVersion: app.getVersion(), error: error && error.message ? error.message : String(error) };
+  }
+});
+
 ipcMain.handle('ajm:bluetooth-connect', async () => {
   const ports = (await SerialPort.list()).filter(p => /^COM\d+$/i.test(p.path));
   if (!ports.length) throw new Error('Port COM Bluetooth tidak ditemukan. Pasangkan printer di Windows dan aktifkan Outgoing COM Port.');
@@ -105,6 +123,16 @@ function configureAutoUpdates() {
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.allowPrerelease = true;
   autoUpdater.logger = console;
+
+  const sendUpdateStatus = (status) => {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('ajm:update-status', status);
+  };
+
+  autoUpdater.on('checking-for-update', () => sendUpdateStatus({ state: 'checking', currentVersion: app.getVersion() }));
+  autoUpdater.on('update-available', (info) => sendUpdateStatus({ state: 'available', currentVersion: app.getVersion(), version: info.version }));
+  autoUpdater.on('update-not-available', (info) => sendUpdateStatus({ state: 'current', currentVersion: app.getVersion(), version: info.version }));
+  autoUpdater.on('download-progress', (progress) => sendUpdateStatus({ state: 'downloading', percent: Math.round(progress.percent || 0) }));
+  autoUpdater.on('update-downloaded', (info) => sendUpdateStatus({ state: 'downloaded', currentVersion: app.getVersion(), version: info.version }));
 
   autoUpdater.on('update-downloaded', async (info) => {
     if (updatePromptOpen || !mainWindow || mainWindow.isDestroyed()) return;
