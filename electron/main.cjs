@@ -15,6 +15,45 @@ let appOrigin = '';
 let updateCheckTimer = null;
 let updatePromptOpen = false;
 let bluetoothSerialPort = null;
+let backupCloseInProgress = false;
+let allowWindowClose = false;
+
+// Save the complete renderer localStorage snapshot into a dated JSON file.
+// This runs independently of Supabase, so offline cashier data is included.
+ipcMain.handle('ajm:write-local-backup', async (event, rawSnapshot) => {
+  if (!event.sender || !mainWindow || event.sender.id !== mainWindow.webContents.id) {
+    throw new Error('Permintaan backup tidak valid.');
+  }
+  if (typeof rawSnapshot !== 'string' || rawSnapshot.length > 100 * 1024 * 1024) {
+    throw new Error('Data backup tidak valid atau terlalu besar.');
+  }
+  const data = JSON.parse(rawSnapshot);
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('Format data backup tidak valid.');
+  }
+  const backupDir = path.join(app.getPath('documents'), 'AJM Reborn POS', 'Backup');
+  await fs.promises.mkdir(backupDir, { recursive: true });
+  const now = new Date();
+  const stamp = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0')
+  ].join('-') + '_' + [
+    String(now.getHours()).padStart(2, '0'),
+    String(now.getMinutes()).padStart(2, '0'),
+    String(now.getSeconds()).padStart(2, '0')
+  ].join('-');
+  const filePath = path.join(backupDir, 'AJM-Backup-' + stamp + '.json');
+  const backup = {
+    application: 'AJM Reborn POS',
+    backupVersion: 1,
+    createdAt: now.toISOString(),
+    source: 'localStorage',
+    data
+  };
+  await fs.promises.writeFile(filePath, JSON.stringify(backup, null, 2), { encoding: 'utf8', flag: 'wx' });
+  return { success: true, filePath };
+});
 
 ipcMain.handle('ajm:bluetooth-connect', async () => {
   const ports = (await SerialPort.list()).filter(p => /^COM\d+$/i.test(p.path));
@@ -270,6 +309,55 @@ async function createWindow() {
   });
 
   mainWindow.once('ready-to-show', () => mainWindow.show());
+  mainWindow.on('close', (event) => {
+    if (allowWindowClose) return;
+    event.preventDefault();
+    if (backupCloseInProgress) return;
+    backupCloseInProgress = true;
+    const win = mainWindow;
+    const finishClose = () => {
+      allowWindowClose = true;
+      if (win && !win.isDestroyed()) win.close();
+    };
+    const timeout = setTimeout(async () => {
+      const choice = await dialog.showMessageBox(win, {
+        type: 'warning',
+        title: 'Backup AJM Reborn POS',
+        message: 'Backup otomatis belum selesai.',
+        detail: 'Aplikasi akan tetap menyimpan data lokal di PC. Anda dapat mencoba backup lagi atau menutup aplikasi tanpa membuat backup baru.',
+        buttons: ['Coba Lagi', 'Tutup Tanpa Backup', 'Batal'],
+        defaultId: 0,
+        cancelId: 2,
+        noLink: true
+      });
+      backupCloseInProgress = false;
+      if (choice.response === 0) win.close();
+      else if (choice.response === 1) finishClose();
+    }, 15000);
+    const onFinished = async (_event, result) => {
+      clearTimeout(timeout);
+      if (result && result.success) {
+        console.info('[AJM Backup] Backup tersimpan:', result.filePath);
+        finishClose();
+        return;
+      }
+      const choice = await dialog.showMessageBox(win, {
+        type: 'warning',
+        title: 'Backup AJM Reborn POS gagal',
+        message: 'Backup otomatis gagal dibuat.',
+        detail: (result && result.error) || 'Periksa ruang penyimpanan dan izin folder Dokumen.',
+        buttons: ['Coba Lagi', 'Tutup Tanpa Backup', 'Batal'],
+        defaultId: 0,
+        cancelId: 2,
+        noLink: true
+      });
+      backupCloseInProgress = false;
+      if (choice.response === 0) win.close();
+      else if (choice.response === 1) finishClose();
+    };
+    ipcMain.once('ajm:local-backup-finished', onFinished);
+    win.webContents.send('ajm:request-local-backup');
+  });
   mainWindow.on('closed', () => { mainWindow = null; });
   await mainWindow.loadURL(startUrl);
 }
