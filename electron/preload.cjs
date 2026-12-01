@@ -7,6 +7,11 @@ contextBridge.exposeInMainWorld('ajmDesktopPrinter', Object.freeze({
   disconnectBluetooth: () => ipcRenderer.invoke('ajm:bluetooth-disconnect')
 }));
 
+contextBridge.exposeInMainWorld('ajmQZSigner', Object.freeze({
+  getCertificate: () => ipcRenderer.invoke('ajm:qz-signer-certificate'),
+  signRequest: toSign => ipcRenderer.invoke('ajm:qz-signer-sign', toSign)
+}));
+
 contextBridge.exposeInMainWorld('ajmDesktopUpdater', Object.freeze({
   checkForUpdates: () => ipcRenderer.invoke('ajm:check-for-updates'),
   onStatus: callback => {
