@@ -17,7 +17,7 @@ let updatePromptOpen = false;
 let bluetoothSerialPort = null;
 
 ipcMain.handle('ajm:bluetooth-connect', async () => {
-  const ports = (await SerialPort.list()).filter(p => /^COM\\d+$/i.test(p.path));
+  const ports = (await SerialPort.list()).filter(p => /^COM\d+$/i.test(p.path));
   if (!ports.length) throw new Error('Port COM Bluetooth tidak ditemukan. Pasangkan printer di Windows dan aktifkan Outgoing COM Port.');
   const labels = ports.map(p => `${p.path} — ${p.friendlyName || p.manufacturer || 'Perangkat serial'}`);
   labels.push('Batal');
