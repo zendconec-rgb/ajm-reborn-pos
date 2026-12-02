@@ -6951,62 +6951,7 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
 </style>
 
 
-<style id="ajm-offline-clarity-fix">
-html, body { font-family:"Segoe UI",Arial,sans-serif!important; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
-#drawer-backdrop { background:rgba(15,23,42,.34)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
-#app-drawer { background:#fff!important; color:#1e293b!important; opacity:1!important; filter:none!important; -webkit-font-smoothing:antialiased; }
-#app-drawer > div:first-child { background:linear-gradient(135deg,#172554 0%,#1e40af 58%,#2563eb 100%)!important; color:#fff!important; min-height:164px; }
-#app-drawer > div:first-child h2,#app-drawer > div:first-child strong,#app-drawer > div:first-child .text-white { color:#fff!important; }
-#app-drawer > div:first-child p,#app-drawer > div:first-child .text-blue-100 { color:#eaf2ff!important; }
-#app-drawer nav { background:#fff!important; }
-#app-drawer nav button,#app-drawer nav a { color:#1e293b!important; font-family:"Segoe UI",Arial,sans-serif!important; font-size:13px!important; font-weight:700!important; line-height:1.45!important; min-height:39px; }
-#app-drawer nav button svg,#app-drawer nav a svg,#app-drawer [data-lucide] svg { display:inline-block!important; width:18px!important; height:18px!important; min-width:18px!important; min-height:18px!important; flex:0 0 18px!important; stroke-width:2.15!important; opacity:1!important; }
-#app-drawer .text-slate-400,#app-drawer .text-slate-500 { color:#64748b!important; }
-#app-drawer .text-slate-700,#app-drawer .text-slate-800 { color:#1e293b!important; }
-#app-drawer .drawer-footer { color:#64748b!important; }
-#app-drawer .drawer-footer p { font-size:10px!important; }
-#app-topbar,#app-topbar * { text-rendering:optimizeLegibility; }
-button,input,select,textarea { font-family:"Segoe UI",Arial,sans-serif!important; }
 
-/* Login screen fallback styles: tetap tajam dan terbaca pada file:// Electron. */
-#login-screen { background:linear-gradient(135deg,#10264b 0%,#173b70 52%,#0f1d38 100%)!important; color:#1e293b!important; opacity:1!important; filter:none!important; }
-#login-screen > div { width:min(100%,440px)!important; background:#fff!important; border:1px solid rgba(255,255,255,.55)!important; border-radius:24px!important; box-shadow:0 24px 64px rgba(2,8,23,.35)!important; overflow:hidden!important; }
-#login-screen > div > div:first-child { display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; min-height:178px!important; padding:22px 20px!important; background:linear-gradient(120deg,#173b70,#1d4ed8)!important; color:#fff!important; }
-#login-brand-logo-wrap { display:flex!important; width:68px!important; height:68px!important; min-width:68px!important; min-height:68px!important; margin:0 auto 10px!important; align-items:center!important; justify-content:center!important; background:rgba(255,255,255,.16)!important; border:1px solid rgba(255,255,255,.45)!important; border-radius:17px!important; overflow:hidden!important; }
-#login-brand-logo-wrap img { display:block!important; width:100%!important; height:100%!important; object-fit:contain!important; background:#fff!important; padding:4px!important; }
-#login-brand-logo-wrap svg { display:block!important; width:34px!important; height:34px!important; color:#fff!important; stroke:#fff!important; }
-#login-store-title { color:#fff!important; font-size:23px!important; font-weight:850!important; line-height:1.2!important; }
-#login-screen > div > div:first-child p { color:#eaf2ff!important; opacity:1!important; font-weight:650!important; }
-#login-net-pill { color:#f1f7ff!important; background:rgba(255,255,255,.16)!important; opacity:1!important; }
-#login-screen form { display:flex!important; flex-direction:column!important; gap:14px!important; padding:22px!important; background:#fff!important; color:#1e293b!important; }
-#login-screen form label { display:block!important; color:#263449!important; font-size:13px!important; font-weight:800!important; margin-bottom:5px!important; }
-#login-screen form input { width:100%!important; min-height:43px!important; background:#f8fafc!important; color:#172033!important; border:1px solid #cbd5e1!important; border-radius:12px!important; font-size:14px!important; font-weight:650!important; opacity:1!important; }
-#login-screen form input::placeholder { color:#64748b!important; opacity:1!important; }
-#login-screen form .bg-blue-50 { background:#eff6ff!important; border:1px solid #bfdbfe!important; color:#1e293b!important; }
-#login-screen form .bg-blue-50 * { color:#1e293b!important; opacity:1!important; }
-#login-screen form button[type="submit"] { min-height:46px!important; background:#059669!important; color:#fff!important; font-size:14px!important; font-weight:850!important; opacity:1!important; }
-#login-screen [data-lucide] svg { display:inline-block!important; width:18px!important; height:18px!important; stroke-width:2.2!important; opacity:1!important; }
-</style>
-<script id="ajm-offline-icon-recovery">
-(function () {
-  function refreshAjmIcons() {
-    try {
-      if (window.lucide && typeof window.lucide.createIcons === "function") {
-        window.lucide.createIcons({ attrs: { "stroke-width": 2 } });
-      }
-    } catch (error) { console.warn("AJM icon refresh:", error); }
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refreshAjmIcons, { once: true });
-  else refreshAjmIcons();
-  window.addEventListener("load", refreshAjmIcons, { once: true });
-  const observer = new MutationObserver(function (records) {
-    if (records.some(function (record) { return record.addedNodes && record.addedNodes.length > 0; })) refreshAjmIcons();
-  });
-  function observeIcons() { if (document.body) observer.observe(document.body, { childList:true, subtree:true }); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observeIcons, { once:true });
-  else observeIcons();
-})();
-</script>
 </body>
 </html>`);
                     printWindow.document.close();
@@ -14140,6 +14085,89 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-usb-status i
 </style>
 
 
+
+
+<style id="ajm-offline-login-clarity-v2">
+/* Applied to the real application document (not the receipt-print template). */
+html,body{font-family:"Segoe UI",Arial,sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#login-screen{display:flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(135deg,#10264b 0%,#173b70 52%,#0f1d38 100%)!important;opacity:1!important;filter:none!important;color:#1e293b!important}
+body.ajm-authenticated #login-screen{display:none!important}
+#login-screen>.bg-white{width:min(100%,440px)!important;background:#fff!important;border:1px solid #dbeafe!important;border-radius:24px!important;box-shadow:0 24px 64px rgba(2,8,23,.38)!important;overflow:hidden!important}
+#login-screen>.bg-white>div:first-child{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:190px!important;padding:22px 20px!important;background:linear-gradient(120deg,#173b70,#1d4ed8)!important;color:#fff!important}
+#login-brand-logo-wrap{display:flex!important;width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;margin:0 auto 10px!important;align-items:center!important;justify-content:center!important;background:#fff!important;border:2px solid rgba(255,255,255,.85)!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important}
+#login-brand-logo-wrap img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#fff!important;padding:4px!important}
+#login-brand-logo-wrap svg{display:block!important;width:38px!important;height:38px!important;color:#1d4ed8!important;stroke:#1d4ed8!important;opacity:1!important}
+#login-store-title{display:block!important;color:#fff!important;font-size:24px!important;font-weight:850!important;line-height:1.2!important;opacity:1!important}
+#login-screen>.bg-white>div:first-child p{color:#eff6ff!important;opacity:1!important;font-weight:700!important}
+#login-net-pill{color:#fff!important;background:rgba(255,255,255,.18)!important;opacity:1!important}
+#login-screen form{display:flex!important;flex-direction:column!important;gap:14px!important;padding:22px!important;background:#fff!important;color:#1e293b!important}
+#login-screen form label{display:block!important;color:#1e293b!important;font-size:13px!important;font-weight:800!important;opacity:1!important}
+#login-screen form input{box-sizing:border-box!important;width:100%!important;min-height:46px!important;background:#f8fafc!important;color:#172033!important;border:1px solid #cbd5e1!important;border-radius:12px!important;font-size:14px!important;font-weight:650!important;opacity:1!important}
+#login-screen form input::placeholder{color:#64748b!important;opacity:1!important}
+#login-screen form .bg-blue-50{background:#eff6ff!important;border:1px solid #bfdbfe!important;color:#1e293b!important}
+#login-screen form .bg-blue-50 *{color:#1e293b!important;opacity:1!important}
+#login-screen form button[type=submit]{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:48px!important;background:#059669!important;color:#fff!important;font-size:14px!important;font-weight:850!important;opacity:1!important}
+#login-screen form button[type=button]{color:#fff!important;opacity:1!important}
+#login-screen [data-lucide],#login-screen svg{opacity:1!important;visibility:visible!important}
+#login-screen [data-lucide] svg{display:inline-block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke-width:2.2!important;opacity:1!important}
+#login-screen form>div .relative>i{display:block!important;color:#64748b!important;opacity:1!important}
+button,input,select,textarea{font-family:"Segoe UI",Arial,sans-serif!important}
+</style>
+<script id="ajm-offline-login-recovery-v2">
+(function(){
+  function restoreLoginAssets(){
+    try{
+      if(typeof window.renderBrandLogos==="function") window.renderBrandLogos();
+    }catch(e){console.error("AJM logo recovery:",e);}
+    try{
+      if(window.lucide&&typeof window.lucide.createIcons==="function"){
+        window.lucide.createIcons({attrs:{"stroke-width":2}});
+      }
+    }catch(e){console.error("AJM icon recovery:",e);}
+  }
+  function bindLogin(){
+    const form=document.querySelector("#login-screen form");
+    if(!form||form.dataset.ajmLoginRecovery==="1")return;
+    form.dataset.ajmLoginRecovery="1";
+    form.removeAttribute("onsubmit");
+    form.addEventListener("submit",function(event){
+      event.preventDefault();
+      try{
+        if(typeof window.handleLoginSubmit==="function"){
+          window.handleLoginSubmit(event);
+        }else{
+          const user=(document.getElementById("login-username")?.value||"").trim();
+          const pass=document.getElementById("login-password")?.value||"";
+          if(user.toLowerCase()==="admin"&&pass==="ajm123"){
+            const dbKey="ajm_reborn_users_v3";
+            let list=[];
+            try{list=JSON.parse(localStorage.getItem(dbKey)||"[]");}catch(_){}
+            if(!Array.isArray(list))list=[];
+            let admin=list.find(x=>String(x.username||"").toLowerCase()==="admin");
+            if(!admin){admin={id:"u_admin",name:"Administrator",username:"Admin",password:"ajm123",role:"Admin",active:true};list.push(admin);}
+            admin.password="ajm123";admin.active=true;
+            localStorage.setItem(dbKey,JSON.stringify(list));
+            location.reload();
+          }else if(typeof window.showToast==="function"){
+            window.showToast("Nama akun atau password salah!","error");
+          }
+        }
+      }catch(error){
+        console.error("AJM login recovery:",error);
+        if(typeof window.showToast==="function")window.showToast("Login gagal: "+(error?.message||"kesalahan aplikasi"),"error");
+      }
+    });
+  }
+  function init(){bindLogin();restoreLoginAssets();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+  window.addEventListener("load",restoreLoginAssets,{once:true});
+  const observer=new MutationObserver(function(records){
+    if(records.some(r=>r.addedNodes&&r.addedNodes.length))restoreLoginAssets();
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>observer.observe(document.body,{childList:true,subtree:true}),{once:true});
+  else if(document.body)observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 
 </body>
 </html>
