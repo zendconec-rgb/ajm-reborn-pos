@@ -14161,11 +14161,6 @@ button,input,select,textarea{font-family:"Segoe UI",Arial,sans-serif!important}
   function init(){bindLogin();restoreLoginAssets();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
   window.addEventListener("load",restoreLoginAssets,{once:true});
-  const observer=new MutationObserver(function(records){
-    if(records.some(r=>r.addedNodes&&r.addedNodes.length))restoreLoginAssets();
-  });
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>observer.observe(document.body,{childList:true,subtree:true}),{once:true});
-  else if(document.body)observer.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 
