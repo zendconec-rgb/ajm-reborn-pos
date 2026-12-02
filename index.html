@@ -7,22 +7,20 @@
     <title>AJM Reborn - Sistem Kasir & Manajemen Bengkel Motor</title>
 
     <!-- Tailwind CSS CDN -->
-    <script defer src="https://cdn.tailwindcss.com"></script>
+    <script defer src="/vendor/tailwind.min.js"></script>
 
-    <!-- Font Inter & JetBrains Mono Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-
+    <!-- Offline font fallback: system sans-serif and monospace fonts are used. -->
     <!-- Lucide Icons CDN -->
-    <script defer src="https://unpkg.com/lucide@latest"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/qz-tray@2.3.0/qz-tray.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/index.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
+    <script defer src="/vendor/lucide.min.js"></script>
+    <script defer src="/vendor/qz-tray.min.js"></script>
+    <script defer src="/vendor/qrcode.min.js"></script>
+    <script defer src="/vendor/JsBarcode.all.min.js"></script>
+    <script defer src="/vendor/zxing-library.min.js"></script>
+    <script defer src="/vendor/zxing-browser.min.js"></script>
+    <script defer src="/vendor/supabase.min.js"></script>
+    <script defer src="/vendor/xlsx.full.min.js"></script>
+    <script defer src="/vendor/html2canvas.min.js" referrerpolicy="no-referrer"></script>
+    <script defer src="/vendor/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
     <script>
         // Fallback agar fungsi aplikasi tetap berjalan saat CDN ikon tidak tersedia.
         window.lucide = window.lucide || { createIcons: function() {} };
