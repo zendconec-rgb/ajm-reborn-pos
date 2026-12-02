@@ -4595,7 +4595,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         function applyAppearanceSettings() {
             document.body.dataset.theme = settings.appTheme || 'blue';
             document.body.classList.toggle('compact-ui', !!settings.appCompact);
-            document.body.style.fontFamily = `'${settings.appFontFamily || 'Inter'}', sans-serif`;
+            document.body.style.fontFamily = `'${settings.appFontFamily || 'Inter'}', 'Segoe UI', Arial, sans-serif`;
             const put=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
             put('set-app-theme',settings.appTheme||'blue'); put('set-app-font',settings.appFontFamily||'Inter');
             const c=document.getElementById('set-app-compact'); if(c)c.checked=!!settings.appCompact;
@@ -4795,7 +4795,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 
             // Tampilkan area kasir; login overlay wajib dilewati sebelum transaksi.
             navigateTo('kasir');
-            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+            refreshAjmIcons();
         }
 
         function loadAllData() {
@@ -7176,18 +7176,26 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
 
         function handleLoginSubmit(e) {
             e.preventDefault();
-            const uname = document.getElementById('login-username').value.trim();
-            const pass = document.getElementById('login-password').value;
+            const usernameEl = document.getElementById('login-username');
+            const passwordEl = document.getElementById('login-password');
+            const uname = String(usernameEl && usernameEl.value || '').trim();
+            const pass = String(passwordEl && passwordEl.value || '');
+            if (!uname || !pass) {
+                showToast('Masukkan username dan password terlebih dahulu.', 'error');
+                return;
+            }
+            if (!Array.isArray(users)) users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+            users = users.filter(u => u && typeof u === 'object');
 
             let matched = users.find(u =>
-                String(u.username || '').toLowerCase() === uname.toLowerCase() &&
-                u.password === pass
+                String(u.username || '').trim().toLowerCase() === uname.toLowerCase() &&
+                String(u.password == null ? '' : u.password) === pass
             );
 
             // Akun awal yang ditampilkan pada layar login harus selalu dapat digunakan.
             // Reset ini hanya dipicu saat pengguna secara eksplisit memasukkan kredensial awal.
             if (!matched && uname.toLowerCase() === 'admin' && pass === 'ajm123') {
-                matched = users.find(u => String(u.username || '').toLowerCase() === 'admin');
+                matched = users.find(u => String(u.username || '').trim().toLowerCase() === 'admin');
                 if (matched) {
                     matched.password = 'ajm123';
                     matched.active = true;
@@ -7228,7 +7236,7 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
                 showToast('Browser menolak menyimpan sesi login. Gunakan alamat dan browser yang sama serta izinkan penyimpanan situs.', 'error');
                 console.error('Simpan sesi:', e);
             }
-            document.getElementById('login-password').value = '';
+            if (passwordEl) passwordEl.value = '';
             syncLoginScreenVisibility();
             renderAccountManagementPanel();
             navigateTo('kasir');
@@ -7310,7 +7318,7 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
                         </div>
                     `;
                 }).join('');
-                lucide.createIcons();
+                refreshAjmIcons();
             }
         }
 
@@ -7744,39 +7752,57 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
         // ==========================================
         // 2F. LOGO BENGKEL & BARCODE OTOMATIS
         // ==========================================
+        function refreshAjmIcons() {
+            const iconLib = window.lucide;
+            if (iconLib && typeof iconLib.createIcons === 'function') {
+                try { iconLib.createIcons(); } catch (error) { console.warn('[AJM UI] Ikon Lucide gagal dirender:', error); }
+            }
+            // Fallback yang tetap terlihat bila file ikon lokal gagal dimuat.
+            const fallbackGlyphs = {
+                bike: '🏍', user: '●', lock: '🔒', 'eye': '◉', 'eye-off': '⊘',
+                menu: '☰', home: '⌂', 'shopping-cart': '🛒', settings: '⚙',
+                search: '⌕', plus: '+', minus: '−', x: '×', check: '✓',
+                printer: '▤', bluetooth: 'ᛒ', usb: '▣', calendar: '▦',
+                clock: '◷', 'log-out': '⇥', 'log-in': '⇥', user: '●'
+            };
+            document.querySelectorAll('i[data-lucide]').forEach(node => {
+                if (node.querySelector('svg')) return;
+                const key = String(node.getAttribute('data-lucide') || '').toLowerCase();
+                node.textContent = fallbackGlyphs[key] || '•';
+                node.setAttribute('aria-label', key || 'ikon');
+                node.style.display = 'inline-flex';
+                node.style.alignItems = 'center';
+                node.style.justifyContent = 'center';
+                node.style.fontFamily = 'Segoe UI Symbol, Segoe UI Emoji, sans-serif';
+                node.style.fontStyle = 'normal';
+                node.style.lineHeight = '1';
+                node.style.fontSize = '1.05em';
+            });
+        }
+
         function renderBrandLogos() {
-            const hasLogo = Boolean(settings.storeLogo);
+            const hasLogo = Boolean(settings && settings.storeLogo);
             const drawerLogoWrap = document.getElementById('drawer-brand-logo-wrap');
             const headerLogoWrap = document.getElementById('header-brand-logo-wrap');
             const loginLogoWrap = document.getElementById('login-brand-logo-wrap');
             const settingsPreviewBox = document.getElementById('settings-logo-preview-box');
+            const defaultLogoMarkup = '<img src="' + DEFAULT_AJM_LOGO_DATA_URL + '" alt="Logo AJM Reborn POS" class="w-full h-full object-contain">';
+            const source = hasLogo ? settings.storeLogo : DEFAULT_AJM_LOGO_DATA_URL;
 
-            if (hasLogo) {
-                drawerLogoWrap.innerHTML = `<img src="${settings.storeLogo}" alt="Logo" class="w-full h-full object-contain bg-white p-1">`;
-                headerLogoWrap.innerHTML = `<img src="${settings.storeLogo}" alt="Logo" class="w-full h-full object-contain bg-white p-0.5">`;
-                if (loginLogoWrap) loginLogoWrap.innerHTML = `<img src="${settings.storeLogo}" alt="Logo" class="w-full h-full object-contain bg-white p-1">`;
-                if (settingsPreviewBox) {
-                    settingsPreviewBox.innerHTML = `<img src="${settings.storeLogo}" alt="Logo Bengkel" class="w-full h-full object-contain p-1">`;
-                }
-            } else {
-                const defaultLogoMarkup = `<img src="${DEFAULT_AJM_LOGO_DATA_URL}" alt="Logo AJM Reborn POS" class="w-full h-full object-contain">`;
-                drawerLogoWrap.innerHTML = defaultLogoMarkup;
-                headerLogoWrap.innerHTML = defaultLogoMarkup;
-                if (loginLogoWrap) loginLogoWrap.innerHTML = defaultLogoMarkup;
-                if (settingsPreviewBox) {
-                    settingsPreviewBox.innerHTML = `<img src="${DEFAULT_AJM_LOGO_DATA_URL}" alt="Logo default AJM Reborn POS" class="w-full h-full object-contain">`;
-                }
-            }
-            if (loginLogoWrap) {
-                const loginLogoImage = loginLogoWrap.querySelector('img');
-                if (loginLogoImage) {
-                    loginLogoImage.onerror = function () {
-                        this.onerror = null;
-                        this.src = DEFAULT_AJM_LOGO_DATA_URL;
-                    };
-                }
-            }
-            lucide.createIcons();
+            [drawerLogoWrap, headerLogoWrap, loginLogoWrap, settingsPreviewBox].forEach((wrap, index) => {
+                if (!wrap) return;
+                const img = document.createElement('img');
+                img.src = source;
+                img.alt = index === 3 ? 'Logo AJM Reborn POS' : 'Logo AJM Reborn POS';
+                img.className = 'w-full h-full object-contain' + (index === 0 ? ' bg-white p-1' : '');
+                img.onerror = function () {
+                    if (this.dataset.fallbackApplied === '1') return;
+                    this.dataset.fallbackApplied = '1';
+                    this.src = DEFAULT_AJM_LOGO_DATA_URL;
+                };
+                wrap.replaceChildren(img);
+            });
+            refreshAjmIcons();
         }
 
         function handleLogoUpload(event) {
@@ -14756,4 +14782,90 @@ button,input,select,textarea{font-family:"Segoe UI",Arial,sans-serif!important}
     padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+        /* AJM Windows readability patch: sharper type, clear controls and visible brand mark. */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            color: #172033;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        body, button, input, select, textarea {
+            font-synthesis: none;
+            font-kerning: normal;
+        }
+        svg.lucide, [data-lucide] svg {
+            display: inline-block !important;
+            flex: 0 0 auto;
+            vertical-align: middle;
+            stroke-width: 2.15;
+            shape-rendering: geometricPrecision;
+        }
+        #login-screen {
+            font-family: 'Segoe UI', Arial, sans-serif !important;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+        #login-screen > div { border-radius: 22px; }
+        #login-screen #login-brand-logo-wrap {
+            width: 88px !important;
+            height: 88px !important;
+            min-width: 88px;
+            min-height: 88px;
+            background: #ffffff !important;
+            border: 2px solid rgba(255,255,255,.92) !important;
+            box-shadow: 0 8px 22px rgba(4,20,48,.24);
+        }
+        #login-screen #login-brand-logo-wrap img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+            image-rendering: auto;
+        }
+        #login-screen #login-store-title {
+            font-size: 25px !important;
+            line-height: 1.2 !important;
+            font-weight: 800 !important;
+            letter-spacing: -.35px;
+            color: #ffffff !important;
+        }
+        #login-screen label {
+            display: block;
+            font-size: 13px !important;
+            line-height: 1.45 !important;
+            font-weight: 700 !important;
+            color: #243247 !important;
+        }
+        #login-screen input {
+            min-height: 46px;
+            font-family: 'Segoe UI', Arial, sans-serif !important;
+            font-size: 15px !important;
+            line-height: 1.4 !important;
+            font-weight: 600 !important;
+            color: #172033 !important;
+            background: #ffffff !important;
+            border-color: #b8c5d6 !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+        #login-screen input::placeholder {
+            color: #77869a !important;
+            opacity: 1 !important;
+            font-weight: 400 !important;
+        }
+        #login-screen button {
+            min-height: 42px;
+            font-family: 'Segoe UI', Arial, sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            text-shadow: none !important;
+        }
+        #login-screen .text-xs { font-size: 12px !important; line-height: 1.45 !important; }
+        #login-screen .text-sm { font-size: 14px !important; }
+        #login-screen svg { opacity: 1 !important; }
 </style>
