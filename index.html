@@ -14375,6 +14375,40 @@ button,input,select,textarea{font-family:"Segoe UI",Arial,sans-serif!important}
 })();
 </script>
 
+<script id="ajm-startup-view-recovery">
+/* Recovery guard: prevent a blank application canvas if an optional startup renderer fails. */
+(function(){
+  function recoverVisibleApp(){
+    try{
+      const main=document.querySelector('body > main');
+      const cashier=document.getElementById('view-kasir');
+      const login=document.getElementById('login-screen');
+      if(main && cashier){
+        const visible=[...main.querySelectorAll('.app-view')].some(v=>!v.classList.contains('hidden') && getComputedStyle(v).display!=='none');
+        if(!visible){
+          cashier.classList.remove('hidden');
+          cashier.classList.add('flex');
+          cashier.style.display='flex';
+        }
+        main.style.display='flex';
+      }
+      if(login && !document.body.classList.contains('ajm-authenticated')){
+        login.classList.remove('hidden');
+        login.classList.add('flex');
+        login.style.display='flex';
+      }
+      if(window.lucide && typeof window.lucide.createIcons==='function'){
+        try{window.lucide.createIcons()}catch(iconError){console.warn('Icon recovery:',iconError)}
+      }
+    }catch(recoveryError){console.error('AJM startup view recovery failed:',recoveryError)}
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){setTimeout(recoverVisibleApp,1200)},{once:true});
+  }else{
+    setTimeout(recoverVisibleApp,1200);
+  }
+})();
+</script>
 </body>
 </html>
 
