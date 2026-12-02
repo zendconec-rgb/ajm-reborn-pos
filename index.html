@@ -2084,6 +2084,27 @@ body[data-header-pattern="racing"] .ajm-menu-header{background-image:repeating-l
 #view-master #master-add-btn{min-height:38px}
 @media(max-width:640px){#view-master #master-add-btn{padding:8px 10px!important;font-size:11px!important}}
 </style>
+<style id="ajm-master-add-position-and-report-tab-contrast">
+/* Tombol tambah berada pada slot khusus yang ditandai pada panel format kode. */
+#view-master #master-common-toolbar{width:100%;box-sizing:border-box}
+#view-master #master-add-btn{min-height:38px;height:38px;border-radius:12px;font-size:12px;letter-spacing:.1px}
+#view-master #master-add-btn svg{width:16px;height:16px;stroke-width:2.8}
+#view-master .master-sub-btn{color:#eaf4ff!important;text-shadow:0 1px 2px rgba(0,20,60,.55)!important;border-bottom-color:transparent!important}
+#view-master .master-sub-btn.text-royal-600{color:#fff!important;border-bottom-color:#facc15!important}
+#view-master .master-sub-btn:hover{color:#fff!important;background:rgba(255,255,255,.12)!important}
+/* Kapsul menu laporan: tulisan gelap pada tombol terang, putih pada tombol aktif biru. */
+#view-laporan .ajm-menu-header button{font-weight:800!important;text-shadow:none!important;opacity:1!important;filter:none!important}
+#view-laporan #rep-btn-utama{background:#fff!important;color:#073b82!important;border:1px solid #dbeafe!important}
+#view-laporan #rep-btn-piutang,#view-laporan #rep-btn-pelanggan,#view-laporan #rep-btn-kas{background:#eaf3ff!important;color:#12345b!important;border:1px solid #b9d4f4!important}
+#view-laporan #rep-btn-piutang:hover,#view-laporan #rep-btn-pelanggan:hover,#view-laporan #rep-btn-kas:hover{background:#fff!important;color:#073b82!important}
+#view-laporan .ajm-menu-header button[onclick*="exportFinancialReportCSV"]{background:#d1fae5!important;color:#065f46!important;border:1px solid #6ee7b7!important}
+#view-laporan .ajm-menu-header button span{color:inherit!important}
+@media(max-width:640px){
+ #view-master #master-common-toolbar{grid-template-columns:minmax(0,1fr) 124px!important;gap:8px!important}
+ #view-master #master-item-code-type-wrap{grid-column:1/-1}
+ #view-master #master-add-btn{width:124px;justify-self:end}
+}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased select-none overflow-hidden h-screen flex flex-col" style="height:100dvh">
 
@@ -2612,7 +2633,6 @@ body[data-header-pattern="racing"] .ajm-menu-header{background-image:repeating-l
                             Mekanik
                         </button>
                       </div>
-                      <button id="master-add-btn" onclick="handleMasterAddAction()" class="shrink-0 px-3 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md border border-amber-200 whitespace-nowrap"><i data-lucide="plus" class="w-4 h-4"></i><span id="master-add-label">+ Produk</span></button>
                     </div>
                 </div>
             </div>
@@ -2622,9 +2642,10 @@ body[data-header-pattern="racing"] .ajm-menu-header{background-image:repeating-l
                 <div class="max-w-5xl mx-auto">
                     <!-- Sub 1: Produk & Jasa -->
                     <div id="sub-master-produk" class="master-sub-content space-y-3">
-                        <div class="bg-white border border-indigo-100 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-end gap-3">
-                            <div class="flex-1"><p class="text-xs font-extrabold text-slate-800">Format kode otomatis Produk & Jasa</p><p class="text-[10px] text-slate-500 mt-0.5">Digunakan saat membuat kode item baru secara otomatis.</p></div>
-                            <label class="text-[11px] font-bold text-slate-700 sm:w-56">Jenis kode<select id="master-item-code-type" onchange="saveItemCodeType()" class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"><option value="EAN13">Barcode EAN-13</option><option value="CODE128">Barcode Code 128</option><option value="QR">QR Code</option></select></label>
+                        <div id="master-common-toolbar" class="bg-white border border-indigo-100 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_124px_224px] items-center gap-3">
+                            <div id="master-code-format-info" class="min-w-0"><p class="text-xs font-extrabold text-slate-800">Format kode otomatis Produk & Jasa</p><p class="text-[10px] text-slate-500 mt-0.5">Digunakan saat membuat kode item baru secara otomatis.</p></div>
+                            <button id="master-add-btn" type="button" onclick="handleMasterAddAction()" class="w-full min-h-[38px] px-3 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-md border border-amber-200 whitespace-nowrap"><i data-lucide="plus" class="w-4 h-4"></i><span id="master-add-label">Produk</span></button>
+                            <label id="master-item-code-type-wrap" class="text-[11px] font-bold text-slate-700">Jenis kode<select id="master-item-code-type" onchange="saveItemCodeType()" class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"><option value="EAN13">Barcode EAN-13</option><option value="CODE128">Barcode Code 128</option><option value="QR">QR Code</option></select></label>
                         </div>
 
                         <div class="bg-blue-50/80 border border-blue-200/80 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -9716,13 +9737,20 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             targetContent.classList.remove('hidden');
 
             const labels = {
-                'master-produk': '+ Produk',
-                'master-kategori': '+ Kategori',
-                'master-pelanggan': '+ Pelanggan',
-                'master-mekanik': '+ Mekanik'
+                'master-produk': 'Produk',
+                'master-kategori': 'Kategori',
+                'master-pelanggan': 'Pelanggan',
+                'master-mekanik': 'Mekanik'
             };
             const addLabel = document.getElementById('master-add-label');
-            if (addLabel) addLabel.textContent = labels[subRoute] || '+ Tambah';
+            if (addLabel) addLabel.textContent = labels[subRoute] || 'Tambah';
+            const codeInfo = document.getElementById('master-code-format-info');
+            const codeType = document.getElementById('master-item-code-type-wrap');
+            const isProductSub = subRoute === 'master-produk';
+            if (codeInfo) codeInfo.classList.toggle('hidden', !isProductSub);
+            if (codeType) codeType.classList.toggle('hidden', !isProductSub);
+            const commonToolbar = document.getElementById('master-common-toolbar');
+            if (commonToolbar) commonToolbar.classList.toggle('sm:grid-cols-[minmax(0,1fr)_124px_224px]', isProductSub);
 
             // Tombol cetak dan impor sekarang berada di dalam panel Produk & Jasa,
             // bukan lagi di toolbar header. Jangan akses ID toolbar lama yang sudah dihapus.
