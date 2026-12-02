@@ -1959,6 +1959,27 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         button[onclick*="card-drive-settings"],
         button[onclick*="card-supabase-settings"] { display: none !important; }
     </style>
+
+<style id="ajm-drawer-header-contrast-fix">
+/* Explicit fallback: custom royal palette was not generated, leaving white text on a white header. */
+#app-drawer > div:first-child {
+  background: linear-gradient(135deg, #102b63 0%, #174a91 52%, #2563a8 100%) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+#app-drawer > div:first-child #drawer-store-name,
+#app-drawer > div:first-child #drawer-store-address,
+#app-drawer > div:first-child span,
+#app-drawer > div:first-child strong,
+#app-drawer > div:first-child button:not(#drawer-shift-pill) {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.28);
+}
+#app-drawer > div:first-child #drawer-brand-logo-wrap { background: rgba(255,255,255,.16) !important; }
+#app-drawer > div:first-child #drawer-shift-pill { color: #ffffff !important; background: #059669 !important; }
+#app-drawer > div:first-child .border-t { border-color: rgba(255,255,255,.28) !important; }
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased select-none overflow-hidden h-screen flex flex-col" style="height:100dvh">
 
@@ -2048,7 +2069,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
     <div id="drawer-backdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-40 hidden transition-opacity"></div>
     <aside id="app-drawer" class="fixed top-0 left-0 bottom-0 w-76 max-w-[84vw] bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-out shadow-2xl flex flex-col">
         <!-- Drawer Profile Header -->
-        <div class="bg-gradient-to-br from-royal-800 via-royal-700 to-royal-600 p-4 text-white shrink-0">
+        <div class="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-4 text-white shrink-0">
             <div class="flex items-start justify-between mb-3">
                 <div id="drawer-brand-logo-wrap" class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/25 shadow-inner overflow-hidden">
                     <i data-lucide="bike" class="w-6 h-6 text-amber-300"></i>
