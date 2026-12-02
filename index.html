@@ -2006,6 +2006,66 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 #app-drawer > div:first-child #drawer-shift-pill { color: #ffffff !important; background: #059669 !important; }
 #app-drawer > div:first-child .border-t { border-color: rgba(255,255,255,.28) !important; }
 </style>
+
+<style id="ajm-all-menu-headers-automotive-blue">
+/* AJM Reborn — satu standar header biru otomotif untuk SEMUA halaman/menu.
+   Lapisan ini diletakkan paling akhir agar tidak ditimpa tema lama. */
+.app-view .ajm-menu-header,
+.ajm-menu-header {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  color:#fff !important;
+  background-color:#0647a8 !important;
+  background-image:
+    radial-gradient(circle at 88% 22%, rgba(95,190,255,.30) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 22%, transparent 0 22px, rgba(255,255,255,.10) 23px 24px, transparent 25px),
+    repeating-linear-gradient(135deg, transparent 0 17px, rgba(255,255,255,.055) 18px 20px, transparent 21px 38px),
+    linear-gradient(112deg,#003b83 0%,#0757bd 42%,#087bd2 72%,#06449a 100%) !important;
+  border-color:rgba(255,255,255,.22) !important;
+  box-shadow:0 5px 16px rgba(0,45,110,.20), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+.ajm-menu-header::after {
+  content:"";
+  position:absolute !important;
+  z-index:-1 !important;
+  pointer-events:none !important;
+  right:-34px !important;
+  top:-54px !important;
+  width:190px !important;
+  height:190px !important;
+  border:2px solid rgba(255,255,255,.12) !important;
+  border-radius:50% !important;
+  background:
+    repeating-conic-gradient(from 0deg,rgba(255,255,255,.13) 0deg 7deg,transparent 7deg 15deg) !important;
+  -webkit-mask:radial-gradient(circle,transparent 0 35%,#000 36% 58%,transparent 59%) !important;
+  mask:radial-gradient(circle,transparent 0 35%,#000 36% 58%,transparent 59%) !important;
+}
+.ajm-menu-header h1,
+.ajm-menu-header h2,
+.ajm-menu-header h3,
+.ajm-menu-header h4,
+.ajm-menu-header .font-bold,
+.ajm-menu-header .font-extrabold,
+.ajm-menu-header .font-semibold {
+  color:#fff !important;
+  text-shadow:0 1px 2px rgba(0,20,65,.35) !important;
+}
+.ajm-menu-header p,
+.ajm-menu-header small,
+.ajm-menu-header .text-slate-400,
+.ajm-menu-header .text-slate-500,
+.ajm-menu-header .text-slate-600,
+.ajm-menu-header .text-gray-500,
+.ajm-menu-header .text-gray-600 {
+  color:#dceeff !important;
+}
+.ajm-menu-header svg,
+.ajm-menu-header i { filter:drop-shadow(0 1px 1px rgba(0,20,65,.25)); }
+.ajm-menu-header .bg-amber-400,
+.ajm-menu-header .bg-yellow-400 { color:#10213c !important; text-shadow:none !important; }
+</style>
+
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased select-none overflow-hidden h-screen flex flex-col" style="height:100dvh">
 
