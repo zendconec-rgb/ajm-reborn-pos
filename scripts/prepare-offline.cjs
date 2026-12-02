@@ -8,7 +8,7 @@ const out = path.join(root, 'vendor');
 fs.mkdirSync(out, { recursive: true });
 const assets = [
   ['tailwind.min.js', 'https://cdn.tailwindcss.com'],
-  ['lucide.min.js', 'https://unpkg.com/lucide@latest'],
+  ['lucide.min.js', 'https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js'],
   ['qz-tray.min.js', 'https://cdn.jsdelivr.net/npm/qz-tray@2.3.0/qz-tray.min.js'],
   ['qrcode.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'],
   ['JsBarcode.all.min.js', 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js'],
