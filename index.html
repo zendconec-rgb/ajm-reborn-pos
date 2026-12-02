@@ -1958,6 +1958,32 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         #card-drive-settings, #card-supabase-settings,
         button[onclick*="card-drive-settings"],
         button[onclick*="card-supabase-settings"] { display: none !important; }
+
+        /* Header seluruh menu utama: biru solid agar judul selalu terbaca di Windows/WebView. */
+        .ajm-menu-header {
+            background: linear-gradient(105deg, #123b82 0%, #174ea6 55%, #2563c7 100%) !important;
+            color: #ffffff !important;
+            border-color: rgba(255,255,255,.18) !important;
+            box-shadow: 0 4px 12px rgba(15, 45, 95, .12);
+        }
+        .ajm-menu-header h2,
+        .ajm-menu-header h3,
+        .ajm-menu-header .font-bold.text-slate-800,
+        .ajm-menu-header .font-extrabold.text-slate-800 {
+            color: #ffffff !important;
+        }
+        .ajm-menu-header p,
+        .ajm-menu-header .text-slate-500,
+        .ajm-menu-header .text-slate-600 {
+            color: #dbeafe !important;
+        }
+        .ajm-menu-header .border-b {
+            border-color: rgba(255,255,255,.22) !important;
+        }
+        .ajm-menu-header button:not([class*="bg-"]) {
+            color: #ffffff;
+        }
+
     </style>
 
 <style id="ajm-drawer-header-contrast-fix">
@@ -2434,7 +2460,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         <!-- VIEW 2: ANTRIAN SERVIS (WORK ORDER)    -->
         <!-- ====================================== -->
         <section id="view-servis" class="app-view hidden flex-1 flex-col overflow-hidden bg-slate-100">
-            <div class="p-3.5 bg-white border-b border-slate-200 shrink-0">
+            <div class="ajm-menu-header p-3.5 border-b border-slate-200 shrink-0">
                 <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
                         <h2 class="font-bold text-slate-800 text-base">Antrian Servis Bengkel (Work Order)</h2>
@@ -2458,7 +2484,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         <!-- VIEW 3: RIWAYAT TRANSAKSI              -->
         <!-- ====================================== -->
         <section id="view-riwayat" class="app-view hidden flex-1 flex-col overflow-hidden bg-slate-100">
-            <div class="p-3.5 bg-white border-b border-slate-200 shrink-0">
+            <div class="ajm-menu-header p-3.5 border-b border-slate-200 shrink-0">
                 <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
                         <h2 class="font-bold text-slate-800 text-base">Riwayat Transaksi & Piutang</h2>
@@ -2489,7 +2515,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         <!-- ====================================== -->
         <section id="view-master" class="app-view hidden flex-1 flex-col overflow-hidden bg-slate-100">
             <!-- Sub-Navbar Master Data -->
-            <div class="bg-white border-b border-slate-200 px-3 pt-2.5 shrink-0">
+            <div class="ajm-menu-header border-b border-slate-200 px-3 pt-2.5 shrink-0">
                 <div class="max-w-5xl mx-auto">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <h2 class="font-bold text-slate-800 text-base">Master Data Bengkel</h2>
@@ -2608,7 +2634,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         <!-- VIEW 5: STOK OPNAME & STOK MENIPIS     -->
         <!-- ====================================== -->
         <section id="view-stok" class="app-view hidden flex-1 flex-col overflow-hidden bg-slate-100">
-            <div class="bg-white border-b border-slate-200 px-3.5 pt-3 shrink-0">
+            <div class="ajm-menu-header border-b border-slate-200 px-3.5 pt-3 shrink-0">
                 <div class="max-w-5xl mx-auto">
                     <div class="flex items-center justify-between mb-2">
                         <div>
@@ -2644,7 +2670,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
         <!-- VIEW 6: KEUANGAN & LAPORAN             -->
         <!-- ====================================== -->
         <section id="view-laporan" class="app-view hidden flex-1 flex-col overflow-hidden bg-slate-100">
-            <div class="bg-white border-b border-slate-200 px-3.5 pt-3 shrink-0">
+            <div class="ajm-menu-header border-b border-slate-200 px-3.5 pt-3 shrink-0">
                 <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
                     <div>
                         <h2 class="font-bold text-slate-800 text-base">Keuangan & Laporan Bengkel</h2>
@@ -2883,7 +2909,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             <div class="max-w-5xl mx-auto space-y-4">
 
                 <!-- Banner Navigasi Cepat Pengaturan -->
-                <div class="bg-gradient-to-r from-royal-800 via-royal-700 to-royal-600 text-white rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="ajm-menu-header rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">Pengaturan Sistem</span>
