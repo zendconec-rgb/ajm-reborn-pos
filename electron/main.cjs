@@ -566,7 +566,32 @@ async function createWindow() {
     }
   });
 
-  mainWindow.once('ready-to-show', () => mainWindow.show());
+  // Show the POS as soon as its document has been parsed. Do not leave
+  // users staring at a hidden/black Electron window while remote CDN assets load.
+  let windowShown = false;
+  const showMainWindow = () => {
+    if (windowShown || !mainWindow || mainWindow.isDestroyed()) return;
+    windowShown = true;
+    mainWindow.show();
+  };
+  mainWindow.webContents.once('dom-ready', showMainWindow);
+  mainWindow.once('ready-to-show', showMainWindow);
+  const startupRevealTimer = setTimeout(showMainWindow, 2500);
+  mainWindow.webContents.on('did-fail-load', (_event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+    if (isMainFrame) {
+      console.error('[AJM Startup] Main document failed to load:', errorCode, errorDescription, validatedURL);
+      if (!windowShown && mainWindow && !mainWindow.isDestroyed()) {
+        dialog.showErrorBox('AJM Reborn POS', 'Halaman aplikasi gagal dimuat. Silakan tutup dan buka kembali.\n' + errorDescription);
+      }
+    }
+  });
+  mainWindow.webContents.on('render-process-gone', (_event, details) => {
+    console.error('[AJM Startup] Renderer process stopped:', details);
+  });
+  mainWindow.webContents.on('console-message', (_event, details) => {
+    if (details.level >= 2) console.error('[AJM Renderer]', details.message, 'line:', details.lineNumber);
+  });
+  mainWindow.on('closed', () => clearTimeout(startupRevealTimer));
   mainWindow.on('close', (event) => {
     if (allowWindowClose) return;
     event.preventDefault();
