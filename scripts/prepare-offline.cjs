@@ -14,7 +14,6 @@ const assets = [
   ['JsBarcode.all.min.js', 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js'],
   ['zxing-library.min.js', 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'],
   ['zxing-browser.min.js', 'https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/index.min.js'],
-  ['supabase.min.js', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'],
   ['xlsx.full.min.js', 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'],
   ['html2canvas.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'],
   ['jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js']
