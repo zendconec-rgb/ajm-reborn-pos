@@ -2066,6 +2066,24 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 .ajm-menu-header .bg-yellow-400 { color:#10213c !important; text-shadow:none !important; }
 </style>
 
+<style id="ajm-theme-and-header-pattern-options">
+body[data-theme="royal"] .ajm-menu-header{background-image:linear-gradient(110deg,#071f5c,#1246a5,#2474d8)!important}
+body[data-theme="cyan"] .ajm-menu-header{background-image:linear-gradient(110deg,#064e78,#087cae,#16b8d4)!important}
+body[data-theme="emerald"] .ajm-menu-header{background-image:linear-gradient(110deg,#064e3b,#047857,#10b981)!important}
+body[data-theme="violet"] .ajm-menu-header{background-image:linear-gradient(110deg,#3b0764,#6d28d9,#a78bfa)!important}
+body[data-theme="crimson"] .ajm-menu-header{background-image:linear-gradient(110deg,#650b1d,#b91c1c,#f05252)!important}
+body[data-theme="orange"] .ajm-menu-header{background-image:linear-gradient(110deg,#7c2d12,#c2410c,#fb923c)!important}
+body[data-theme="graphite"] .ajm-menu-header{background-image:linear-gradient(110deg,#111827,#334155,#64748b)!important}
+body[data-theme="dark"] .ajm-menu-header{background-image:linear-gradient(110deg,#020617,#172554,#1e3a8a)!important}
+body[data-header-pattern="plain"] .ajm-menu-header{background-image:linear-gradient(110deg,#063b83,#0757bd,#087bd2)!important}
+body[data-header-pattern="diagonal"] .ajm-menu-header{background-image:repeating-linear-gradient(135deg,transparent 0 13px,rgba(255,255,255,.12) 14px 16px,transparent 17px 31px),linear-gradient(110deg,#063b83,#0757bd,#087bd2)!important}
+body[data-header-pattern="carbon"] .ajm-menu-header{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,15,45,.12) 0 2px,transparent 2px 6px),linear-gradient(110deg,#082b5e,#0757bd,#063b83)!important}
+body[data-header-pattern="honeycomb"] .ajm-menu-header{background-image:radial-gradient(circle at 10px 8px,rgba(255,255,255,.15) 1.5px,transparent 2px),radial-gradient(circle at 20px 18px,rgba(255,255,255,.10) 1.5px,transparent 2px),linear-gradient(110deg,#063b83,#0757bd,#087bd2)!important;background-size:30px 26px,30px 26px,auto!important}
+body[data-header-pattern="gear"] .ajm-menu-header:after{content:"⚙";position:absolute;right:22px;top:-34px;font-size:150px;line-height:1;color:rgba(255,255,255,.10);z-index:-1;pointer-events:none}
+body[data-header-pattern="racing"] .ajm-menu-header{background-image:repeating-linear-gradient(125deg,transparent 0 22px,rgba(255,255,255,.10) 23px 26px,transparent 27px 48px),linear-gradient(110deg,#063b83,#0757bd,#087bd2)!important}
+#view-master #master-add-btn{min-height:38px}
+@media(max-width:640px){#view-master #master-add-btn{padding:8px 10px!important;font-size:11px!important}}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased select-none overflow-hidden h-screen flex flex-col" style="height:100dvh">
 
@@ -2579,30 +2597,9 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 <div class="max-w-5xl mx-auto">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <h2 class="font-bold text-slate-800 text-base">Master Data Bengkel</h2>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button id="master-barcode-label-btn" onclick="openBarcodeLabelModal()" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
-                                <i data-lucide="barcode" class="w-3.5 h-3.5 text-amber-700"></i>
-                                <span>Cetak Per Produk</span>
-                            </button>
-                            <button id="master-barcode-bulk-btn" onclick="openBulkAllBarcodesModal()" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
-                                <i data-lucide="printer" class="w-3.5 h-3.5 text-indigo-700"></i>
-                                <span>Cetak Massal Semua</span>
-                            </button>
-                            <button id="master-csv-template-btn" onclick="downloadProductCsvTemplate()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
-                                <i data-lucide="file-down" class="w-3.5 h-3.5 text-royal-600"></i>
-                                <span>Template Excel</span>
-                            </button>
-                            <button id="master-csv-upload-btn" onclick="openCsvBulkModal()" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-[11px] font-bold flex items-center gap-1 transition">
-                                <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
-                                <span>Unggah Excel</span>
-                            </button>
-                            <button id="master-add-btn" onclick="handleMasterAddAction()" class="px-3 py-1.5 bg-royal-600 hover:bg-royal-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 transition shadow-xs">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                <span id="master-add-label">Tambah Produk</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex gap-1 overflow-x-auto no-scrollbar">                        <button onclick="switchMasterSubTab('master-produk')" data-sub="master-produk" class="master-sub-btn px-3.5 py-2 text-xs font-bold border-b-2 border-royal-600 text-royal-600 whitespace-nowrap">
+                                            </div>
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                      <div class="flex gap-1 overflow-x-auto no-scrollbar min-w-0">                        <button onclick="switchMasterSubTab('master-produk')" data-sub="master-produk" class="master-sub-btn px-3.5 py-2 text-xs font-bold border-b-2 border-royal-600 text-royal-600 whitespace-nowrap">
                             Produk & Jasa
                         </button>
                         <button onclick="switchMasterSubTab('master-kategori')" data-sub="master-kategori" class="master-sub-btn px-3.5 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
@@ -2614,6 +2611,8 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                         <button onclick="switchMasterSubTab('master-mekanik')" data-sub="master-mekanik" class="master-sub-btn px-3.5 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
                             Mekanik
                         </button>
+                      </div>
+                      <button id="master-add-btn" onclick="handleMasterAddAction()" class="shrink-0 px-3 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md border border-amber-200 whitespace-nowrap"><i data-lucide="plus" class="w-4 h-4"></i><span id="master-add-label">+ Produk</span></button>
                     </div>
                 </div>
             </div>
@@ -3012,11 +3011,19 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 <!-- PENGATURAN TAMPILAN APLIKASI -->
                 <div id="card-appearance-settings" class="settings-panel bg-white rounded-2xl border border-violet-200 p-4 sm:p-5 shadow-sm space-y-3 hidden">
                     <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center"><i data-lucide="palette" class="w-5 h-5"></i></div><div><h3 class="font-extrabold text-sm text-slate-800">Tampilan & Tema Aplikasi</h3><p class="text-xs text-slate-500">Atur warna, jenis huruf dan kepadatan tampilan.</p></div></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <label class="text-[11px] font-bold text-slate-700">Tema warna<select id="set-app-theme" onchange="saveAppearanceSettings()" class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"><option value="blue">Biru Modern</option><option value="emerald">Hijau</option><option value="violet">Ungu</option><option value="dark">Gelap</option></select></label>
-                        <label class="text-[11px] font-bold text-slate-700">Jenis huruf<select id="set-app-font" onchange="saveAppearanceSettings()" class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"><option>Inter</option><option>Arial</option><option>Roboto</option><option>Verdana</option></select></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <label class="text-[11px] font-bold text-slate-700">Tema warna<select id="set-app-theme" onchange="saveAppearanceSettings()" class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                          <option value="blue">Biru Modern</option><option value="royal">Biru Royal</option><option value="cyan">Biru Elektrik</option><option value="emerald">Hijau Emerald</option><option value="violet">Ungu</option><option value="crimson">Merah Sport</option><option value="orange">Oranye Racing</option><option value="graphite">Graphite</option><option value="dark">Gelap</option>
+                        </select></label>
+                        <label class="text-[11px] font-bold text-slate-700">Jenis huruf<select id="set-app-font" onchange="saveAppearanceSettings()" class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                          <option>Inter</option><option>Roboto</option><option>Arial</option><option>Segoe UI</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Georgia</option><option>system-ui</option>
+                        </select></label>
+                        <label class="text-[11px] font-bold text-slate-700">Motif header<select id="set-header-pattern" onchange="saveAppearanceSettings()" class="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                          <option value="racing">Racing Stripe</option><option value="diagonal">Diagonal Sport</option><option value="carbon">Carbon Fiber</option><option value="honeycomb">Honeycomb</option><option value="gear">Gear / Roda Gigi</option><option value="plain">Polos</option>
+                        </select></label>
                         <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 mt-4"><input id="set-app-compact" type="checkbox" onchange="saveAppearanceSettings()" class="rounded text-royal-600"> Mode ringkas</label>
                     </div>
+                    <p class="text-[10px] text-slate-500">Pilihan tema, font, dan motif header tersimpan otomatis dan diterapkan ke seluruh header menu.</p>
                 </div>
 
                 <!-- MASTER METODE PEMBAYARAN -->
@@ -4701,16 +4708,23 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 
         function applyAppearanceSettings() {
             document.body.dataset.theme = settings.appTheme || 'blue';
+            document.body.dataset.headerPattern = settings.headerPattern || 'racing';
             document.body.classList.toggle('compact-ui', !!settings.appCompact);
-            document.body.style.fontFamily = `'${settings.appFontFamily || 'Inter'}', 'Segoe UI', Arial, sans-serif`;
+            const font=settings.appFontFamily || 'Inter';
+            document.body.style.fontFamily = font === 'system-ui' ? 'system-ui, sans-serif' : `'${font}', 'Segoe UI', Arial, sans-serif`;
             const put=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
-            put('set-app-theme',settings.appTheme||'blue'); put('set-app-font',settings.appFontFamily||'Inter');
+            put('set-app-theme',settings.appTheme||'blue'); put('set-app-font',font); put('set-header-pattern',settings.headerPattern||'racing');
             const c=document.getElementById('set-app-compact'); if(c)c.checked=!!settings.appCompact;
         }
         function saveAppearanceSettings() {
-            settings.appTheme=document.getElementById('set-app-theme').value;
-            settings.appFontFamily=document.getElementById('set-app-font').value;
-            settings.appCompact=document.getElementById('set-app-compact').checked;
+            const theme=document.getElementById('set-app-theme');
+            const font=document.getElementById('set-app-font');
+            const pattern=document.getElementById('set-header-pattern');
+            const compact=document.getElementById('set-app-compact');
+            if(theme) settings.appTheme=theme.value;
+            if(font) settings.appFontFamily=font.value;
+            if(pattern) settings.headerPattern=pattern.value;
+            if(compact) settings.appCompact=compact.checked;
             saveAllData(); applyAppearanceSettings(); showToast('Tampilan aplikasi berhasil diperbarui.');
         }
         function applyPrintLayoutSettings() {
