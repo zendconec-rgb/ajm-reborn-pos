@@ -9752,9 +9752,7 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             const commonToolbar = document.getElementById('master-common-toolbar');
             if (commonToolbar) commonToolbar.classList.toggle('sm:grid-cols-[minmax(0,1fr)_124px_224px]', isProductSub);
 
-            // Tombol cetak dan impor sekarang berada di dalam panel Produk & Jasa,
-            // bukan lagi di toolbar header. Jangan akses ID toolbar lama yang sudah dihapus.
-            const isProductSub = subRoute === 'master-produk';
+            // Tombol cetak dan impor hanya ditampilkan pada submenu Produk & Jasa.
             ['master-barcode-label-btn','master-barcode-bulk-btn','master-csv-template-btn','master-csv-upload-btn']
                 .forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !isProductSub); });
 
