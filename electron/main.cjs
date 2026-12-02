@@ -380,9 +380,8 @@ function configureAutoUpdates() {
     });
   };
 
-  // Allow the POS screen to finish loading before checking in the background.
-  setTimeout(check, 20000);
-  updateCheckTimer = setInterval(check, 6 * 60 * 60 * 1000);
+  // FULL OFFLINE: jangan melakukan pemeriksaan atau unduhan update otomatis.
+  // Pembaruan tetap dapat diperiksa manual ketika pengguna sengaja memilihnya.
 }
 
 if (!app.requestSingleInstanceLock()) {
