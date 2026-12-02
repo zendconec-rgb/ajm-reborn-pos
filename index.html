@@ -7,19 +7,19 @@
     <title>AJM Reborn - Sistem Kasir & Manajemen Bengkel Motor</title>
 
     <!-- Tailwind CSS CDN -->
-    <script defer src="/vendor/tailwind.min.js"></script>
+    <script defer src="./vendor/tailwind.min.js"></script>
 
     <!-- Offline font fallback: system sans-serif and monospace fonts are used. -->
     <!-- Lucide Icons CDN -->
-    <script defer src="/vendor/lucide.min.js"></script>
-    <script defer src="/vendor/qz-tray.min.js"></script>
-    <script defer src="/vendor/qrcode.min.js"></script>
-    <script defer src="/vendor/JsBarcode.all.min.js"></script>
-    <script defer src="/vendor/zxing-library.min.js"></script>
-    <script defer src="/vendor/zxing-browser.min.js"></script>
-    <script defer src="/vendor/xlsx.full.min.js"></script>
-    <script defer src="/vendor/html2canvas.min.js" referrerpolicy="no-referrer"></script>
-    <script defer src="/vendor/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
+    <script defer src="./vendor/lucide.min.js"></script>
+    <script defer src="./vendor/qz-tray.min.js"></script>
+    <script defer src="./vendor/qrcode.min.js"></script>
+    <script defer src="./vendor/JsBarcode.all.min.js"></script>
+    <script defer src="./vendor/zxing-library.min.js"></script>
+    <script defer src="./vendor/zxing-browser.min.js"></script>
+    <script defer src="./vendor/xlsx.full.min.js"></script>
+    <script defer src="./vendor/html2canvas.min.js" referrerpolicy="no-referrer"></script>
+    <script defer src="./vendor/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
     <script>
         // Fallback agar fungsi aplikasi tetap berjalan saat CDN ikon tidak tersedia.
         window.lucide = window.lucide || { createIcons: function() {} };
@@ -6967,6 +6967,25 @@ html, body { font-family:"Segoe UI",Arial,sans-serif!important; -webkit-font-smo
 #app-drawer .drawer-footer p { font-size:10px!important; }
 #app-topbar,#app-topbar * { text-rendering:optimizeLegibility; }
 button,input,select,textarea { font-family:"Segoe UI",Arial,sans-serif!important; }
+
+/* Login screen fallback styles: tetap tajam dan terbaca pada file:// Electron. */
+#login-screen { background:linear-gradient(135deg,#10264b 0%,#173b70 52%,#0f1d38 100%)!important; color:#1e293b!important; opacity:1!important; filter:none!important; }
+#login-screen > div { width:min(100%,440px)!important; background:#fff!important; border:1px solid rgba(255,255,255,.55)!important; border-radius:24px!important; box-shadow:0 24px 64px rgba(2,8,23,.35)!important; overflow:hidden!important; }
+#login-screen > div > div:first-child { display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; min-height:178px!important; padding:22px 20px!important; background:linear-gradient(120deg,#173b70,#1d4ed8)!important; color:#fff!important; }
+#login-brand-logo-wrap { display:flex!important; width:68px!important; height:68px!important; min-width:68px!important; min-height:68px!important; margin:0 auto 10px!important; align-items:center!important; justify-content:center!important; background:rgba(255,255,255,.16)!important; border:1px solid rgba(255,255,255,.45)!important; border-radius:17px!important; overflow:hidden!important; }
+#login-brand-logo-wrap img { display:block!important; width:100%!important; height:100%!important; object-fit:contain!important; background:#fff!important; padding:4px!important; }
+#login-brand-logo-wrap svg { display:block!important; width:34px!important; height:34px!important; color:#fff!important; stroke:#fff!important; }
+#login-store-title { color:#fff!important; font-size:23px!important; font-weight:850!important; line-height:1.2!important; }
+#login-screen > div > div:first-child p { color:#eaf2ff!important; opacity:1!important; font-weight:650!important; }
+#login-net-pill { color:#f1f7ff!important; background:rgba(255,255,255,.16)!important; opacity:1!important; }
+#login-screen form { display:flex!important; flex-direction:column!important; gap:14px!important; padding:22px!important; background:#fff!important; color:#1e293b!important; }
+#login-screen form label { display:block!important; color:#263449!important; font-size:13px!important; font-weight:800!important; margin-bottom:5px!important; }
+#login-screen form input { width:100%!important; min-height:43px!important; background:#f8fafc!important; color:#172033!important; border:1px solid #cbd5e1!important; border-radius:12px!important; font-size:14px!important; font-weight:650!important; opacity:1!important; }
+#login-screen form input::placeholder { color:#64748b!important; opacity:1!important; }
+#login-screen form .bg-blue-50 { background:#eff6ff!important; border:1px solid #bfdbfe!important; color:#1e293b!important; }
+#login-screen form .bg-blue-50 * { color:#1e293b!important; opacity:1!important; }
+#login-screen form button[type="submit"] { min-height:46px!important; background:#059669!important; color:#fff!important; font-size:14px!important; font-weight:850!important; opacity:1!important; }
+#login-screen [data-lucide] svg { display:inline-block!important; width:18px!important; height:18px!important; stroke-width:2.2!important; opacity:1!important; }
 </style>
 <script id="ajm-offline-icon-recovery">
 (function () {
@@ -7215,10 +7234,24 @@ button,input,select,textarea { font-family:"Segoe UI",Arial,sans-serif!important
             const uname = document.getElementById('login-username').value.trim();
             const pass = document.getElementById('login-password').value;
 
-            const matched = users.find(u =>
-                u.username.toLowerCase() === uname.toLowerCase() &&
+            let matched = users.find(u =>
+                String(u.username || '').toLowerCase() === uname.toLowerCase() &&
                 u.password === pass
             );
+
+            // Akun awal yang ditampilkan pada layar login harus selalu dapat digunakan.
+            // Reset ini hanya dipicu saat pengguna secara eksplisit memasukkan kredensial awal.
+            if (!matched && uname.toLowerCase() === 'admin' && pass === 'ajm123') {
+                matched = users.find(u => String(u.username || '').toLowerCase() === 'admin');
+                if (matched) {
+                    matched.password = 'ajm123';
+                    matched.active = true;
+                } else {
+                    matched = { id: 'u_admin', name: 'Administrator', username: 'Admin', password: 'ajm123', role: 'Admin', active: true };
+                    users.push(matched);
+                }
+                try { saveAllData(); } catch (storageError) { console.error('Gagal menyimpan akun awal Admin:', storageError); }
+            }
 
             if (!matched) {
                 showToast('Nama akun atau password salah!', 'error');
