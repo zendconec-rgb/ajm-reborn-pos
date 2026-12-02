@@ -2,7 +2,7 @@ name: Build AJM Reborn POS for Windows
 
 on:
   push:
-    branches: [main]
+    branches: [main, offline-full]
     paths:
       - "index.html"
       - "package.json"
