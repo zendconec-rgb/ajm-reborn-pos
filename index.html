@@ -6950,6 +6950,44 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
 }
 </style>
 
+
+<style id="ajm-offline-clarity-fix">
+html, body { font-family:"Segoe UI",Arial,sans-serif!important; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+#drawer-backdrop { background:rgba(15,23,42,.34)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+#app-drawer { background:#fff!important; color:#1e293b!important; opacity:1!important; filter:none!important; -webkit-font-smoothing:antialiased; }
+#app-drawer > div:first-child { background:linear-gradient(135deg,#172554 0%,#1e40af 58%,#2563eb 100%)!important; color:#fff!important; min-height:164px; }
+#app-drawer > div:first-child h2,#app-drawer > div:first-child strong,#app-drawer > div:first-child .text-white { color:#fff!important; }
+#app-drawer > div:first-child p,#app-drawer > div:first-child .text-blue-100 { color:#eaf2ff!important; }
+#app-drawer nav { background:#fff!important; }
+#app-drawer nav button,#app-drawer nav a { color:#1e293b!important; font-family:"Segoe UI",Arial,sans-serif!important; font-size:13px!important; font-weight:700!important; line-height:1.45!important; min-height:39px; }
+#app-drawer nav button svg,#app-drawer nav a svg,#app-drawer [data-lucide] svg { display:inline-block!important; width:18px!important; height:18px!important; min-width:18px!important; min-height:18px!important; flex:0 0 18px!important; stroke-width:2.15!important; opacity:1!important; }
+#app-drawer .text-slate-400,#app-drawer .text-slate-500 { color:#64748b!important; }
+#app-drawer .text-slate-700,#app-drawer .text-slate-800 { color:#1e293b!important; }
+#app-drawer .drawer-footer { color:#64748b!important; }
+#app-drawer .drawer-footer p { font-size:10px!important; }
+#app-topbar,#app-topbar * { text-rendering:optimizeLegibility; }
+button,input,select,textarea { font-family:"Segoe UI",Arial,sans-serif!important; }
+</style>
+<script id="ajm-offline-icon-recovery">
+(function () {
+  function refreshAjmIcons() {
+    try {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ attrs: { "stroke-width": 2 } });
+      }
+    } catch (error) { console.warn("AJM icon refresh:", error); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refreshAjmIcons, { once: true });
+  else refreshAjmIcons();
+  window.addEventListener("load", refreshAjmIcons, { once: true });
+  const observer = new MutationObserver(function (records) {
+    if (records.some(function (record) { return record.addedNodes && record.addedNodes.length > 0; })) refreshAjmIcons();
+  });
+  function observeIcons() { if (document.body) observer.observe(document.body, { childList:true, subtree:true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observeIcons, { once:true });
+  else observeIcons();
+})();
+</script>
 </body>
 </html>`);
                     printWindow.document.close();
