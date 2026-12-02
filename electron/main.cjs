@@ -398,26 +398,42 @@ if (!app.requestSingleInstanceLock()) {
 
 function startLocalAppServer() {
   return new Promise((resolve, reject) => {
-    const htmlPath = path.join(app.getAppPath(), 'index.html');
+    const appRoot = app.getAppPath();
+    const htmlPath = path.join(appRoot, 'index.html');
+    const mimeTypes = { '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml' };
     localServer = http.createServer((req, res) => {
-      const route = (req.url || '').split('?')[0];
-      if (req.method !== 'GET' || !['/', '/index.html', '/favicon.ico'].includes(route)) {
-        res.writeHead(404, { 'Cache-Control': 'no-store' });
-        return res.end('Not found');
+      const route = decodeURIComponent((req.url || '/').split('?')[0]);
+      if (req.method !== 'GET') {
+        res.writeHead(405, { 'Cache-Control': 'no-store' });
+        return res.end('Method not allowed');
       }
       if (route === '/favicon.ico') {
         res.writeHead(204);
         return res.end();
       }
+      let target = htmlPath;
+      if (route.startsWith('/vendor/')) {
+        const relative = route.slice(1);
+        target = path.resolve(appRoot, relative);
+        const vendorRoot = path.resolve(appRoot, 'vendor') + path.sep;
+        if (!target.startsWith(vendorRoot)) {
+          res.writeHead(403, { 'Cache-Control': 'no-store' });
+          return res.end('Forbidden');
+        }
+      } else if (!['/', '/index.html'].includes(route)) {
+        res.writeHead(404, { 'Cache-Control': 'no-store' });
+        return res.end('Not found');
+      }
+      const ext = path.extname(target).toLowerCase();
       res.writeHead(200, {
-        'Content-Type': 'text/html; charset=utf-8',
+        'Content-Type': ext === '.html' ? 'text/html; charset=utf-8' : (mimeTypes[ext] || 'application/octet-stream'),
         'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'strict-origin-when-cross-origin'
       });
-      fs.createReadStream(htmlPath).on('error', () => {
-        if (!res.headersSent) res.writeHead(500);
-        res.end('AJM Reborn POS could not load its application file.');
+      fs.createReadStream(target).on('error', () => {
+        if (!res.headersSent) res.writeHead(404);
+        res.end('AJM Reborn POS asset could not be loaded.');
       }).pipe(res);
     });
     localServer.once('error', reject);
@@ -428,7 +444,6 @@ function startLocalAppServer() {
     });
   });
 }
-
 function configurePermissions() {
   const ses = session.defaultSession;
 
