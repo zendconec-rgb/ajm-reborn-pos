@@ -9693,39 +9693,53 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
         // 7. MASTER DATA (PRODUK, KATEGORI, PELANGGAN, MEKANIK)
         // ==========================================
         function switchMasterSubTab(subRoute) {
-            activeMasterSub = subRoute;
+            const validRoutes = ['master-produk', 'master-kategori', 'master-pelanggan', 'master-mekanik'];
+            if (!validRoutes.includes(subRoute)) subRoute = 'master-produk';
+            const targetContent = document.getElementById(`sub-${subRoute}`);
+            if (!targetContent) {
+                console.error('Konten Master Data tidak ditemukan:', subRoute);
+                showToast('Menu Master Data belum siap. Muat ulang aplikasi.');
+                return false;
+            }
 
+            activeMasterSub = subRoute;
             document.querySelectorAll('.master-sub-btn').forEach(btn => {
-                if (btn.dataset.sub === subRoute) {
-                    btn.classList.add('border-royal-600', 'text-royal-600', 'font-bold');
-                    btn.classList.remove('border-transparent', 'text-slate-500');
-                } else {
-                    btn.classList.remove('border-royal-600', 'text-royal-600', 'font-bold');
-                    btn.classList.add('border-transparent', 'text-slate-500');
-                }
+                const active = btn.dataset.sub === subRoute;
+                btn.classList.toggle('border-royal-600', active);
+                btn.classList.toggle('text-royal-600', active);
+                btn.classList.toggle('font-bold', active);
+                btn.classList.toggle('border-transparent', !active);
+                btn.classList.toggle('text-slate-500', !active);
             });
 
             document.querySelectorAll('.master-sub-content').forEach(c => c.classList.add('hidden'));
-            document.getElementById(`sub-${subRoute}`).classList.remove('hidden');
+            targetContent.classList.remove('hidden');
 
             const labels = {
-                'master-produk': 'Tambah Produk',
-                'master-kategori': 'Tambah Kategori',
-                'master-pelanggan': 'Tambah Pelanggan',
-                'master-mekanik': 'Tambah Mekanik'
+                'master-produk': '+ Produk',
+                'master-kategori': '+ Kategori',
+                'master-pelanggan': '+ Pelanggan',
+                'master-mekanik': '+ Mekanik'
             };
-            document.getElementById('master-add-label').textContent = labels[subRoute] || 'Tambah';
+            const addLabel = document.getElementById('master-add-label');
+            if (addLabel) addLabel.textContent = labels[subRoute] || '+ Tambah';
 
+            // Tombol cetak dan impor sekarang berada di dalam panel Produk & Jasa,
+            // bukan lagi di toolbar header. Jangan akses ID toolbar lama yang sudah dihapus.
             const isProductSub = subRoute === 'master-produk';
-            document.getElementById('master-barcode-label-btn').classList.toggle('hidden', !isProductSub);
-            document.getElementById('master-barcode-bulk-btn').classList.toggle('hidden', !isProductSub);
-            document.getElementById('master-csv-template-btn').classList.toggle('hidden', !isProductSub);
-            document.getElementById('master-csv-upload-btn').classList.toggle('hidden', !isProductSub);
+            ['master-barcode-label-btn','master-barcode-bulk-btn','master-csv-template-btn','master-csv-upload-btn']
+                .forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !isProductSub); });
 
-            if (subRoute === 'master-produk') renderInventoryList();
-            if (subRoute === 'master-kategori') renderCategoryMasterList();
-            if (subRoute === 'master-pelanggan') renderCustomerList();
-            if (subRoute === 'master-mekanik') renderMechanicMasterList();
+            try {
+                if (subRoute === 'master-produk') renderInventoryList();
+                else if (subRoute === 'master-kategori') renderCategoryMasterList();
+                else if (subRoute === 'master-pelanggan') renderCustomerList();
+                else if (subRoute === 'master-mekanik') renderMechanicMasterList();
+            } catch (err) {
+                console.error('Gagal merender submenu Master Data:', subRoute, err);
+                showToast('Gagal memuat daftar Master Data. Periksa konsol untuk detail.');
+            }
+            return true;
         }
 
         function handleMasterAddAction() {
@@ -9810,12 +9824,23 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
 
         function renderInventoryList() {
             const catFilterEl = document.getElementById('inventory-cat-filter');
-            const currentCat = catFilterEl.value;
-            catFilterEl.innerHTML = `<option value="all">Semua Kategori</option>` + categories.map(c => `<option value="${c}">${c}</option>`).join('');
-            catFilterEl.value = currentCat || 'all';
+            const searchEl = document.getElementById('inventory-search');
+            const container = document.getElementById('inventory-list');
+            if (!catFilterEl || !searchEl || !container) {
+                console.error('Elemen daftar Produk & Jasa tidak lengkap', {
+                    categoryFilter: !!catFilterEl, search: !!searchEl, list: !!container
+                });
+                return;
+            }
+            if (!Array.isArray(products)) products = [];
+            if (!Array.isArray(categories)) categories = [];
+            const currentCat = catFilterEl.value || 'all';
+            catFilterEl.innerHTML = `<option value="all">Semua Kategori</option>` + categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+            catFilterEl.value = categories.includes(currentCat) ? currentCat : 'all';
 
-            const search = document.getElementById('inventory-search').value.trim().toLowerCase();
+            const search = String(searchEl.value || '').trim().toLowerCase();
             const filtered = products.filter(p => {
+                if (!p || typeof p !== 'object') return false;
                 const matchCat = catFilterEl.value === 'all' || p.category === catFilterEl.value;
                 const matchText = String(p.name || '').toLowerCase().includes(search) || String(p.code || '').toLowerCase().includes(search);
                 return matchCat && matchText;
@@ -9823,7 +9848,6 @@ html body #app-topbar #app-topbar-inner #app-topbar-actions #header-bluetooth-st
             const productIds = new Set(products.map(p => String(p.id)));
             Array.from(window.ajmSelectedProductIds).forEach(id => { if (!productIds.has(id)) window.ajmSelectedProductIds.delete(id); });
 
-            const container = document.getElementById('inventory-list');
             container.innerHTML = filtered.map(p => {
                 const isService = p.category === 'Jasa Servis';
                 const low = !isService && p.stock <= p.minStock;
