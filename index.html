@@ -17,7 +17,6 @@
     <script defer src="/vendor/JsBarcode.all.min.js"></script>
     <script defer src="/vendor/zxing-library.min.js"></script>
     <script defer src="/vendor/zxing-browser.min.js"></script>
-    <script defer src="/vendor/supabase.min.js"></script>
     <script defer src="/vendor/xlsx.full.min.js"></script>
     <script defer src="/vendor/html2canvas.min.js" referrerpolicy="no-referrer"></script>
     <script defer src="/vendor/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
@@ -1953,6 +1952,13 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
 #ajm-header-bt-switch.is-on .ajm-bt-switch-state{left:7px!important;right:auto!important}
 @media(max-width:767px){#app-topbar-inner.ajm-topbar-inner{grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important}.ajm-header-bt-switch{width:54px!important;min-width:54px!important;flex-basis:54px!important}.ajm-bt-switch-track{width:54px!important}}
 </style>
+    <style id="ajm-full-offline-mode">
+        /* Full offline build: sembunyikan pengaturan cloud yang memerlukan internet.
+           Mesin transaksi, database lokal, UI utama, dan seluruh jalur printer tidak disentuh. */
+        #card-drive-settings, #card-supabase-settings,
+        button[onclick*="card-drive-settings"],
+        button[onclick*="card-supabase-settings"] { display: none !important; }
+    </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased select-none overflow-hidden h-screen flex flex-col" style="height:100dvh">
 
@@ -4461,7 +4467,7 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
             receiptShowFooter: true,
             shiftOpen: true,
             posViewMode: 'list',
-            connectionMode: 'auto',
+            connectionMode: 'offline',
             googleClientId: '',
             // Pengaturan Scanner Barcode
             scannerMode: 'hid', // 'hid' | 'camera' | 'serial'
@@ -4758,6 +4764,10 @@ html.ajm-android-device #app-topbar-actions #header-usb-status{display:none!impo
                 console.warn('Sesi login lama tidak dapat dibersihkan:', sessionClearError);
             }
 
+            // AJM FULL OFFLINE: jangan aktifkan sinkronisasi cloud/Drive secara otomatis.
+            // Seluruh transaksi tetap disimpan pada penyimpanan lokal perangkat.
+            settings.connectionMode = 'offline';
+            settings.googleClientId = '';
             ensureEveryProductHasBarcode();
             normalizeLegacyTransactions();
 
